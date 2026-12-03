@@ -1,0 +1,41 @@
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    DATABASE_URL: str
+    ADMIN_KEY: str = ""
+    CORS_ORIGINS: str = "*"
+    RATE_LIMIT_PER_MIN: int = 120
+
+    MODEL_NAME: str = "BAAI/bge-m3"
+    SIM_THRESHOLD: float = 0.70
+    MIN_MARGIN: float = 0.03
+    USE_SCOPE_GUARD: bool = False
+    SCOPE_THRESHOLD: float = 0.35
+
+    CLAIM_SIM_THRESHOLD: float = 0.80
+    K_ANON: int = 5
+    PRELOAD_MODELS: bool = True
+    ALLOW_DRAFT_TRANSLATIONS: bool = True
+
+    STT_ENABLED: bool = False
+    STT_MODEL: str = "Axiveri/NaijaVox-2.0"
+    AUDIO_DIR: str = "static/audio"
+    MAX_AUDIO_BYTES: int = 2_000_000
+
+    @property
+    def async_database_url(self) -> str:
+        u = urlsplit(self.DATABASE_URL)
+        q = [(k, v) for k, v in parse_qsl(u.query) if k not in {"sslmode", "channel_binding", "ssl"}]
+        return urlunsplit(("postgresql+asyncpg", u.netloc, u.path, urlencode(q), ""))
+
+    @property
+    def connect_args(self) -> dict:
+        return {"ssl": True}
+
+
+settings = Settings()

@@ -1,0 +1,21 @@
+# Same packages without version pins. Use only if requirements.txt fails on your Python version.
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+pydantic
+pydantic-settings
+python-dotenv
+python-multipart
+httpx
+pandas
+numpy
+scipy
+scikit-learn
+joblib
+sentence-transformers
+openpyxl
+pytest<9
+jiwer
+soundfile
+sounddevice

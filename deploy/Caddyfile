@@ -1,0 +1,5 @@
+# Replace civicsphere-ng with YOUR DuckDNS subdomain
+civicsphere-ng.duckdns.org {
+    encode gzip
+    reverse_proxy 127.0.0.1:8000
+}

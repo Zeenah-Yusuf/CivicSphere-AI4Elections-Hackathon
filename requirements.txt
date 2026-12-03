@@ -1,0 +1,24 @@
+# Versions that worked on Python 3.10 (Windows). If a pin fails on your Python, use requirements-loose.txt instead.
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+sqlalchemy[asyncio]==2.0.58
+asyncpg==0.32.0
+pydantic==2.14.4
+pydantic-settings==2.15.0
+python-dotenv==1.2.4
+python-multipart
+httpx==0.28.1
+pandas==2.3.3
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.6.0
+sentence-transformers==6.3.0
+torch==2.14.1
+transformers==5.20.2
+openpyxl
+pytest>=8.3,<9
+# only needed for the voice experiments (scripts/record_clip.py, scripts/spike_stt.py)
+jiwer
+soundfile
+sounddevice
