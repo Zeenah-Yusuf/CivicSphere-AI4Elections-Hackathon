@@ -1,9 +1,8 @@
-import hashlib
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import audit
 from app.core.guardrails import check_input, check_output
+from app.core.privacy import keyed_hash
 from app.pipeline.router import route
 from app.services import voter_service
 from app.services.climate_service import advisories_for
@@ -29,7 +28,7 @@ def _diag(src: dict | None = None) -> dict:
 
 async def handle(db: AsyncSession, text: str, language: str, mode: str = "voter", pu_id: str | None = None) -> dict:
     chk = check_input(text, language)
-    qhash = hashlib.sha256(chk.text.encode("utf-8")).hexdigest()[:16]
+    qhash = keyed_hash(chk.text)
 
     if not chk.ok:
         result = voter_service.abstain(chk.reason or "invalid_input", language)

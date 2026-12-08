@@ -20,7 +20,7 @@ for r in csv.DictReader(open("voice_test/refs.csv", encoding="utf-8")):
     if sr != 16000:
         a = resample_poly(a, 16000, sr)
     t0 = time.time()
-    hyp = pipe({"raw": a, "sampling_rate": 16000})["text"].strip()
+    hyp = pipe({"raw": a, "sampling_rate": 16000}, generate_kwargs={"max_new_tokens": 128})["text"].strip()
     dt = time.time() - t0
     w = jiwer.wer(norm(r["text"]), norm(hyp))
     res.setdefault(r["language"], []).append((w, dt))

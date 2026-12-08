@@ -90,6 +90,8 @@ class Report(Base):
     has_photo_evidence: Mapped[bool] = mapped_column(Boolean)
     status: Mapped[str] = mapped_column(String(20), default="received")
     receipt_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    outcome_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
 class ReviewItem(Base):

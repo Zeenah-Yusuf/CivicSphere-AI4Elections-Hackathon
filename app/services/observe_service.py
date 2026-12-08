@@ -1,10 +1,12 @@
 import hashlib
 from datetime import datetime, timezone
 
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import audit
 from app.core.guardrails import PII
+from app.core.privacy import delete_code, verify_delete_code
 from app.ml import triage
 from app.models import PollingUnit, Report, ReviewItem
 
@@ -28,7 +30,8 @@ async def file_report(db: AsyncSession, op: dict) -> dict:
     incident_id, receipt = "OBS-" + h[:16], "RCPT-" + h[:10].upper()
     existing = await db.get(Report, incident_id)
     if existing:
-        return {"operation_id": op["operation_id"], "status": "duplicate", "receipt": existing.receipt_code}
+        return {"operation_id": op["operation_id"], "status": "duplicate", "receipt": existing.receipt_code,
+                "delete_code": delete_code(existing.incident_id)}
     unit = await db.get(PollingUnit, op["pu_id"])
     if unit is None:
         return {"operation_id": op["operation_id"], "status": "rejected", "reason": "unknown_pu"}
@@ -48,4 +51,17 @@ async def file_report(db: AsyncSession, op: dict) -> dict:
     await db.flush()
     await audit.append(db, "observe", "report_filed", {
         "incident_id": incident_id, "pu_id": unit.pu_id, "category": op["category"], "severity": severity})
-    return {"operation_id": op["operation_id"], "status": "accepted", "receipt": receipt, "severity": severity}
+    return {"operation_id": op["operation_id"], "status": "accepted", "receipt": receipt, "severity": severity,
+            "delete_code": delete_code(incident_id)}
+
+
+async def delete_report(db: AsyncSession, receipt: str, code: str) -> dict:
+    """Lets the reporter delete their own report with the receipt and delete code. Same answer for unknown receipt and wrong code."""
+    r = (await db.execute(select(Report).where(Report.receipt_code == receipt))).scalar_one_or_none()
+    if r is None or not verify_delete_code(r.incident_id, code):
+        return {"status": "not_found_or_invalid_code"}
+    await db.execute(delete(ReviewItem).where(ReviewItem.source_module == "observe", ReviewItem.ref_id == r.incident_id))
+    await audit.append(db, "observe", "report_deleted", {"incident_id": r.incident_id})
+    await db.delete(r)
+    await db.flush()
+    return {"status": "deleted"}

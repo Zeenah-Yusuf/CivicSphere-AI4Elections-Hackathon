@@ -17,3 +17,8 @@ data/tests/
 static/audio/*.wav
 deploy.tgz
 node_modules/
+
+backup_before_vm_sync_*/
+voice_test/
+models/
+.env

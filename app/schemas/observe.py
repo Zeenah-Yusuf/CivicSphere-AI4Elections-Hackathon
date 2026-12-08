@@ -14,3 +14,8 @@ class ReportOp(BaseModel):
 class SyncRequest(BaseModel):
     client_id: str = Field(min_length=4, max_length=64)
     operations: list[ReportOp] = Field(max_length=100)
+
+
+class DeleteRequest(BaseModel):
+    receipt: str = Field(min_length=6, max_length=30)
+    delete_code: str = Field(min_length=4, max_length=20)

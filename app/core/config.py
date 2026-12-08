@@ -8,6 +8,9 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str
     ADMIN_KEY: str = ""
+    HASH_KEY: str = ""  # secret for keyed hashes and delete codes; set once, never change
+    YARNGPT_API_KEY: str = ""
+    STT_ENGINE: str = "yarngpt" # options: "yarngpt" or "naijavox"
     CORS_ORIGINS: str = "*"
     RATE_LIMIT_PER_MIN: int = 120
 

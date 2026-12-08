@@ -8,7 +8,7 @@ from app.core import audit
 from app.core.config import settings
 from app.dependencies.database import get_db
 from app.models import PollingUnit, Report
-from app.schemas.observe import ReportOp, SyncRequest
+from app.schemas.observe import DeleteRequest, ReportOp, SyncRequest
 from app.services import observe_service
 from app.services.privacy_gate import suppress_small
 
@@ -31,7 +31,17 @@ async def sync(req: SyncRequest, db: AsyncSession = Depends(get_db)):
     return {"accepted": [r["operation_id"] for r in results if r["status"] == "accepted"],
             "duplicates": [r["operation_id"] for r in results if r["status"] == "duplicate"],
             "rejected": [{"operation_id": r["operation_id"], "reason": r["reason"]} for r in results if r["status"] == "rejected"],
-            "receipts": {r["operation_id"]: r["receipt"] for r in results if "receipt" in r}}
+            "receipts": {r["operation_id"]: r["receipt"] for r in results if "receipt" in r},
+            "delete_codes": {r["operation_id"]: r["delete_code"] for r in results if "delete_code" in r}}
+
+
+@router.post("/report/delete")
+async def delete_report(req: DeleteRequest, db: AsyncSession = Depends(get_db)):
+    res = await observe_service.delete_report(db, req.receipt, req.delete_code)
+    await db.commit()
+    if res["status"] != "deleted":
+        raise HTTPException(404, "not_found_or_invalid_code")
+    return res
 
 
 @router.get("/receipt/{code}")
@@ -40,7 +50,7 @@ async def receipt(code: str, db: AsyncSession = Depends(get_db)):
     if r is None:
         raise HTTPException(404, "unknown_receipt")
     return {"receipt": code, "status": r.status, "category": r.category, "severity": r.severity_0_4,
-            "received_at": r.timestamp.isoformat()}
+            "outcome_note": r.outcome_note, "updated_at": (r.updated_at.isoformat() if r.updated_at else None), "received_at": r.timestamp.isoformat()}
 
 
 @router.get("/observe/summary")

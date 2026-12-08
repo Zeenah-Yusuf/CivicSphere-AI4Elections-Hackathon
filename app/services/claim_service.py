@@ -1,6 +1,4 @@
 import asyncio
-import hashlib
-
 import numpy as np
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -8,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import audit
 from app.core.config import settings
 from app.core.guardrails import check_input
+from app.core.privacy import keyed_hash
 from app.dependencies.database import SessionLocal
 from app.ml.embeddings import encode
 from app.models import Advisory, Claim, PollingUnit, ReviewItem
@@ -32,7 +31,7 @@ async def submit(db: AsyncSession, req: dict) -> dict:
     pu = req.get("pu_id")
     if pu and await db.get(PollingUnit, pu) is None:
         return {"status": "rejected", "reason": "unknown_pu"}
-    qhash = hashlib.sha256(chk.text.encode()).hexdigest()[:16]
+    qhash = keyed_hash(chk.text)
 
     neighbors = []
     if _idx["M"] is not None:

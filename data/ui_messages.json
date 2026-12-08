@@ -1,0 +1,176 @@
+[
+ {
+  "key": "abstain",
+  "language": "ha",
+  "text": "Ba zan iya ba da amsa mai inganci ba. Don Allah duba hanyoyin INEC na hukuma.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "abstain",
+  "language": "yo",
+  "text": "Mi ò lè dáhùn èyí ní ìdánilójú. Jọ̀wọ́ ṣàyẹ̀wò àwọn ọ̀nà ìbánisọ̀rọ̀ àṣẹ INEC.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "abstain",
+  "language": "ig",
+  "text": "Enweghị m ike ịza nke a n'ụzọ a pụrụ ịtụkwasị obi. Biko lelee ụzọ INEC kwadoro.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "handoff_claim",
+  "language": "ha",
+  "text": "Wannan yana kama da tantance jita-jita. Sashen da ke kula da ikirari ne zai gudanar da binciken; ba za a bayar da amsa a nan ba.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "handoff_claim",
+  "language": "yo",
+  "text": "Ó dà bí ìwádìí òtítọ́ nípa ìròyìn èké. Ẹ̀ka tó ń bójú tó àwọn ẹ̀sùn ló máa bójú tó ọ̀ràn náà; a kò ní fúnni ní ìdáhùn níbí.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "handoff_observe",
+  "language": "ha",
+  "text": "Wannan yana kama da rahoton wani lamari. Da fatan za a yi amfani da fom ɗin bayar da rahoto domin ya isa ga wanda zai duba shi.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "handoff_observe",
+  "language": "yo",
+  "text": "Èyí dà bí ìròyìn ìṣẹ̀lẹ̀ kan. Jọ̀wọ́ lo fọ́ọ̀mù ìròyìn náà kí ó lè dé ọ̀dọ̀ ẹni tó máa ṣe àyẹ̀wò rẹ̀.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_ask",
+  "language": "ha",
+  "text": "Yi tambaya.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_ask",
+  "language": "yo",
+  "text": "Béèrè ìbéèrè kan.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_hold_to_talk",
+  "language": "ha",
+  "text": "Danna ka riƙe don yin magana.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_hold_to_talk",
+  "language": "yo",
+  "text": "Tẹ̀ mọ́ ọn láti sọ̀rọ̀.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_listening",
+  "language": "ha",
+  "text": "Ana sauraro...",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_listening",
+  "language": "yo",
+  "text": "Ó ń gbọ",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_find_unit",
+  "language": "ha",
+  "text": "Nemo rumfar zaɓe ta.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_find_unit",
+  "language": "yo",
+  "text": "Wa ibùdó ìdìbò mi.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_report",
+  "language": "ha",
+  "text": "Kai rahoton matsala.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_report",
+  "language": "yo",
+  "text": "Ròyìn ìṣòro kan.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_receipt",
+  "language": "ha",
+  "text": "Lambar rasit ɗinka.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_receipt",
+  "language": "yo",
+  "text": "Nọ́mbà ìwé ẹ̀rí gbígbà rẹ.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_check_rumour",
+  "language": "ha",
+  "text": "Tabbatar da gaskiyar jita-jita.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_check_rumour",
+  "language": "yo",
+  "text": "Ṣàyẹ̀wò ìròyìn èké kan.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_source",
+  "language": "ha",
+  "text": "Ba da amsa daga sahihin tushen bayanai na INEC.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_source",
+  "language": "yo",
+  "text": "Dáhùn láti orísun ìjọba INEC tó jẹ́ òṣìṣẹ́.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_draft",
+  "language": "ha",
+  "text": "Daftarin fassara: mai magana da harshen tun daga haihuwa bai riga ya duba shi ba.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_draft",
+  "language": "yo",
+  "text": "Ìtumọ̀ àkọ́kọ́: ẹni tó sọ èdè náà láti ìbí kò tíì ṣe àyẹ̀wò rẹ̀.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_confirm_heard",
+  "language": "ha",
+  "text": "Shin mun ji ka daidai?",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_confirm_heard",
+  "language": "yo",
+  "text": "Ṣé a gbọ́ ọ dáadáa?",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_play_audio",
+  "language": "ha",
+  "text": "Kunna amsar a ta hanyar sauti.",
+  "reviewed_by": "Habibat"
+ },
+ {
+  "key": "ui_play_audio",
+  "language": "yo",
+  "text": "Kọ́ ìdáhùn náà sílẹ̀ kí o sì gbọ́ ọ.",
+  "reviewed_by": "Habibat"
+ }
+]
