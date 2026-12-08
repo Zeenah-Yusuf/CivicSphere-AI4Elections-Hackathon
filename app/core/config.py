@@ -27,6 +27,9 @@ class Settings(BaseSettings):
 
     STT_ENABLED: bool = False
     STT_MODEL: str = "Axiveri/NaijaVox-2.0"
+    STT_FALLBACK: str = "naijavox"  # second engine, or "" for none
+    LOCAL_STT_DIR: str = "models/naijavox-ct2"
+    LOCAL_STT_PRELOAD: bool = True
     AUDIO_DIR: str = "static/audio"
     MAX_AUDIO_BYTES: int = 2_000_000
 

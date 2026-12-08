@@ -48,3 +48,6 @@ MIT for code. Documents and data follow the hackathon template licences.
 
 ## Submission documents
 Problem statement, methodology, architecture, system card, safety and limitations, datasheet, evaluation report and API reference: see [docs/project/](docs/project/).
+
+## On-server voice fallback
+The NaijaVox model is not stored in the repo. To rebuild it: `pip install faster-whisper transformers torch` then `ct2-transformers-converter --model Axiveri/NaijaVox-2.0 --output_dir models/naijavox-ct2 --quantization int8`. Without it, voice still works through YarnGPT and falls back to typing.

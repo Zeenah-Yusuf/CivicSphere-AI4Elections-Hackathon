@@ -22,3 +22,4 @@ pytest>=8.3,<9
 jiwer
 soundfile
 sounddevice
+faster-whisper==1.2.1  # on-server voice fallback (NaijaVox)

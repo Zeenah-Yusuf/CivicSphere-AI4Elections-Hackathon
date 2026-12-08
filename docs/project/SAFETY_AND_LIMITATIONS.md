@@ -18,7 +18,7 @@
 | Rumour flag mistaken for a verdict | Public, people named in rumours | Low | High | App never shows a verdict; reviewer decides | Low |
 | Result flag read as an accusation | Polling officials, candidates | Low | High | "Flags are prompts for review, not accusations"; benign explanations on every flag | Low |
 | Privacy breach or re-identification of a reporter | Reporters | Low | High | No identity collected; k = 5 suppression; delete codes; HTTPS | Low; free text can still contain personal details |
-| Voice audio retained by a third party | Voice users | High (by design of the provider) | Medium | On-screen notice; typing alternative; no audio stored by us | Medium |
+| Voice audio retained by a third party | Voice users | High (by design of the provider) | Medium | On-screen notice; typing alternative; no audio stored by us; on-server NaijaVox can be made the first engine so audio stays on our server | Low to medium |
 | Reviewer note exposes someone | People named in a note | Low | High | Warning above the note field: notes are public | Low |
 | Misuse by bad actors (flooding, fake reports) | Reviewers, a targeted unit | Medium | Medium | Rate limits; human review; reports never acted on automatically | Medium |
 | Adversarial manipulation (prompt injection) | Voters | Low | Low | No generative model; injection detection refuses | Very low |
@@ -40,7 +40,7 @@
 - Synthetic data only: performance on real units, results, reports and rumours is unknown.
 - The approved corpus is small (8 core questions plus extra entries) and cites the 2023 procedures.
 - The Voter Assistant's thresholds were tuned on team-written sets; the independent third set is the honest measure.
-- Voice depends on a paid third-party service with daily caps; if it is down, users must type. Accuracy drops with noise, strong accents and very short clips.
+- Voice uses a third-party service first. If it fails, our on-server fallback takes over but is slower (11 to 16 s) and less accurate in English and Yoruba; the user always confirms its transcript, and can type instead. Accuracy drops with noise, strong accents and very short clips.
 - Hausa and Igbo transcripts are less exact than English and Yoruba.
 - The Claim Desk is weak on new wordings (0.46 accuracy at full coverage).
 - The Result Checker's rules were written knowing the injected anomaly types; the statistical watchlist has many false alarms (precision 0.20).

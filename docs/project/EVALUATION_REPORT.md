@@ -53,7 +53,7 @@ Command: `python -m scripts.eval_voter third`.
 | Engine | Languages that worked | Time per clip | Notes |
 |---|---|---|---|
 | YarnGPT (chosen) | en, pcm, ha, yo, ig | 1.3 to 3.0 s | 1 of 17 clips rejected (1.79 s, under the 2 s minimum); fixed with padding |
-| NaijaVox-2.0, int8 on CPU | en tested | 12.2 to 15.3 s | Crashed on Pidgin (no language code) |
+| NaijaVox fallback (Axiveri/NaijaVox-2.0, int8, on our server) | en, pcm, ha, yo, ig | 11.2 to 16.0 s | Used automatically when YarnGPT fails. 7 test clips: 5 correct answers, 2 safe refusals (en, yo), 0 wrong |
 | Whisper small, int8 on CPU | en only usable | 4.5 to 150 s | Hallucination loops; Igbo not supported |
 
 End-to-end through the live API after padding: **8 of 8 clips returned the correct answer**, covering all five languages (CS-002 in en, pcm, ha, yo, ig; CS-004 in ha; CS-006 in yo; CS-008 in ig).
@@ -112,7 +112,10 @@ Word error rate on all 40 clips: [TO FILL from `python -m scripts.spike_yarn 40`
 | Claim Desk random split | 100% accuracy from template leakage | Split by template |
 | Pidgin clip of 1.79 s | YarnGPT rejected it | Server-side padding |
 | "BVAS" in speech | Heard as "beavers" | Term correction before retrieval |
-| Local speech models | Too slow or failed in 3 languages | Hosted speech-to-text |
+| Local speech models | Too slow or failed in 3 languages | Hosted speech-to-text first; NaijaVox kept as an on-server fallback |
+| NaijaVox crashed on Pidgin | No Pidgin language code | Use the English code for Pidgin; any language without a code falls back to English |
+| "BVAS" heard as "vivas" by NaijaVox | Mishearing | Added to the term correction |
+| NaijaVox English transcript "Wear canai board" | Poor English accuracy | Safe refusal; transcript confirmation is always shown for on-server transcripts |
 
 ## 9. Reproducibility
 

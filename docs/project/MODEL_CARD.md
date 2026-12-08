@@ -7,7 +7,7 @@ CivicSphere NG is a system of small, inspectable components, not one large model
 | Component | Model type |
 |---|---|
 | Voter Assistant | Retrieval with BAAI/bge-m3 sentence embeddings, cosine similarity, threshold 0.70, margin 0.03, decoys |
-| Voice | YarnGPT hosted speech-to-text (model reported by the API as `nti-asr-stream-600m-v1-0`), plus term correction |
+| Voice | YarnGPT hosted speech-to-text (model reported by the API as `nti-asr-stream-600m-v1-0`), with NaijaVox-2.0 (CTranslate2 int8) on our own server as automatic fallback, plus term correction |
 | Claim Desk | Text similarity to reviewed claims (threshold 0.80) plus a priority heuristic |
 | Result Checker | Five rules plus an Isolation Forest watchlist |
 | Report triage | TF-IDF and logistic regression, calibrated |
@@ -38,7 +38,8 @@ See `DATASHEET.md`.
 | Voter Assistant, development set (en, pcm) | 18 | 18 correct, 0 wrong | Thresholds tuned on this set |
 | Voter Assistant, test set (en, pcm) | 17 | 17 correct, 0 wrong | Also used for the threshold sweep |
 | Voter Assistant, third set (ha, yo, ig, en, pcm) | 85 [TO CONFIRM] | [TO FILL: correct / wrong / correct refusals per language] | Independent reviewers' questions, scored once |
-| Voice end-to-end, all 5 languages | 8 | 8 correct answers | Live API |
+| Voice end-to-end, all 5 languages | 8 | 8 correct answers | Live API, YarnGPT |
+| Voice fallback (NaijaVox on our server) | 7 | 5 correct, 2 safe refusals, 0 wrong | 11 to 16 s per clip |
 | Voice transcription | 40 | [TO FILL: word error rate per language] | Time per clip 1.3 to 3.0 s on 17 clips |
 | Claim Desk, unseen templates | [TO FILL: n] | 0.46 accuracy at full coverage; 1.00 accuracy on about 32% of claims at threshold 0.80 | Small sample, wide uncertainty |
 | Result Checker rules | 42 anomalies | precision 1.00, recall 1.00 | Rules written knowing the injected types |

@@ -30,7 +30,7 @@ flowchart LR
 | Web app | Screens, offline report queue, voice recording, read-aloud | React, Vite, Tailwind, service worker, IndexedDB (Lovable) | Lead engineer |
 | API | Routing, validation, rate limiting, admin key | FastAPI, Pydantic v2 | Lead engineer |
 | Voter Assistant | Retrieval with abstention, guardrails | sentence-transformers, BAAI/bge-m3 | Lead engineer |
-| Voice | Audio conversion, padding, transcription | ffmpeg, YarnGPT API | Lead engineer |
+| Voice | Audio conversion, padding, transcription with fallback | ffmpeg, YarnGPT API, NaijaVox-2.0 via faster-whisper (CTranslate2 int8) | Lead engineer |
 | Claim Desk, Result Checker, accessibility advisories | Triage and flags | scikit-learn, rules | Innocent Ojisua, lead engineer |
 | Observe | Reports, receipts, triage, privacy summary | SQLAlchemy async, scikit-learn | Lead engineer |
 | Review queue | One queue, decisions, reporter notes | FastAPI, Postgres | Lead engineer |
@@ -41,7 +41,7 @@ flowchart LR
 ## 3. Data flow
 
 1. **Question:** text (or audio, transcribed first) goes to the guardrails, then retrieval. The answer is approved text with a citation, or a refusal. The question is stored only as a keyed hash in the evidence log.
-2. **Voice:** audio is converted and padded on our server, sent to YarnGPT, and the transcript returned. We do not store the audio. **YarnGPT's API documentation says uploaded audio can be kept for up to 12 months**, and the app tells users voice goes to a third party.
+2. **Voice:** audio is converted and padded on our server, sent to YarnGPT, and the transcript returned. If YarnGPT fails, NaijaVox transcribes it on our own server instead (about 11 to 16 s), so the audio does not leave our server. Setting `STT_ENGINE=naijavox` makes the on-server model the first choice. We do not store the audio. **YarnGPT's API documentation says uploaded audio can be kept for up to 12 months**, and the app tells users voice goes to a third party.
 3. **Report:** saved on the phone first, then synced. The server stores the category, description, unit and time. No name, phone number or device identity is stored. The reporter gets a receipt and a delete code.
 4. **Review:** reviewers see the queue, decide, and write a note. For reports, the note is shown on the reporter's receipt, so reviewers are told to write only what is safe to publish.
 5. **Public summaries:** counts below 5 per ward and category are shown as "<5".
@@ -52,7 +52,7 @@ flowchart LR
 - **Retrieval:** bge-m3 embeddings for approved answers, paraphrase variants (`CS-###v#`) and out-of-scope decoys (`OOS-###`). Candidates are grouped by answer; a decoy at the top means refusal; otherwise the best answer needs similarity of at least 0.70 and a margin of at least 0.03 over the next real answer.
 - **No large language model generates answers.** There are no prompts.
 - **Guardrails:** input checks for prompt injection and empty input; output checks block partisan, persuasive or unsafe wording.
-- **Fallbacks:** if a translation is missing, the English answer is shown with a note; if voice fails, the user types; if the API is unreachable, reports stay queued on the phone.
+- **Fallbacks:** if a translation is missing, the English answer is shown with a note; if YarnGPT fails, NaijaVox transcribes on our server; if both fail, the user types; if the API is unreachable, reports stay queued on the phone.
 
 ## 5. Human oversight points
 
@@ -107,6 +107,7 @@ flowchart LR
 | Nov 2026 | Decoys and a margin rule | Similarity threshold only | Fewer confident wrong answers on out-of-scope questions |
 | Dec 2026 | Keyed hashes in the log and stateless delete codes | Plain SHA-256; stored codes | Short questions are guessable from plain hashes; no extra table |
 | 8 Dec 2026 | YarnGPT for speech-to-text | NaijaVox local (12 to 15 s per clip); small Whisper (failed on Pidgin and Igbo) | 1.3 to 3 s per clip and all five languages |
+| 8 Dec 2026 | NaijaVox on our server as automatic fallback | Text only when YarnGPT fails | Keeps voice working during outages, credit limits or daily caps, and gives a private option; always asks the user to confirm its transcript |
 | 8 Dec 2026 | Pad audio to 2.5 s on the server | Ask users to speak longer | YarnGPT rejects clips under 2 s; short questions are common |
 | 8 Dec 2026 | Reviewer note shown on the reporter's receipt | Fixed status text only | Reporters see what was done; reviewers warned to write publicly safe notes |
 | Nov 2026 | No automatic routing of reports to police | Auto-alerts | Rule 4 (humans decide), anonymity, unverified reports |

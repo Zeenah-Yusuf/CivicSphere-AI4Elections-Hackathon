@@ -81,7 +81,8 @@ Multipart form: `audio` (file), `language`, optional `pu_id`.
 
 Returns every field of `/v1/ask`, plus:
 - `transcript`: what was heard.
-- `confirm_transcript`: `true` for `ha`, `yo` and `ig`. When true, show the transcript and ask "Did we hear you correctly?" with Yes and Edit buttons before showing the answer. Edit puts the transcript in the text box so the user can correct and send it through `/v1/ask`.
+- `stt_engine`: `yarngpt` or `naijavox` (transcribed on our own server; slower). When it is `naijavox`, show "Transcribed on our own server".
+- `confirm_transcript`: `true` for `ha`, `yo` and `ig`, and for every language when `stt_engine` is `naijavox`. When true, show the transcript and ask "Did we hear you correctly?" with Yes and Edit buttons before showing the answer. Edit puts the transcript in the text box so the user can correct and send it through `/v1/ask`.
 
 ### `POST /v1/voice/transcribe`
 Multipart form: `audio` (file), `language`.
@@ -267,4 +268,5 @@ Network failure: show a friendly banner and keep any unsent reports in the offli
 |---|---|---|
 | 1.0 | 27 Nov 2026 | Voter Assistant, Claim Desk, Result Checker, Observe, queue, Shield |
 | 1.1 | 5 Dec 2026 | Keyed hashes, delete codes, k-anonymity summary |
+| 1.3 | 8 Dec 2026 | NaijaVox fallback on our server; `stt_engine` in voice responses; voice requests can take up to 20 s |
 | 1.2 | 8 Dec 2026 | Voice via YarnGPT, `/v1/voice/transcribe`, receipt `outcome_note` and `updated_at`, queue report fields |

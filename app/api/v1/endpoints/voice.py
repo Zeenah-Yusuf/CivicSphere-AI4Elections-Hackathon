@@ -20,14 +20,14 @@ async def voice_ask(audio: UploadFile = File(...), language: Lang = Form("en"), 
     if len(data) > settings.MAX_AUDIO_BYTES:
         raise HTTPException(413, "audio_too_large")
     try:
-        transcript = await stt_service.transcribe(data)
+        transcript, stt_engine = await stt_service.transcribe_with_engine(data, language)
     except ValueError:
         raise HTTPException(422, "undecodable_audio")
     if not transcript:
         raise HTTPException(422, "no_speech_detected")
     res = await handle(db, transcript, language, pu_id=pu_id)
-    return {**res, "transcript": transcript, "audio_url": audio_url(res),
-            "confirm_transcript": language in ("ha", "yo", "ig")}
+    return {**res, "transcript": transcript, "stt_engine": stt_engine, "audio_url": audio_url(res),
+            "confirm_transcript": language in ("ha", "yo", "ig") or stt_engine != "yarngpt"}
 
 
 @router.post("/voice/transcribe")
@@ -38,9 +38,9 @@ async def voice_transcribe(audio: UploadFile = File(...), language: str = Form("
     if len(data) > settings.MAX_AUDIO_BYTES:
         raise HTTPException(413, "audio_too_large")
     try:
-        transcript = await stt_service.transcribe(data)
+        transcript, stt_engine = await stt_service.transcribe_with_engine(data, language)
     except ValueError:
         raise HTTPException(422, "undecodable_audio")
     if not transcript:
         raise HTTPException(422, "no_speech_detected")
-    return {"transcript": transcript, "language": language}
+    return {"transcript": transcript, "stt_engine": stt_engine, "language": language}

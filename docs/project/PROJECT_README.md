@@ -99,6 +99,7 @@ Pure retrieval over an approved corpus with multilingual embeddings (BAAI/bge-m3
 | Voter Assistant | Correct / wrong / correct refusals | [TO FILL from `eval_voter third`] | Independent third set from language reviewers (ha, yo, ig, en, pcm) | Scored once, no tuning afterwards |
 | Voice (YarnGPT) | End-to-end correct answer | 8/8 | Recorded clips, all 5 languages | Speech to answer through the live API |
 | Voice (YarnGPT) | Transcription time per clip | 1.3 to 3.0 s | 17 recorded clips | Word error rate: [TO FILL from 40-clip run] |
+| Voice fallback (NaijaVox, our server) | Correct / safe refusals / wrong | 5 / 2 / 0 | 7 recorded clips, 5 languages | 11 to 16 s per clip |
 | Claim Desk | Accuracy at full coverage | 0.46 | Unseen claim templates | Triage only; never a verdict |
 | Result Checker | Rule precision / recall | 1.00 / 1.00 | 42 injected anomalies | Rules written knowing the anomaly types |
 | Result Checker | Statistical watchlist precision / recall | 0.20 / 0.80 | 180 held-out results, 10 anomalies | Low-priority watchlist only |
@@ -108,7 +109,7 @@ Full report, including failure cases: [`docs/project/EVALUATION_REPORT.md`](docs
 
 ## Safety, privacy and limitations
 
-Human oversight at every consequential step: fact-checkers decide rumours, reviewers decide report and result flags, and the voter assistant only returns approved text or abstains. Reports are anonymous, small counts are suppressed (k = 5), and reporters can delete their own report. Voice audio is sent to YarnGPT, a third-party service, and the app says so on screen.
+Human oversight at every consequential step: fact-checkers decide rumours, reviewers decide report and result flags, and the voter assistant only returns approved text or abstains. Reports are anonymous, small counts are suppressed (k = 5), and reporters can delete their own report. Voice audio is sent to YarnGPT, a third-party service, and the app says so on screen. If YarnGPT is unavailable, NaijaVox transcribes on our own server instead, and it can be set as the first choice so audio never leaves our server.
 
 Read the full statement before using or extending this: [`docs/project/SAFETY_AND_LIMITATIONS.md`](docs/project/SAFETY_AND_LIMITATIONS.md). System card: [`docs/project/MODEL_CARD.md`](docs/project/MODEL_CARD.md).
 
