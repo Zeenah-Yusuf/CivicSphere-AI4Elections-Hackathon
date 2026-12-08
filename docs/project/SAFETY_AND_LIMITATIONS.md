@@ -1,0 +1,68 @@
+# Safety, Privacy and Limitations Statement
+
+## 1. Compliance with hackathon rules
+
+- [x] No live or institutional system accessed or tested. We link to INEC's public pages; we never call or test INEC systems.
+- [x] Only synthetic, public or authorised data: organiser synthetic pack, public INEC documents, and translations and voice recordings by consenting team members.
+- [x] Nonpartisan; no persuasion or microtargeting. Output guardrails block partisan wording.
+- [x] Human oversight for consequential decisions: one review queue; the system never declares, decides or sanctions.
+
+## 2. Risk register
+
+| Risk | Who could be harmed | Likelihood | Impact | Mitigation | Residual |
+|---|---|---|---|---|---|
+| False positive (wrong answer given confidently) | Voters | Low | High | Retrieval only; threshold and margin; decoys; citations; refusal points to INEC | Low |
+| False negative (valid question refused) | Voters | Medium | Low | Paraphrase variants per language; refusal gives the official channel | Low |
+| Outdated guidance (2023 procedures) | Voters | Medium | High | Every answer shows its source and date and says "confirm for the 2027 election"; re-check against the 2026 Act before use | Medium until re-checked |
+| Bias against a language or accent | Speakers of Hausa, Igbo, Pidgin; older voices | Medium | Medium | Native-speaker review; transcript confirmation in ha, yo, ig; typing always available | Medium |
+| Rumour flag mistaken for a verdict | Public, people named in rumours | Low | High | App never shows a verdict; reviewer decides | Low |
+| Result flag read as an accusation | Polling officials, candidates | Low | High | "Flags are prompts for review, not accusations"; benign explanations on every flag | Low |
+| Privacy breach or re-identification of a reporter | Reporters | Low | High | No identity collected; k = 5 suppression; delete codes; HTTPS | Low; free text can still contain personal details |
+| Voice audio retained by a third party | Voice users | High (by design of the provider) | Medium | On-screen notice; typing alternative; no audio stored by us | Medium |
+| Reviewer note exposes someone | People named in a note | Low | High | Warning above the note field: notes are public | Low |
+| Misuse by bad actors (flooding, fake reports) | Reviewers, a targeted unit | Medium | Medium | Rate limits; human review; reports never acted on automatically | Medium |
+| Adversarial manipulation (prompt injection) | Voters | Low | Low | No generative model; injection detection refuses | Very low |
+| Over-reliance by users | Voters | Medium | Medium | "Not an official INEC service" on every screen; links to official channels | Medium |
+| Admin key leaked | All records | Low | High | Key only in reviewer's memory and server env; rotation documented | Medium (single shared key) |
+
+## 3. Privacy and data protection
+
+- **Personal data collected:** none by design. Reports contain a category, description, polling unit and time. Questions are stored only as keyed hashes in the evidence log. We do not store audio.
+- **Lawful basis and consent:** the prototype uses synthetic data. Team members who recorded voice clips and reviewed translations agreed to it. [TO FILL: written consent kept by the team]
+- **Minimisation:** no names, phone numbers, emails, voter ID numbers, device IDs or location tracking.
+- **Retention and deletion:** reporters can delete their report with the delete code. [TO FILL: retention period after the hackathon; we propose deleting all report data 30 days after Demo Day]
+- **Access control:** reviewer actions need the admin key; the key is never stored in the browser.
+- **Anonymisation:** k-anonymity with k = 5 on public summaries; keyed hashes in the log.
+- **Third parties:** YarnGPT receives voice audio. Its API documentation says uploaded audio may be kept for up to 12 months, while its privacy policy says content is kept only as long as needed. We have asked YarnGPT to clarify [TO CONFIRM]. Neon hosts the database; Oracle Cloud hosts the API; Cloudflare hosts the web app.
+
+## 4. Known limitations
+
+- Synthetic data only: performance on real units, results, reports and rumours is unknown.
+- The approved corpus is small (8 core questions plus extra entries) and cites the 2023 procedures.
+- The Voter Assistant's thresholds were tuned on team-written sets; the independent third set is the honest measure.
+- Voice depends on a paid third-party service with daily caps; if it is down, users must type. Accuracy drops with noise, strong accents and very short clips.
+- Hausa and Igbo transcripts are less exact than English and Yoruba.
+- The Claim Desk is weak on new wordings (0.46 accuracy at full coverage).
+- The Result Checker's rules were written knowing the injected anomaly types; the statistical watchlist has many false alarms (precision 0.20).
+- Report triage is at the ceiling of its labels (accuracy 0.56).
+- Accessibility advisories are rules on synthetic data, not forecasts.
+- One shared reviewer key; no per-reviewer accounts or audit identity.
+- The app shell works offline, but questions and voice need a connection.
+- WCAG audit and usability testing: [TO FILL].
+
+## 5. Conditions for further testing
+
+- Written approval from INEC or a partner organisation before any public pilot.
+- Corpus re-checked against the 2026 Electoral Act and 2027 guidelines by a legal or electoral expert.
+- Independent security review, including the admin key model and the evidence log.
+- Legal review under the Nigeria Data Protection Act 2023, including the YarnGPT data terms.
+- Per-reviewer accounts and audit identity.
+- Usability testing with at least 30 users per language, including older adults and people with disabilities.
+- Voice evaluation with at least 50 speakers per language in realistic noise.
+- A data-sharing agreement for any real reports.
+
+## 6. Statement
+
+"This prototype is not approved for operational electoral deployment."
+
+Signed: [TO FILL: team representative], [TO FILL: date]

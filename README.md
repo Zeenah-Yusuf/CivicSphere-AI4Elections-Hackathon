@@ -45,3 +45,6 @@ Code, drafts and evaluation scripts were written with the help of Claude (Anthro
 
 ## Licence
 MIT for code. Documents and data follow the hackathon template licences.
+
+## Submission documents
+Problem statement, methodology, architecture, system card, safety and limitations, datasheet, evaluation report and API reference: see [docs/project/](docs/project/).
