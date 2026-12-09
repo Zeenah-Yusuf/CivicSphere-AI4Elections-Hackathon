@@ -109,7 +109,7 @@ Full report, including failure cases: [`docs/project/EVALUATION_REPORT.md`](docs
 
 ## Safety, privacy and limitations
 
-Human oversight at every consequential step: fact-checkers decide rumours, reviewers decide report and result flags, and the voter assistant only returns approved text or abstains. Reports are anonymous, small counts are suppressed (k = 5), and reporters can delete their own report. Voice audio is sent to YarnGPT, a third-party service, and the app says so on screen. If YarnGPT is unavailable, NaijaVox transcribes on our own server instead, and it can be set as the first choice so audio never leaves our server.
+Human oversight at every consequential step: fact-checkers decide rumours, reviewers decide report and result flags, and the voter assistant only returns approved text or abstains. Reports are anonymous, small counts are suppressed (k = 5), and reporters can delete their own report. Voice audio is sent to YarnGPT, a third-party service, and the app says so on screen. Reports and rumours can include up to 3 optional photos; location and camera details are removed and only reviewers can see them. If YarnGPT is unavailable, NaijaVox transcribes on our own server instead, and it can be set as the first choice so audio never leaves our server.
 
 Read the full statement before using or extending this: [`docs/project/SAFETY_AND_LIMITATIONS.md`](docs/project/SAFETY_AND_LIMITATIONS.md). System card: [`docs/project/MODEL_CARD.md`](docs/project/MODEL_CARD.md).
 

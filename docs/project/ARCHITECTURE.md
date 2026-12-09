@@ -38,6 +38,13 @@ flowchart LR
 | Database | All records | Neon Postgres (managed, TLS) | Lead engineer |
 | Hosting | API on Oracle Cloud Ubuntu VM, HTTPS by Caddy, systemd service | Oracle Cloud, Caddy, DuckDNS | Lead engineer |
 
+<!-- update 9 Dec 2026: before 3. Data flow -->
+### Added on 9 December 2026
+
+- **Page suggestions.** A deterministic router (keyword rules in English, Pidgin, Hausa, Yoruba and Igbo; it also matches text without tone marks or hooked letters) sends incident-like messages to the Report screen and rumour-like messages to the Rumours screen. `/v1/ask`, `/v1/voice/ask` and `/v1/voice/transcribe` return `next_page` (`unit`, `report`, `rumours`, `track` or `ask`). The app shows a button and moves only when the person taps it. No AI model is involved.
+- **Photo evidence.** Optional, up to 3 photos per report or rumour, 6 MB each. The server decodes each image and redraws it onto a blank image, which removes EXIF, GPS location, camera model and other metadata, then resizes it to at most 1600 px. Photos are stored in a private folder on the VM (not served publicly) and are shown only to reviewers who send the admin key. Deleting a report with its delete code deletes its photos.
+- **Review queue.** Reading `GET /v1/queue` now needs the admin key, like the other review routes, because queue items contain report text.
+
 ## 3. Data flow
 
 1. **Question:** text (or audio, transcribed first) goes to the guardrails, then retrieval. The answer is approved text with a citation, or a refusal. The question is stored only as a keyed hash in the evidence log.

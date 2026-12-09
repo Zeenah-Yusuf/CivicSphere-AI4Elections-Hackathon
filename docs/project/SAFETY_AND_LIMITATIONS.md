@@ -35,6 +35,15 @@
 - **Anonymisation:** k-anonymity with k = 5 on public summaries; keyed hashes in the log.
 - **Third parties:** YarnGPT receives voice audio. Its API documentation says uploaded audio may be kept for up to 12 months, while its privacy policy says content is kept only as long as needed. We have asked YarnGPT to clarify [TO CONFIRM]. Neon hosts the database; Oracle Cloud hosts the API; Cloudflare hosts the web app.
 
+<!-- update 9 Dec 2026: before 4. Known limitations -->
+### Photo evidence safeguards (added 9 December 2026)
+
+- Photos are optional. The screen tells people not to photograph faces, ballot papers or anyone's voter card (photographing a ballot paper is not allowed).
+- Location, camera and other metadata are removed on the server; photos are resized and re-encoded.
+- Only reviewers with the admin key can see photos; they are never public and never sent to the police or security agencies.
+- Photos are deleted when the reporter deletes the report.
+- During the hackathon, demo and usability tests use staged test photos only (no real people), in line with the synthetic-data rule.
+
 ## 4. Known limitations
 
 - Synthetic data only: performance on real units, results, reports and rumours is unknown.
@@ -49,6 +58,11 @@
 - One shared reviewer key; no per-reviewer accounts or audit identity.
 - The app shell works offline, but questions and voice need a connection.
 - WCAG audit and usability testing: [TO FILL].
+
+<!-- update 9 Dec 2026: before 5. Conditions for further testing -->
+- Faces in photos are not blurred automatically; people may appear in evidence photos. Automatic face blurring is a next step.
+- Photos are stored on one VM disk; there is no separate encryption or backup for them.
+- Page suggestions use keyword rules; they can miss unusual wording or dialects. They only suggest a screen; the person decides.
 
 ## 5. Conditions for further testing
 

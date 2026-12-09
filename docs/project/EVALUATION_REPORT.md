@@ -32,6 +32,11 @@ From the Track 3 brief: answer accuracy against approved sources, zero unsupport
 - Claim Desk: random split (100% accuracy, inflated by template leakage) versus template split (0.46).
 - Triage: category majority.
 
+<!-- update 9 Dec 2026: before 4. Results -->
+### Label corrections before scoring (9 December 2026)
+
+Before the third set was scored, 15 expected labels were corrected because they pointed to the wrong entry (for example "When is the presidential election?" pointed to CS-001). The question writers approved each change. A test writer then pointed out that the app had no answer for election dates, so CS-109 was added from INEC's revised timetable and the two date questions were labelled CS-109. All of this happened before scoring; CS-109's paraphrases were written without copying the test wording. The third set has 85 questions.
+
 ## 4. Results
 
 ### Voter Assistant

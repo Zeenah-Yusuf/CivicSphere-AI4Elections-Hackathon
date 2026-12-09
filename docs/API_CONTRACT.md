@@ -5,7 +5,7 @@ This replaces the earlier contract. Changes since the last version:
 - `GET /v1/queue` now needs the reviewer key, like the other review endpoints. Queue items carry `photo_count`.
 - New `next_page` field on `/v1/ask`, `/v1/voice/ask` and `/v1/voice/transcribe`: the screen to offer next (see "Next page" below).
 - The router now spots reports and rumours in all five languages, so "there is a long queue at my polling unit" goes to the Report screen instead of a voting answer.
-- New answers: CS-101 (help for voters with a disability), CS-107 (collecting a PVC), CS-108 (contacting INEC).
+- New answers: CS-101 (help for voters with a disability), CS-107 (collecting a PVC), CS-108 (contacting INEC), CS-109 (2027 election dates).
 - Voice is live. Speech is transcribed by YarnGPT, a third-party service. Keep the Hold to talk button visible.
 - New `POST /v1/voice/transcribe` route (transcript only, for the Help me flow).
 - Review queue items for reports now carry `receipt`, `category` and `report_status`.
@@ -88,7 +88,8 @@ Multipart form: `audio` (file), `language`, optional `pu_id`.
 
 Returns every field of `/v1/ask`, plus:
 - `transcript`: what was heard.
-- `confirm_transcript`: `true` for `ha`, `yo` and `ig`. When true, show the transcript and ask "Did we hear you correctly?" with Yes and Edit buttons before showing the answer. Edit puts the transcript in the text box so the user can correct and send it through `/v1/ask`.
+- `stt_engine`: `yarngpt` or `naijavox` (transcribed on our own server; slower). When it is `naijavox`, show "Transcribed on our own server".
+- `confirm_transcript`: `true` for `ha`, `yo` and `ig`, and for every language when `stt_engine` is `naijavox`. When true, show the transcript and ask "Did we hear you correctly?" with Yes and Edit buttons before showing the answer. Edit puts the transcript in the text box so the user can correct and send it through `/v1/ask`.
 
 ### `POST /v1/voice/transcribe`
 Multipart form: `audio` (file), `language`.

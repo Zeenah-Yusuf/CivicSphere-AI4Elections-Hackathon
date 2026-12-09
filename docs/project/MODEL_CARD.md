@@ -73,6 +73,12 @@ Test set construction and leakage checks are in `EVALUATION_REPORT.md`. Baseline
 - Claim Desk: shows similar claims only above 0.80; otherwise "no similar reviewed claim".
 - Result Checker: rule flags are high priority; statistical flags are low priority and labelled as a watchlist.
 
+<!-- update 9 Dec 2026: before Human oversight -->
+### Rules that are not models
+
+- Page suggestions (`next_page`) are fixed keyword rules in five languages, not a trained model. They only suggest a screen.
+- Photos are not analysed by any model; they are only cleaned of metadata, resized and shown to human reviewers.
+
 ## Human oversight
 
 Reviewers decide every rumour, report and result flag in one queue, with a note. Reporters see the status and the reviewer's note. Every decision is written to the hash-chained evidence log, and `/v1/verify-chain` shows whether it is intact.

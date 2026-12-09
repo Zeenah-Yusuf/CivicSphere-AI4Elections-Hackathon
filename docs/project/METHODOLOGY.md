@@ -47,3 +47,4 @@ Results: `EVALUATION_REPORT.md`.
 - Igbo: a native speaker who asked not to be named, coordinated by the lead engineer.
 - Pidgin: the lead engineer [TO CONFIRM].
 - Content not yet reviewed is shown with a "Draft translation" label.
+- Review rounds: interface text; About page and voice consent; answers after the source check; photo text. When an English answer changed, its four translations were redrafted and reviewed again before being marked approved.
