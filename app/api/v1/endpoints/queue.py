@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import audit
 from app.core.security import require_admin
 from app.dependencies.database import get_db
-from app.models import Advisory, Report, ResultFlag, ReviewItem
+from app.models import Advisory, EvidencePhoto, Report, ResultFlag, ReviewItem
 from app.schemas.common import ResolveRequest
 
 router = APIRouter()
@@ -16,7 +16,7 @@ router = APIRouter()
 DECISIONS = {"confirmed", "dismissed", "needs_followup"}
 
 
-@router.get("/queue")
+@router.get("/queue", dependencies=[Depends(require_admin)])
 async def queue(status: str = "open", module: str | None = None, pu_id: str | None = None, limit: int = 50,
                 db: AsyncSession = Depends(get_db)):
     q = select(ReviewItem).where(ReviewItem.status == status)
@@ -38,10 +38,17 @@ async def queue(status: str = "open", module: str | None = None, pu_id: str | No
                                  .where(Report.incident_id.in_(report_ids)))
         reports = {r.incident_id: r for r in found.all()}
 
+    photo_counts = {}
+    if rows:
+        photo_counts = {k: n for k, n in (await db.execute(
+            select(EvidencePhoto.review_item_id, func.count()).where(EvidencePhoto.review_item_id.in_([i.id for i in rows]))
+            .group_by(EvidencePhoto.review_item_id))).all()}
+
     items = []
     for i in rows:
         entry = {"id": i.id, "module": i.source_module, "pu_id": i.pu_id,
-                 "priority": round(i.priority, 2), "summary": i.summary, "status": i.status}
+                 "priority": round(i.priority, 2), "summary": i.summary, "status": i.status,
+                 "photo_count": photo_counts.get(i.id, 0)}
         rep = reports.get(i.ref_id) if i.source_module == "observe" else None
         if rep is not None:
             entry.update({"receipt": rep.receipt_code, "category": rep.category, "report_status": rep.status})

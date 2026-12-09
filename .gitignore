@@ -22,3 +22,4 @@ backup_before_vm_sync_*/
 voice_test/
 models/
 .env
+private/

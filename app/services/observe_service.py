@@ -8,6 +8,7 @@ from app.core import audit
 from app.core.guardrails import PII
 from app.core.privacy import delete_code, verify_delete_code
 from app.ml import triage
+from app.services import evidence_service
 from app.models import PollingUnit, Report, ReviewItem
 
 
@@ -61,7 +62,8 @@ async def delete_report(db: AsyncSession, receipt: str, code: str) -> dict:
     if r is None or not verify_delete_code(r.incident_id, code):
         return {"status": "not_found_or_invalid_code"}
     await db.execute(delete(ReviewItem).where(ReviewItem.source_module == "observe", ReviewItem.ref_id == r.incident_id))
-    await audit.append(db, "observe", "report_deleted", {"incident_id": r.incident_id})
+    photos = await evidence_service.delete_for(db, "observe", r.incident_id)
+    await audit.append(db, "observe", "report_deleted", {"incident_id": r.incident_id, "photos_deleted": photos})
     await db.delete(r)
     await db.flush()
     return {"status": "deleted"}

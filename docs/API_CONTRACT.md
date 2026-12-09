@@ -1,6 +1,11 @@
-# CivicSphere NG API contract (updated 8 December 2026)
+# CivicSphere NG API contract (updated 9 December 2026)
 
 This replaces the earlier contract. Changes since the last version:
+- Photo evidence for reports and rumours (see "Photo evidence"). Location and camera details are removed on the server; only reviewers can see photos.
+- `GET /v1/queue` now needs the reviewer key, like the other review endpoints. Queue items carry `photo_count`.
+- New `next_page` field on `/v1/ask`, `/v1/voice/ask` and `/v1/voice/transcribe`: the screen to offer next (see "Next page" below).
+- The router now spots reports and rumours in all five languages, so "there is a long queue at my polling unit" goes to the Report screen instead of a voting answer.
+- New answers: CS-101 (help for voters with a disability), CS-107 (collecting a PVC), CS-108 (contacting INEC).
 - Voice is live. Speech is transcribed by YarnGPT, a third-party service. Keep the Hold to talk button visible.
 - New `POST /v1/voice/transcribe` route (transcript only, for the Help me flow).
 - Review queue items for reports now carry `receipt`, `category` and `report_status`.
@@ -47,7 +52,8 @@ Response:
   "score": 1.0,
   "margin": 0.12,
   "advisories": [ { "kind": "climate", "message": "...", "source": "..." } ],
-  "audio_url": "/audio/CS-002_en.wav"
+  "audio_url": "/audio/CS-002_en.wav",
+  "next_page": { "page": "unit", "category": null }
 }
 ```
 
@@ -66,6 +72,7 @@ UI rules:
 - If `answer_language` differs from the chosen language, show "Shown in English: no translation yet".
 - If `status` is `abstained`, show `text` (it already points to INEC). Never retry silently.
 - If `status` is `handoff`, offer the Rumours screen (`claim`) or the Report screen (`observe`).
+- If `next_page` is not null, show a button under the answer (see "Next page").
 - Show advisories above the answer, colour-coded (climate blue, access amber, verification red), always with an icon and text.
 
 ---
@@ -88,9 +95,28 @@ Multipart form: `audio` (file), `language`.
 
 Returns only the transcript, with no answer:
 ```json
-{ "transcript": "ibo ni mo ti lè dìbò?", "language": "yo" }
+{ "transcript": "ibo ni mo ti lè dìbò?", "language": "yo", "next_page": { "page": "unit", "category": null } }
 ```
 Used by the Help me flow to match spoken choices (a state, an LGA or an action). Always ask the user to confirm a match before acting on it.
+
+### Next page
+`next_page` is `null` or `{ "page": ..., "category": ... }`.
+
+| `page` | Screen | When |
+|---|---|---|
+| `unit` | My place to vote | Questions about where to vote or finding a polling unit |
+| `report` | Report | Something happening at a voting place: long queue, violence, vote buying, BVAS not working, no ramp, late start |
+| `rumours` | Rumours | Something the person heard: "I heard...", "is it true...", WhatsApp messages |
+| `track` | Track my report | A receipt code or "my report" |
+| `ask` | Ask | "Ask a question" said in the Help me flow |
+
+`category` is set only for `report`: `queue_management`, `intimidation`, `accessibility_barrier`, `equipment_failure` or `logistics_delay`. Preselect it on the Report form; the person can change it.
+
+Rules:
+- Show the suggestion as a large button. Move only when the person taps it. Never change screens on your own.
+- For `rumours`, put the person's own words (the question text or transcript) in the claim box.
+- For `report`, do not copy the transcript into the description (it may hold personal details).
+- The suggestion is made by fixed keyword rules in the five languages, with no AI model.
 
 ### Voice errors (both routes)
 - `422` (`undecodable_audio` or `no_speech_detected`): show "We could not hear that clearly. Try again or type your question."
@@ -121,7 +147,7 @@ Link "Find my real polling unit" to https://cvr.inecnigeria.org/pu
 
 Returns:
 ```json
-{ "status": "queued", "review_item_id": 12, "priority": 0.65,
+{ "status": "queued", "review_item_id": 12, "upload_token": "3FA9C1D2E7", "priority": 0.65,
   "suggested_label": "false",
   "similar_claims": [ { "claim_id": "...", "label": "false", "similarity": 0.84 } ],
   "note": "..." }
@@ -200,9 +226,38 @@ Flags are prompts for human review, never accusations. Always show `benign_expla
 
 ---
 
+## Photo evidence
+
+Optional, up to 3 photos per report or rumour, 6 MB each (JPEG, PNG or WebP). Resize in the browser to at most 1600 px before sending.
+
+The server redraws every photo onto a blank image, which removes EXIF, GPS location, camera model and other metadata, and stores it in a private folder that is not public. Deleting a report with its delete code also deletes its photos.
+
+### `POST /v1/report/photo`
+Multipart form: `receipt`, `delete_code`, `photo`. Send after `/v1/report` or `/v1/sync` returns the receipt and delete code.
+
+### `POST /v1/claim/photo`
+Multipart form: `review_item_id`, `upload_token`, `photo`. Both values come from the `/v1/claim` response. Keep `upload_token` in memory only.
+
+Success (both):
+```json
+{ "status": "stored", "photo_id": "1e40...", "photos": 1, "max_photos": 3,
+  "note": "Location and camera details were removed from the photo. Only reviewers can see it." }
+```
+Errors: `404` `not_found_or_invalid_code`, `409` `photo_limit_reached`, `413` `photo_too_large`, `422` `not_an_image` or `unsupported_image_type`.
+
+### Reviewer only (header `X-API-Key`)
+- `GET /v1/queue/{item_id}/photos` returns `{"items": [{"photo_id", "width", "height", "created_at"}]}`
+- `GET /v1/evidence/{photo_id}` returns the JPEG. Fetch it with the header and show it through `URL.createObjectURL`; never put the key in a URL.
+
+Rules:
+- Above the photo button show: "Do not photograph faces, ballot papers or anyone's voter card." (Photographing a ballot paper is not allowed.)
+- During the hackathon and usability tests, use test photos only (no real people).
+
+---
+
 ## Review queue (Reviewer screen, admin)
 
-### `GET /v1/queue`
+### `GET /v1/queue` (admin)
 Query: `status=open|resolved`, `module=claim|result|observe`, `pu_id=`, `limit=50` (max 200).
 
 Returns:
@@ -212,11 +267,12 @@ Returns:
   "items": [
     { "id": 5, "module": "observe", "pu_id": "SIM-00338", "priority": 1.0,
       "summary": "intimidation (severity 4): ...", "status": "open",
-      "receipt": "RCPT-FA9214E88C", "category": "intimidation", "report_status": "received" }
+      "receipt": "RCPT-FA9214E88C", "category": "intimidation", "report_status": "received",
+      "photo_count": 1 }
   ]
 }
 ```
-`receipt`, `category` and `report_status` appear only on `observe` items.
+`receipt`, `category` and `report_status` appear only on `observe` items. `photo_count` is on every item.
 
 ### `POST /v1/queue/{id}/resolve` (admin)
 Body: `{ "decision": "needs_followup|confirmed|dismissed", "note": "..." }`

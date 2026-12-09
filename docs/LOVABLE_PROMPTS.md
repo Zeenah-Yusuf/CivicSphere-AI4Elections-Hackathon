@@ -122,3 +122,23 @@ Components: cards with 16px corners and one thin border, no heavy shadows. Icons
 Easy mode and high contrast use these same tokens. The layout must work at 200% zoom with no sideways scrolling.
 
 Replace technical words with plain ones everywhere, for example "your report" instead of "operation" and "place to vote" instead of "polling unit" where it reads naturally.
+
+Voice update. The API can now transcribe on our own server when the outside service is down, which takes up to 20 seconds. Voice responses now include "stt_engine" ("yarngpt" or "naijavox").
+
+1. Voice requests (/v1/voice/ask and /v1/voice/transcribe) must wait up to 60 seconds before timing out.
+2. If no reply after 5 seconds, show a new key voiceSlow under the button:
+   en: "Still working. Our own server is listening to your recording; this can take up to 20 seconds."
+   pcm: "We still dey work. Our own server dey listen your recording; e fit take reach 20 seconds."
+   ha: "Har yanzu muna aiki. Sabar mu tana sauraron rikodin ɗinka; zai iya ɗaukar har daƙiƙa 20."
+   yo: "A ṣì ń ṣiṣẹ́. Sáfà wa ń gbọ́ ohùn rẹ; ó lè gba tó ìṣẹ́jú-àáyá 20."
+   ig: "Anyị ka na-arụ ọrụ. Sava anyị na-ege ndekọ olu gị; ọ nwere ike were ruo sekọnd 20."
+3. When stt_engine is "naijavox", show a small note under the transcript, new key sttLocal:
+   en: "Transcribed on our own server" | pcm: "Na our own server write am" | ha: "An rubuta a sabar mu" | yo: "A kọ ọ́ sórí sáfà wa" | ig: "E dere ya na sava anyị"
+4. Change the holdToTalkHint text in all languages to:
+   en: "Voice is transcribed by YarnGPT, a third-party service. If it is unavailable, our own server transcribes it instead (slower). Hold the button and speak for at least 2 seconds."
+   pcm: "YarnGPT, another company, dey turn your voice to writing. If e no dey work, our own server go do am (e go slow small). Hold the button talk for at least 2 seconds."
+   ha: "YarnGPT, wani kamfani daban, ne ke rubuta muryarka. Idan ba ya aiki, sabar mu za ta rubuta (a hankali). Danna maɓallin ka yi magana na aƙalla daƙiƙa 2."
+   yo: "YarnGPT, ilé-iṣẹ́ míràn, ló ń kọ ohùn rẹ sílẹ̀. Tí kò bá ṣiṣẹ́, sáfà wa yóò kọ ọ́ (díẹ̀díẹ̀). Di bọ́tìnnì mú kí o sọ̀rọ̀ fún ìṣẹ́jú-àáyá 2 ó kéré tán."
+   ig: "YarnGPT, ụlọ ọrụ ọzọ, na-ede olu gị. Ọ bụrụ na ọ naghị arụ ọrụ, sava anyị ga-ede ya (nwayọọ). Jide bọtịnụ ma kwuo okwu ma ọ dịkarịa ala sekọnd 2."
+5. Always respect confirm_transcript from the API (it is now also true for every language when stt_engine is "naijavox").
+Do not change any other dictionary text.

@@ -31,3 +31,4 @@ class AskResponse(BaseModel):
     retrieved_candidates: int | None = None
     advisories: list[dict] = Field(default_factory=list)
     audio_url: str | None = None
+    next_page: dict | None = None

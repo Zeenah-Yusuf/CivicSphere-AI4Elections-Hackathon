@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import audit
 from app.core.guardrails import check_input, check_output
 from app.core.privacy import keyed_hash
-from app.pipeline.router import route
+from app.pipeline.router import route, suggest_page
 from app.services import voter_service
 from app.services.climate_service import advisories_for
 
@@ -55,4 +55,6 @@ async def handle(db: AsyncSession, text: str, language: str, mode: str = "voter"
             "answer_language": result.get("answer_language"),
             "answer_review_status": result.get("answer_review_status"),
             "abstain_reason": result.get("abstain_reason"), "module": result.get("module"),
-            "advisories": advisories, **_diag(result)}
+            "advisories": advisories,
+            "next_page": suggest_page(chk.text or text, result["status"], result.get("module"), result.get("source_id")),
+            **_diag(result)}

@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     LOCAL_STT_DIR: str = "models/naijavox-ct2"
     LOCAL_STT_PRELOAD: bool = True
     AUDIO_DIR: str = "static/audio"
+    EVIDENCE_DIR: str = "private/evidence"  # never served publicly
+    MAX_PHOTO_BYTES: int = 6_000_000
+    MAX_PHOTOS_PER_ITEM: int = 3
     MAX_AUDIO_BYTES: int = 2_000_000
 
     @property

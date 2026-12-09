@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.dependencies.database import get_db
 from app.pipeline.orchestrator import handle
+from app.pipeline.router import suggest_page
 from app.schemas.voter import Lang
 from app.services import stt_service
 from app.services.audio import audio_url
@@ -43,4 +44,5 @@ async def voice_transcribe(audio: UploadFile = File(...), language: str = Form("
         raise HTTPException(422, "undecodable_audio")
     if not transcript:
         raise HTTPException(422, "no_speech_detected")
-    return {"transcript": transcript, "stt_engine": stt_engine, "language": language}
+    return {"transcript": transcript, "stt_engine": stt_engine, "language": language,
+            "next_page": suggest_page(transcript)}

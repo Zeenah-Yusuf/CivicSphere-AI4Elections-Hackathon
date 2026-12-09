@@ -66,5 +66,6 @@ async def submit(db: AsyncSession, req: dict) -> dict:
         "query_hash": qhash, "language": req["language"], "suggested": suggested or "",
         "priority_milli": int(priority * 1000), "review_item": item.id})
     await db.commit()
-    return {"status": "queued", "review_item_id": item.id, "priority": priority, "suggested_label": suggested,
+    from app.core.privacy import delete_code
+    return {"status": "queued", "review_item_id": item.id, "upload_token": delete_code(f"claim-{item.id}"), "priority": priority, "suggested_label": suggested,
             "similar_claims": neighbors, "note": NOTE}

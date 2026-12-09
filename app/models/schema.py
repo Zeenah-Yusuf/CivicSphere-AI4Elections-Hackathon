@@ -128,3 +128,15 @@ class EvidenceLog(Base):
     payload: Mapped[dict] = mapped_column(JSONB)
     prev_hash: Mapped[str] = mapped_column(String(64))
     hash: Mapped[str] = mapped_column(String(64), unique=True)
+
+
+class EvidencePhoto(Base):
+    __tablename__ = "evidence_photos"
+    photo_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    module: Mapped[str] = mapped_column(String(20))  # observe|claim
+    ref_id: Mapped[str] = mapped_column(String(40))
+    review_item_id: Mapped[int] = mapped_column(Integer, index=True)
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    width: Mapped[int] = mapped_column(Integer)
+    height: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

@@ -1,8 +1,8 @@
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import claim, geo, health, observe, queue, result, verify, voice, voter
+from app.api.v1.endpoints import claim, evidence, geo, health, observe, queue, result, verify, voice, voter
 
 api_router = APIRouter()
 for m, tag in ((health, "health"), (verify, "shield"), (voter, "voter"), (voice, "voice"), (geo, "spine"),
-               (claim, "claim-desk"), (result, "result-checker"), (observe, "observe"), (queue, "review-queue")):
+               (claim, "claim-desk"), (result, "result-checker"), (observe, "observe"), (evidence, "evidence"), (queue, "review-queue")):
     api_router.include_router(m.router, tags=[tag])
