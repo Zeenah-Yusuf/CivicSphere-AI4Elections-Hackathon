@@ -52,7 +52,7 @@ flowchart LR
 3. **Report:** saved on the phone first, then synced. The server stores the category, description, unit and time. No name, phone number or device identity is stored. The reporter gets a receipt and a delete code.
 4. **Review:** reviewers see the queue, decide, and write a note. For reports, the note is shown on the reporter's receipt, so reviewers are told to write only what is safe to publish.
 5. **Public summaries:** counts below 5 per ward and category are shown as "<5".
-6. **Retention and deletion:** reporters can delete their own report with the delete code. [TO FILL: retention period for reports and the evidence log after the hackathon]
+6. **Retention and deletion:** reporters can delete their own report with the delete code. Reports, photos and the evidence log of this deployment will be deleted 30 days after the Grand Finale (19 December 2026).
 
 ## 4. Models and logic
 

@@ -36,7 +36,7 @@ See `DATASHEET.md`.
 - **Claim Desk:** split by claim template, so the test set contains wordings the system has never seen. A random split scored 100% only because templates leaked between train and test.
 - **Result Checker:** rules on injected anomalies, and the statistical watchlist on the organiser's held-out anomaly labels.
 - **Report triage:** held-out incident reports, with recall on the most severe reports as the main metric.
-- **Usability:** moderated tasks with consenting participants, including older adults and people with disabilities. [TO FILL]
+- **Usability:** an informal pilot with seven consenting people (team and friends) on their own phones; a formal study with older adults and people with disabilities is a next step.
 
 Results: `EVALUATION_REPORT.md`.
 
@@ -45,6 +45,6 @@ Results: `EVALUATION_REPORT.md`.
 - Answers and citations: checked by Precious Kulutuye against INEC sources.
 - Hausa and Yoruba: native-speaker validation by Habibat Oyiza Yusuf.
 - Igbo: a native speaker who asked not to be named, coordinated by the lead engineer.
-- Pidgin: the lead engineer [TO CONFIRM].
+- Pidgin: the lead engineer (Zeenatudeen Yusuf).
 - Content not yet reviewed is shown with a "Draft translation" label.
 - Review rounds: interface text; About page and voice consent; answers after the source check; photo text. When an English answer changed, its four translations were redrafted and reviewed again before being marked approved.

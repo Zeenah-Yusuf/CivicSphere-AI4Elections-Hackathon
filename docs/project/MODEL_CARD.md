@@ -37,7 +37,7 @@ See `DATASHEET.md`.
 |---|---|---|---|
 | Voter Assistant, development set (en, pcm) | 18 | 18 correct, 0 wrong | Thresholds tuned on this set |
 | Voter Assistant, test set (en, pcm) | 17 | 17 correct, 0 wrong | Also used for the threshold sweep |
-| Voter Assistant, third set (ha, yo, ig, en, pcm) | 85 [TO CONFIRM] | [TO FILL: correct / wrong / correct refusals per language] | Independent reviewers' questions, scored once |
+| Voter Assistant, third set (ha, yo, ig, en, pcm) | 85 | 58/85 correct (en 13/15, pcm 6/10, ha 12/20, yo 14/20, ig 13/20); 9 wrong answers; 18 false refusals | Independent reviewers' questions, scored once |
 | Voice end-to-end, all 5 languages | 8 | 8 correct answers | Live API, YarnGPT |
 | Voice fallback (NaijaVox on our server) | 7 | 5 correct, 2 safe refusals, 0 wrong | 11 to 16 s per clip |
 | Voice transcription | 40 | [TO FILL: word error rate per language] | Time per clip 1.3 to 3.0 s on 17 clips |
@@ -65,7 +65,7 @@ Test set construction and leakage checks are in `EVALUATION_REPORT.md`. Baseline
 - Tested in five languages. Hausa and Igbo transcripts lose some characters and merge words more than English and Yoruba, so we confirm transcripts in Hausa, Yoruba and Igbo.
 - Recorded clips came from a few speakers; accents, ages and noisy environments are under-represented.
 - Pidgin has no standard spelling, so paraphrase coverage matters more.
-- [TO FILL: per-language third-set results and any disparity found]
+- Third set: English 13/15, Pidgin 6/10, Hausa 12/20, Yoruba 14/20, Igbo 13/20. The Nigerian languages do worse than English, mostly through refusals between two similar polling-unit answers; this is the main fairness gap to close.
 
 ## Uncertainty and abstention
 
@@ -86,7 +86,7 @@ Reviewers decide every rumour, report and result flag in one queue, with a note.
 ## Ethical and legal considerations
 
 - Nonpartisan: no candidates, parties or persuasion; output guardrails block partisan wording.
-- Data protection: designed with the Nigeria Data Protection Act 2023 in mind: no identity collected from reporters, minimal data, deletion by the reporter, small-count suppression. Voice goes to a third party, disclosed on screen. [TO FILL: legal review before any real use]
+- Data protection: designed with the Nigeria Data Protection Act 2023 in mind: no identity collected from reporters, minimal data, deletion by the reporter, small-count suppression. Voice goes to a third party, disclosed on screen. Legal and policy review against the Electoral Act 2026 and the Nigeria Data Protection Act 2023 by Precious Kulutuye, the team's research and policy lead. A further review by the organisers' or a partner's legal advisers is needed before any real use.
 - Electoral law: answers cite INEC sources; the system never states rules it cannot cite.
 - Misuse risks: flooding the rumour or report queues; fake reports targeting a unit. Mitigated by rate limits and human review; not solved.
 

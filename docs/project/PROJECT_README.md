@@ -1,7 +1,7 @@
 # CivicSphere NG
 
 > A cited, multilingual, voice-first civic information and reporting tool for Nigerian voters, with one human review queue behind it.
-> **Track:** 3, Inclusive and Multilingual Civic Tech (primary), with modules for Tracks 1, 2, 4 and 5 [TO CONFIRM: the track you registered] | **Team:** Nexus SafeSphere | **Status:** Prototype
+> **Track:** 3, Inclusive and Multilingual Civic Tech (primary), with modules for Tracks 1, 2, 4 and 5 | **Team:** Nexus SafeSphere | **Status:** Prototype
 
 **This prototype is not approved for operational electoral deployment.** It uses synthetic data from the organiser pack and touches no live electoral system.
 
@@ -51,7 +51,7 @@ notebooks/, src/, tools/   Organiser starter material, unchanged
 Tested on Windows 11 and Ubuntu 24.04 with Python 3.12. You need a Postgres database (we use Neon's free tier) and, for voice, a YarnGPT API key.
 
 ```bash
-git clone [TO FILL: repo URL] civicsphere && cd civicsphere/backend
+git clone https://github.com/Zeenah-Yusuf/CivicSphere-AI4Elections-Hackathon.git civicsphere && cd civicsphere/backend
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -96,7 +96,7 @@ Pure retrieval over an approved corpus with multilingual embeddings (BAAI/bge-m3
 | Module | Metric | Value | Test set | Notes |
 |---|---|---|---|---|
 | Voter Assistant | Correct answers / wrong answers | 18/18, 0 wrong (dev); 17/17, 0 wrong (test) | Team development sets (en, pcm) | Thresholds were tuned on these sets |
-| Voter Assistant | Correct / wrong / correct refusals | [TO FILL from `eval_voter third`] | Independent third set from language reviewers (ha, yo, ig, en, pcm) | Scored once, no tuning afterwards |
+| Voter Assistant | Correct / wrong / correct refusals | 58/85 correct; 9 wrong; 18 false refusals | Independent third set from language reviewers (ha, yo, ig, en, pcm) | Scored once, no tuning afterwards |
 | Voice (YarnGPT) | End-to-end correct answer | 8/8 | Recorded clips, all 5 languages | Speech to answer through the live API |
 | Voice (YarnGPT) | Transcription time per clip | 1.3 to 3.0 s | 17 recorded clips | Word error rate: [TO FILL from 40-clip run] |
 | Voice fallback (NaijaVox, our server) | Correct / safe refusals / wrong | 5 / 2 / 0 | 7 recorded clips, 5 languages | 11 to 16 s per clip |
@@ -116,7 +116,7 @@ Read the full statement before using or extending this: [`docs/project/SAFETY_AN
 ## Accessibility and languages
 
 - Languages: English, Nigerian Pidgin, Hausa, Yoruba, Igbo, for text and voice.
-- Native-speaker review: Hausa and Yoruba by Habibat Oyiza Yusuf; Igbo by a native speaker who asked not to be named, coordinated by the lead engineer; Pidgin by the lead engineer [TO CONFIRM].
+- Native-speaker review: Hausa and Yoruba by Habibat Oyiza Yusuf; Igbo by a native speaker who asked not to be named, coordinated by the lead engineer; Pidgin by the lead engineer.
 - Accessibility: large touch targets, high contrast and large-text modes, Easy mode, read-aloud, haptic feedback, screen-reader labels. WCAG 2.2 AA audit: [TO FILL].
 - Low bandwidth: installable offline-first web app; reports are queued on the phone and sent when a connection returns.
 
@@ -124,10 +124,10 @@ Read the full statement before using or extending this: [`docs/project/SAFETY_AN
 
 | Name | Role | GitHub |
 |---|---|---|
-| Zeenah Yusuf [TO CONFIRM full name] | Lead engineer: backend, frontend, deployment | @[TO FILL] |
-| Innocent Ojisua | Models: claim, result and accessibility modules, first model cards | @[TO FILL] |
-| Habibat Oyiza Yusuf | Language lead: Hausa and Yoruba translations, test questions, voice recordings | @[TO FILL] |
-| Precious Kulutuye | Sources, policy decisions, test questions, documents | @[TO FILL] |
+| Zeenatudeen Yusuf | Lead engineer: backend, frontend, deployment | [@Zeenah-Yusuf](https://github.com/Zeenah-Yusuf) |
+| Innocent Ojisua | Models: claim, result and accessibility modules, first model cards | [@innocentojisua](https://github.com/innocentojisua) |
+| Habibat Oyiza Yusuf | Language lead: Hausa and Yoruba translations, test questions, voice recordings | [@Habibat-oyiza](https://github.com/Habibat-oyiza) |
+| Precious Kulutuye | Sources, policy decisions, test questions, documents | [@honest01](https://github.com/honest01) |
 
 ## Licence and acknowledgements
 

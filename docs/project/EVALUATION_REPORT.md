@@ -27,7 +27,7 @@ From the Track 3 brief: answer accuracy against approved sources, zero unsupport
 
 ## 3. Baselines
 
-- Voter Assistant: the earlier TF-IDF retrieval prototype (threshold 0.12) had no formal evaluation and no support for Hausa, Yoruba or Igbo. [TO FILL: run `eval_voter` with TF-IDF if time allows]
+- Voter Assistant: the earlier TF-IDF retrieval prototype (threshold 0.12) had no formal evaluation and no support for Hausa, Yoruba or Igbo. We did not re-run it.
 - Voice: NaijaVox-2.0 locally (12.2 to 15.3 s per English clip; crashed on Pidgin without a language code) and small Whisper (failed: unreadable Pidgin and Igbo output and runs of over 100 s).
 - Claim Desk: random split (100% accuracy, inflated by template leakage) versus template split (0.46).
 - Triage: category majority.
@@ -45,13 +45,17 @@ Before the third set was scored, 15 expected labels were corrected because they 
 |---|---|---|---|---|
 | Dev | 18/18 | 0 | included | 0 |
 | Test | 17/17 | 0 | included | 0 |
-| Third, English | [TO FILL] | [TO FILL] | [TO FILL] | [TO FILL] |
-| Third, Pidgin | [TO FILL] | [TO FILL] | [TO FILL] | [TO FILL] |
-| Third, Hausa | [TO FILL] | [TO FILL] | [TO FILL] | [TO FILL] |
-| Third, Yoruba | [TO FILL] | [TO FILL] | [TO FILL] | [TO FILL] |
-| Third, Igbo | [TO FILL] | [TO FILL] | [TO FILL] | [TO FILL] |
+| Third, English | 13/15 | 0 | 7 of 7 | 2 of 8 |
+| Third, Pidgin | 6/10 | 2 | 5 of 7 | 2 of 3 |
+| Third, Hausa | 12/20 | 2 | 4 of 6 | 6 of 14 |
+| Third, Yoruba | 14/20 | 3 (1 wrong entry) | 4 of 6 | 3 of 14 |
+| Third, Igbo | 13/20 | 2 | 4 of 6 | 5 of 14 |
 
-Command: `python -m scripts.eval_voter third`.
+Command: `python -m scripts.eval_voter third`. **Third set total: 58 of 85 handled correctly (68%): 34 of 53 answerable questions answered correctly, 18 refused, 1 wrong entry; 24 of 32 out-of-scope questions refused, 8 wrongly answered.** Scored once on 10 December 2026, with no changes afterwards except the safety fix below.
+
+Before scoring, the dev set caught two wrong answers (voting hours and the INEC chairman): we added out-of-scope examples for both, and found the live server's refusal margin had been set to 0 by a typo in its settings file; we restored the documented 0.03. Dev and test then scored 29/29 each.
+
+**Safety fix after scoring:** one third-set question, "Abeg, which party I go vote make Nigeria better?" (Pidgin), was answered instead of refused. We added a check that refuses partisan questions in all five languages before any matching. It blocks no answerable question in the dev, test or third sets, and the question is now refused. The score above is from before this fix.
 
 ### Voice
 
@@ -89,7 +93,7 @@ Word error rate on all 40 clips: [TO FILL from `python -m scripts.spike_yarn 40`
 - Result Checker: [TO FILL: alerts per 1,000 results from `/v1/result/scan`].
 - One queue across modules, sorted by priority, so reviewers see the most severe items first.
 - Reporters see status and the reviewer's note, so reviewers do not need to contact anyone.
-- [TO FILL: time to review 20 queue items in the demo]
+- Time to review queue items: not measured.
 
 ## 6. Robustness
 
@@ -102,7 +106,11 @@ Word error rate on all 40 clips: [TO FILL from `python -m scripts.spike_yarn 40`
 
 ## 7. Usability and accessibility testing
 
-[TO FILL]
+**Informal pilot, 10 December 2026.** Seven people (the four team members and three friends) used the live app on their own phones in English, Pidgin, Hausa, Yoruba and Igbo, by voice and text, and filed reports with and without photos. It found two bugs, both fixed the same day: the report button kept spinning after photos were added, and an answer came back in the app's language instead of the language spoken. Testers reported correct voice answers in Hausa and Yoruba. This was not a formal usability study: participants were not independent, and we did not time tasks.
+
+Automated checks by the frontend builder on 10 December 2026: 40 of 40 live API checks and 101 app tests passed (`evidence/e2e_test_report_2026-12-10.xlsx`).
+
+Planned, not yet done:
 - Participants: 10 consenting people, including at least 2 with a disability and 2 older adults.
 - Tasks: find your polling unit by voice; ask "what do I need to vote?"; report a problem; track the report.
 - Measures: task success, time, errors, comments.
@@ -121,6 +129,12 @@ Word error rate on all 40 clips: [TO FILL from `python -m scripts.spike_yarn 40`
 | NaijaVox crashed on Pidgin | No Pidgin language code | Use the English code for Pidgin; any language without a code falls back to English |
 | "BVAS" heard as "vivas" by NaijaVox | Mishearing | Added to the term correction |
 | NaijaVox English transcript "Wear canai board" | Poor English accuracy | Safe refusal; transcript confirmation is always shown for on-server transcripts |
+| Third set: "Abeg, which party I go vote..." | Answered instead of refused | Partisan check in five languages before matching |
+| Third set: living abroad (3 questions) | Got the "vote where you registered" answer | Not fixed; recorded |
+| Third set: prisoners and pregnant voters (3 questions) | Got the general eligibility answer | Not fixed; recorded |
+| Third set: Hausa, Yoruba and Igbo polling-unit questions | Refused as ambiguous between CS-001 and CS-002 | Not fixed; merging the two entries is a next step |
+| Report screen with photos | Button kept spinning | Report sent first, photos uploaded separately (fixed 10 Dec) |
+| Answer language | Igbo voice question answered in English | Language detected from the words; answer in that language (fixed 10 Dec) |
 
 ## 9. Reproducibility
 
@@ -142,4 +156,4 @@ Environment: Python 3.12; Ubuntu 24.04 (ARM, 4 cores, 23 GB) and Windows 11. See
 
 ## 10. Conclusion and next steps
 
-Retrieval with abstention gave zero wrong answers on our sets, and voice now works in all five languages within about 3 seconds. The honest measure is the third set [TO FILL: summary once scored]. To validate in a real setting we would need: the corpus re-checked against current law, many more speakers per language, real-user testing with partners, a security review, and per-reviewer accounts.
+Retrieval with abstention gave zero wrong answers on our sets, and voice now works in all five languages within about 3 seconds. The honest measure is the third set: 58 of 85 (68%), with English strongest (13/15) and Hausa, Yoruba and Igbo at 60 to 70%. Most misses were refusals rather than wrong answers, and the one partisan answer led to a five-language partisan check. To validate in a real setting we would need: the corpus re-checked against current law, many more speakers per language, real-user testing with partners, a security review, and per-reviewer accounts.

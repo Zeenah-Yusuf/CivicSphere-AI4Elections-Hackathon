@@ -317,7 +317,7 @@ Network failure: show a friendly banner and keep any unsent reports in the offli
 - Reports: category, description, unit and time. No identity. The reporter deletes a report with `POST /v1/report/delete`.
 - Photos (optional): redrawn on our server so location, camera and other metadata are removed; resized to 1600 px; kept in a private folder on the VM; visible only to reviewers with the admin key; deleted with the report.
 - Voice: audio is converted on our server and sent to YarnGPT for transcription, or transcribed on our own server by NaijaVox if YarnGPT is unavailable. We do not store audio. YarnGPT may retain uploaded audio (see SAFETY_AND_LIMITATIONS.md).
-- Retention: [TO FILL].
+- Retention: Reports, photos and the evidence log of this deployment will be deleted 30 days after the Grand Finale (19 December 2026).
 
 ## Changelog
 

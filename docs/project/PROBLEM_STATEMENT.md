@@ -1,6 +1,6 @@
 # Problem Statement: CivicSphere NG
 
-**Brief:** Track 3, Inclusive and Multilingual Civic Tech: 3A (voter-information assistant), 3B (low-bandwidth, offline-first web app) and 3C (assistive interfaces). Supporting modules address Track 1 (rumours), Track 2 (result checks), Track 4 (tamper-evident log) and Track 5 (citizen reporting). [TO CONFIRM: registered track]
+**Brief:** Track 3, Inclusive and Multilingual Civic Tech: 3A (voter-information assistant), 3B (low-bandwidth, offline-first web app) and 3C (assistive interfaces). Supporting modules address Track 1 (rumours), Track 2 (result checks), Track 4 (tamper-evident log) and Track 5 (citizen reporting). Registered track: Track 3.
 
 ## Who
 

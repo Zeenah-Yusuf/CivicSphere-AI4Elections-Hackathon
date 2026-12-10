@@ -28,12 +28,12 @@
 ## 3. Privacy and data protection
 
 - **Personal data collected:** none by design. Reports contain a category, description, polling unit and time. Questions are stored only as keyed hashes in the evidence log. We do not store audio.
-- **Lawful basis and consent:** the prototype uses synthetic data. Team members who recorded voice clips and reviewed translations agreed to it. [TO FILL: written consent kept by the team]
+- **Lawful basis and consent:** the prototype uses synthetic data. Team members who recorded voice clips and reviewed translations agreed to it. Everyone who recorded voice clips or took part in testing agreed to it; the team keeps that record.
 - **Minimisation:** no names, phone numbers, emails, voter ID numbers, device IDs or location tracking.
-- **Retention and deletion:** reporters can delete their report with the delete code. [TO FILL: retention period after the hackathon; we propose deleting all report data 30 days after Demo Day]
+- **Retention and deletion:** reporters can delete their report with the delete code. Reports, photos and the evidence log of this deployment will be deleted 30 days after the Grand Finale (19 December 2026).
 - **Access control:** reviewer actions need the admin key; the key is never stored in the browser.
 - **Anonymisation:** k-anonymity with k = 5 on public summaries; keyed hashes in the log.
-- **Third parties:** YarnGPT receives voice audio. Its API documentation says uploaded audio may be kept for up to 12 months, while its privacy policy says content is kept only as long as needed. We have asked YarnGPT to clarify [TO CONFIRM]. Neon hosts the database; Oracle Cloud hosts the API; Cloudflare hosts the web app.
+- **Third parties:** YarnGPT receives voice audio. Its API documentation says uploaded audio may be kept for up to 12 months, while its privacy policy says content is kept only as long as needed. Because these two statements differ, the app tells users before they use voice that audio goes to YarnGPT, offers typing instead, and NaijaVox on our own server can be made the first choice. Neon hosts the database; Oracle Cloud hosts the API; Cloudflare hosts the web app.
 
 <!-- update 9 Dec 2026: before 4. Known limitations -->
 ### Photo evidence safeguards (added 9 December 2026)
@@ -57,7 +57,7 @@
 - Accessibility advisories are rules on synthetic data, not forecasts.
 - One shared reviewer key; no per-reviewer accounts or audit identity.
 - The app shell works offline, but questions and voice need a connection.
-- WCAG audit and usability testing: [TO FILL].
+- Usability: informal pilot only (7 people, team and friends). WCAG audit: see the evaluation report.
 
 <!-- update 9 Dec 2026: before 5. Conditions for further testing -->
 - Faces in photos are not blurred automatically; people may appear in evidence photos. Automatic face blurring is a next step.

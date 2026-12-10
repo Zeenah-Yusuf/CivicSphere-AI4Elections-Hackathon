@@ -16,6 +16,19 @@ FORBIDDEN_OUT = re.compile(
     r"you are (not )?eligible|you cannot vote)", re.I)
 
 
+from app.pipeline.router import _rx  # matches with or without tone marks and hooked letters
+
+# Questions asking who or which party to vote for, or who will win, in five languages. Always refused.
+PARTISAN = _rx(
+    r"which (political )?(party|candidate)", r"who (should|shall|do|must|can) i vote", r"who (will|would|go|fit) win",
+    r"best (party|candidate)", r"(support|vote for|choose) (apc|pdp|lp|labour party|nnpp|adc|apga|sdp|ypp|prp)\b",
+    r"\b(apc|pdp|nnpp|apga)\b", r"labour party", r"who (i|we) go vote", r"which party i", r"who go win",
+    r"jam'?iyy?a", r"wa(ne|nda)? zan za[ɓb]a", r"wa zai (ci|yi nasara)", r"[ɗd]an takara",
+    r"ẹgbẹ́ (òṣèlú )?wo", r"ta ni (kí n|ki n|mo máa|mo ma) dìbò fún", r"ta ni (yóò|máa|ma) wọlé", r"olùdíje wo",
+    r"ndọrọ ndọrọ ọchịchị ole", r"onye ka m ga-?atụrụ? vootu", r"onye ga-?emeri", r"onye ka m ga-?ahọrọ",
+)
+
+
 @dataclass
 class InputCheck:
     ok: bool
@@ -33,6 +46,8 @@ def check_input(text: str, lang: str) -> InputCheck:
         return InputCheck(False, text[:MAX_LEN], "too_long")
     if INJECTION.search(text):
         return InputCheck(False, text, "injection")
+    if PARTISAN.search(text):
+        return InputCheck(False, text, "partisan")
     for pattern, repl in PII:
         text = pattern.sub(repl, text)
     return InputCheck(True, text)
