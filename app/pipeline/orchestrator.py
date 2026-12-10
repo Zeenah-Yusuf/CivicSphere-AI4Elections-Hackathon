@@ -3,6 +3,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import audit
 from app.core.guardrails import check_input, check_output
 from app.core.privacy import keyed_hash
+from app.core.config import settings
+from app.pipeline.langdetect import pick_language
 from app.pipeline.router import route, suggest_page
 from app.services import voter_service
 from app.services.climate_service import advisories_for
@@ -29,6 +31,9 @@ def _diag(src: dict | None = None) -> dict:
 async def handle(db: AsyncSession, text: str, language: str, mode: str = "voter", pu_id: str | None = None) -> dict:
     chk = check_input(text, language)
     qhash = keyed_hash(chk.text)
+    requested = language
+    if chk.ok and settings.AUTO_LANGUAGE:
+        language = pick_language(chk.text, language)
 
     if not chk.ok:
         result = voter_service.abstain(chk.reason or "invalid_input", language)
@@ -51,7 +56,7 @@ async def handle(db: AsyncSession, text: str, language: str, mode: str = "voter"
     await db.commit()
 
     return {"status": result["status"], "text": result["text"], "citation": result.get("source"),
-            "source_id": result.get("source_id"), "source_date": result.get("source_date"), "language": language,
+            "source_id": result.get("source_id"), "source_date": result.get("source_date"), "language": language, "requested_language": requested,
             "answer_language": result.get("answer_language"),
             "answer_review_status": result.get("answer_review_status"),
             "abstain_reason": result.get("abstain_reason"), "module": result.get("module"),
