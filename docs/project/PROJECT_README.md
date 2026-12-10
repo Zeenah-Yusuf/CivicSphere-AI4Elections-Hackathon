@@ -117,7 +117,7 @@ Read the full statement before using or extending this: [`docs/project/SAFETY_AN
 
 - Languages: English, Nigerian Pidgin, Hausa, Yoruba, Igbo, for text and voice.
 - Native-speaker review: Hausa and Yoruba by Habibat Oyiza Yusuf; Igbo by a native speaker who asked not to be named, coordinated by the lead engineer; Pidgin by the lead engineer.
-- Accessibility: large touch targets, high contrast and large-text modes, Easy mode, read-aloud, haptic feedback, screen-reader labels. WCAG 2.2 AA audit: [TO FILL].
+- Accessibility: large touch targets, high contrast and large-text modes, Easy mode, read-aloud, haptic feedback, screen-reader labels. WCAG 2.2 AA audit: Lighthouse accessibility 100/100 on all nine pages (10 December 2026); see the evaluation report, section 7.
 - Low bandwidth: installable offline-first web app; reports are queued on the phone and sent when a connection returns.
 
 ## Team and contributions

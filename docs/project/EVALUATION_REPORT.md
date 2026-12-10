@@ -110,6 +110,24 @@ End-to-end through the live API after padding: **8 of 8 clips returned the corre
 
 Automated checks by the frontend builder on 10 December 2026: 40 of 40 live API checks and 101 app tests passed (`evidence/e2e_test_report_2026-12-10.xlsx`).
 
+**Automated accessibility audit, 10 December 2026.** Google PageSpeed Insights (Lighthouse 13.7.0, emulated Moto G Power, slow 4G) on the Lovable deployment, nine pages:
+
+| Page (mobile) | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| `/` (start) | 100 | 100 | 100 | 92 |
+| `/home` | 100 | 100 | 100 | 92 |
+| `/ask` | 100 | 100 | 100 | 92 |
+| `/unit` | 84 | 100 | 100 | 92 |
+| `/report` | 77 | 100 | 100 | 92 |
+| `/rumours` | 77 | 100 | 100 | 92 |
+| `/receipts` | 78 | 100 | 100 | 92 |
+| `/more` | 84 | 100 | 100 | 100 |
+| `/reviewer` | 78 | 100 | 100 | 92 |
+
+Accessibility scored 100 on all nine pages and no audit failed. Lighthouse checks only what a machine can test, so this is not a claim of full WCAG 2.2 AA conformance; its ten manual items (keyboard focus, tab order, focus traps, labels and roles of custom controls) are covered by the manual checks below. Performance is lower (77 to 84) on five pages because of one large image (about 1.2 MB of possible savings) that delays the largest paint to 4.7 to 6.2 s on a slow phone. Evidence: `evidence/lighthouse_2026-12-10.md`.
+
+**Manual checks:** keyboard navigation, 200% zoom, display of Hausa, Yoruba and Igbo letters, and TalkBack on Android, done by the team on 10 December 2026. Keyboard: on Ask and Report every control could be reached with Tab, focus was visible and nothing trapped it. 200% zoom: nothing was cut off or overlapping. Letters: Hausa, Yoruba and Igbo letters (ɓ, ɗ, ẹ, ọ, ṣ, ụ, ị) displayed correctly. TalkBack: buttons were read out with their names. No problems were found. These were checks by the team, not testing with disabled users, which is a next step.
+
 Planned, not yet done:
 - Participants: 10 consenting people, including at least 2 with a disability and 2 older adults.
 - Tasks: find your polling unit by voice; ask "what do I need to vote?"; report a problem; track the report.
