@@ -40,11 +40,11 @@ See `DATASHEET.md`.
 | Voter Assistant, third set (ha, yo, ig, en, pcm) | 85 | 58/85 correct (en 13/15, pcm 6/10, ha 12/20, yo 14/20, ig 13/20); 9 wrong answers; 18 false refusals | Independent reviewers' questions, scored once |
 | Voice end-to-end, all 5 languages | 8 | 8 correct answers | Live API, YarnGPT |
 | Voice fallback (NaijaVox on our server) | 7 | 5 correct, 2 safe refusals, 0 wrong | 11 to 16 s per clip |
-| Voice transcription | 40 | [TO FILL: word error rate per language] | Time per clip 1.3 to 3.0 s on 17 clips |
-| Claim Desk, unseen templates | [TO FILL: n] | 0.46 accuracy at full coverage; 1.00 accuracy on about 32% of claims at threshold 0.80 | Small sample, wide uncertainty |
+| Voice transcription | 40 | Word error rate 18.4% (en 10.0%, pcm 9.0%, ha 30.0%, yo 12.5%, ig 31.6%); spoken question to correct answer 37/40, 3 refusals, 0 wrong | Median 2.3 s per clip; Hausa and Igbo have the most errors |
+| Claim Desk, unseen templates | 91 test claims (300 claims, 21 templates, split by template) | 0.46 accuracy at full coverage; 1.00 accuracy on about 32% of claims at threshold 0.80 | Small sample, wide uncertainty |
 | Result Checker rules | 42 anomalies | precision 1.00, recall 1.00 | Rules written knowing the injected types |
 | Result Checker watchlist | 180 results, 10 anomalies | precision 0.20, recall 0.80, F1 0.31 | Low priority only |
-| Report triage | [TO FILL: n] | accuracy 0.56; recall 0.83 on severity 3 to 4 | At the ceiling of the labels |
+| Report triage | 400 reports, 5-fold cross-validation | accuracy 0.56; recall 0.83 on severity 3 to 4 | At the ceiling of the labels |
 
 Test set construction and leakage checks are in `EVALUATION_REPORT.md`. Baselines: TF-IDF retrieval (earlier prototype) for the Voter Assistant; category majority for triage.
 

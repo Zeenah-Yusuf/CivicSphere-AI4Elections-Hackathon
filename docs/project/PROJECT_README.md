@@ -97,8 +97,8 @@ Pure retrieval over an approved corpus with multilingual embeddings (BAAI/bge-m3
 |---|---|---|---|---|
 | Voter Assistant | Correct answers / wrong answers | 18/18, 0 wrong (dev); 17/17, 0 wrong (test) | Team development sets (en, pcm) | Thresholds were tuned on these sets |
 | Voter Assistant | Correct / wrong / correct refusals | 58/85 correct; 9 wrong; 18 false refusals | Independent third set from language reviewers (ha, yo, ig, en, pcm) | Scored once, no tuning afterwards |
-| Voice (YarnGPT) | End-to-end correct answer | 8/8 | Recorded clips, all 5 languages | Speech to answer through the live API |
-| Voice (YarnGPT) | Transcription time per clip | 1.3 to 3.0 s | 17 recorded clips | Word error rate: [TO FILL from 40-clip run] |
+| Voice (YarnGPT) | End-to-end correct answer | 37/40, 3 refusals, 0 wrong | 40 recorded clips, all 5 languages | Speech to answer through the live API |
+| Voice (YarnGPT) | Transcription time per clip | 1.3 to 3.0 s | 17 recorded clips | Word error rate 18.4% on 40 clips (median 2.3 s) |
 | Voice fallback (NaijaVox, our server) | Correct / safe refusals / wrong | 5 / 2 / 0 | 7 recorded clips, 5 languages | 11 to 16 s per clip |
 | Claim Desk | Accuracy at full coverage | 0.46 | Unseen claim templates | Triage only; never a verdict |
 | Result Checker | Rule precision / recall | 1.00 / 1.00 | 42 injected anomalies | Rules written knowing the anomaly types |

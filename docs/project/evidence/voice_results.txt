@@ -1,0 +1,40 @@
+CS-001_en.wav | 2.5s yarngpt | ref: How do I check if I am registered to vote and find my polling unit? | hyp: how do i check if i um registered to vote and find my polling unit
+CS-002_en.wav | 2.3s yarngpt | ref: Where can I vote? | hyp: where can vote
+CS-003_en.wav | 2.4s yarngpt | ref: What do I need to be allowed to vote? | hyp: what do i need to be allowed to vote
+CS-004_en.wav | 2.3s yarngpt | ref: What is BVAS and how will I be accredited? | hyp: what is BVAS and how we lie be accred
+CS-005_en.wav | 2.2s yarngpt | ref: What if the BVAS cannot read my fingerprint? | hyp: what if BVAS cannot read my fingerprint
+CS-006_en.wav | 2.3s yarngpt | ref: How do I cast my vote? | hyp: how do i cast my vote
+CS-007_en.wav | 2.2s yarngpt | ref: How do I transfer to another polling unit or replace a lost PVC? | hyp: how do i transfer to another polling unit or replace a lost PVC
+CS-008_en.wav | 2.2s yarngpt | ref: Where can I see election results? | hyp: where can i see election result
+CS-001_pcm.wav | 2.2s yarngpt | ref: How I fit check say I don register and find where my polling unit dey? | hyp: how i fit check say i don register and find where my polling unit dey
+CS-002_pcm.wav | 1.2s yarngpt | ref: Na which polling unit I go vote? | hyp: where i fit vote
+CS-003_pcm.wav | 2.3s yarngpt | ref: Wetin I need make I fit vote? | hyp: wetin i need make i fit vote
+CS-004_pcm.wav | 2.4s yarngpt | ref: Wetin be BVAS and how dem go take accredit me? | hyp: wetin be BVAS and how dem go take accredit me
+CS-005_pcm.wav | 2.2s yarngpt | ref: Wetin go happen if BVAS no fit read my fingerprint? | hyp: wetin go happen if BVAS no fit read my fingerprint
+CS-006_pcm.wav | 1.1s yarngpt | ref: How I go take cast my vote? | hyp: how i go take cast my vote
+CS-007_pcm.wav | 2.2s yarngpt | ref: How I go take move go another polling unit or replace PVC wey I don lose? | hyp: how i go take move go anoda polling unit or replace PVC wey i don lose
+CS-008_pcm.wav | 1.2s yarngpt | ref: Where I fit see election results? | hyp: where i fit see election result
+CS-001_ha.wav | 2.2s yarngpt | ref: Ta yaya zan duba ko na yi rajistar zaɓe kuma in gano rumfar zaɓe ta? | hyp: taya ya zan duba konayi rijistar zabe kuma in gano rumfar zabe ta
+CS-002_ha.wav | 2.3s yarngpt | ref: A ina zan iya yin zaɓe? | hyp: a ina zan iya yin zaɓe?
+CS-003_ha.wav | 2.3s yarngpt | ref: Me nake bukata domin a ba ni damar yin zaɓe? | hyp: minake buƙata domin abani damar yin zaɓe
+CS-004_ha.wav | 2.6s yarngpt | ref: Menene BVAS kuma yaya za a tantance ni? | hyp: menene BVAS kuma yaya za a tantance ni
+CS-005_ha.wav | 2.3s yarngpt | ref: Idan BVAS ta kasa karanta yatsana fa? | hyp: idan bevers ta ƙasa karanta ya tsanafa
+CS-006_ha.wav | 2.4s yarngpt | ref: Yaya zan kada ƙuri'a ta? | hyp: yaya zan ƙa da ƙuri'a ta?
+CS-007_ha.wav | 2.3s yarngpt | ref: Yaya zan koma wata rumfar zaɓe ko in maye PVC da na rasa? | hyp: yaya zan koma wata rumfar zabe ko in maye PVC da na rasa
+CS-008_ha.wav | 2.3s yarngpt | ref: A ina zan ga sakamakon zaɓe? | hyp: a ina zan ga sakamakon zaɓe?
+CS-001_yo.wav | 2.3s yarngpt | ref: Báwo ni mo ṣe lè mọ̀ bóyá mo ti forúkọ sílẹ̀ láti dìbò kí n sì rí ibùdó ìdìbò mi? | hyp: báwo ni mo ṣe lè mọ̀ bóyá mo ti forúkọ sílẹ̀ láti dìbò kí n sì ní ibùdó ìdìbò mi.
+CS-002_yo.wav | 2.2s yarngpt | ref: Ibo ni mo ti lè dìbò? | hyp: ibo ni mo ti lè dìbò?
+CS-003_yo.wav | 2.3s yarngpt | ref: Kí ni mo nílò kí wọ́n tó jẹ́ kí n dìbò? | hyp: kí ni mo nílò kí wọ́n tó jẹ́ kí n dìbò?
+CS-004_yo.wav | 2.2s yarngpt | ref: Kí ni BVAS | hyp: kí ni bibas bawo ni wọn ṣe ma yemi wo?
+CS-005_yo.wav | 2.3s yarngpt | ref: Kí ló máa ṣẹlẹ̀ tí BVAS kò bá lè kà ìka ọwọ́ mi? | hyp: kí ló máa ṣẹlẹ̀ tí bíbas kò bá lè ka ìka ọwọ́ mi.
+CS-006_yo.wav | 2.2s yarngpt | ref: Báwo ni mo ṣe máa dìbò? | hyp: báwo ni mo ṣe máa dìbò?
+CS-007_yo.wav | 2.3s yarngpt | ref: Báwo ni mo ṣe lè gbé ìforúkọsílẹ̀ mi lọ sí ibùdó ìdìbò mìíràn tàbí rọ́pò PVC tí mo pàdánù? | hyp: báwo ni mo ṣe lè gbé ìforúkọsílẹ̀ mi lọ sí ibùdó ìdìbò mìíràn tàbí rọ́pò PVC tí mo pàdánù.
+CS-008_yo.wav | 2.2s yarngpt | ref: Níbo ni mo ti lè wo èsì ìdìbò? | hyp: níbo ni mo ti lè wo èsì ìdìbò?
+CS-001_ig.wav | 2.2s yarngpt | ref: Kedu ka m ga-esi lelee ma edebara m aha dị ka onye na-atụ vootu | hyp: kedu ka m ga-esi lelee ma m debanyere aha ịtụ vootu ma chọtakwa ebe m ga-atụ votu
+CS-002_ig.wav | 2.3s yarngpt | ref: Ebee ka m nwere ike itụ vootu? | hyp: ebee ka m nwere ike ịtụ votu?
+CS-003_ig.wav | 2.2s yarngpt | ref: Gịnị ka m chọrọ ka e kwe m tụọ vootu? | hyp: gịnị ka m chọrọ ka ekwe m tụọ vot?
+CS-004_ig.wav | 2.2s yarngpt | ref: Gịnị bụ BVAS | hyp: guinable belverse ole otuage senior charm
+CS-005_ig.wav | 2.3s yarngpt | ref: Gịnị ga-eme ma BVAS enweghị ike ịgụ mkpịsị aka m? | hyp: gịnị ga-eme ma bevas enweghị ike ịgụ mkpịsị aka m?
+CS-006_ig.wav | 1.1s yarngpt | ref: Kedu ka m ga-esi tụọ vootu m? | hyp: kedu ka m ga-esi tụọ vootu m?
+CS-007_ig.wav | 2.3s yarngpt | ref: Kedu ka m ga-esi gbanyụọ aha m na ebe ọzọ a na-atụ vootu ma ọ bụ dochie PVC m furu efu? | hyp: kedu ka m ga-esi gbanyụọ aha m n'ebe ọzọ a na-atụ vootu ma ọ bụ dochie PVC m furu efu.
+CS-008_ig.wav | 2.3s yarngpt | ref: Ebee ka m ga-ahụ nsonaazụ ntụ vootu? | hyp: ebee ka m ga-ahụ nsonaazụ ntu vootu?

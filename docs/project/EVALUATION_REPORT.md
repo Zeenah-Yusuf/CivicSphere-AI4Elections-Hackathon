@@ -23,7 +23,7 @@ From the Track 3 brief: answer accuracy against approved sources, zero unsupport
 | Voice clips | Team recordings | 40 (8 questions in 5 languages) | Not used to tune anything except the term-correction list |
 | Claims | Organiser pack | 300 | Split by template so test wordings are unseen |
 | Results | Organiser pack | 900, plus 42 injected anomalies; 180 held out with 10 labelled anomalies | Held-out labels never used for training |
-| Incident reports | Organiser pack | [TO FILL] | Held-out split |
+| Incident reports | Organiser pack | 400 | 5-fold cross-validation |
 
 ## 3. Baselines
 
@@ -67,15 +67,15 @@ Before scoring, the dev set caught two wrong answers (voting hours and the INEC 
 
 End-to-end through the live API after padding: **8 of 8 clips returned the correct answer**, covering all five languages (CS-002 in en, pcm, ha, yo, ig; CS-004 in ha; CS-006 in yo; CS-008 in ig).
 
-Word error rate on all 40 clips: [TO FILL from `python -m scripts.spike_yarn 40`].
+**40-clip run, 10 December 2026** (8 questions × 5 languages, through the live speech pipeline; outputs in `evidence/voice_results.txt` and `evidence/voice_e2e.txt`): word error rate **18.4%** overall, or **12.9%** without three clips whose reference text is shorter than what was spoken (CS-001 and CS-004 in Igbo, CS-004 in Yoruba). Median 2.3 s per clip, slowest 2.6 s; all 40 handled by YarnGPT. End to end, **37 of 40** spoken questions got the right answer, **3 were refused, 0 were wrong**.
 
 | Language | WER | Correct answer end-to-end |
 |---|---|---|
-| English | [TO FILL] | [TO FILL]/8 |
-| Pidgin | [TO FILL] | [TO FILL]/8 |
-| Hausa | [TO FILL] | [TO FILL]/8 |
-| Yoruba | [TO FILL] | [TO FILL]/8 |
-| Igbo | [TO FILL] | [TO FILL]/8 |
+| English | 10.0% | 8/8 |
+| Pidgin | 9.0% | 8/8 |
+| Hausa | 30.0% | 7/8 (1 refusal) |
+| Yoruba | 12.5% (3.5% with full references) | 7/8 (1 refusal) |
+| Igbo | 31.6% (14.5% with full references) | 7/8 (1 refusal) |
 
 ### Other modules
 
@@ -130,6 +130,8 @@ Planned, not yet done:
 | "BVAS" heard as "vivas" by NaijaVox | Mishearing | Added to the term correction |
 | NaijaVox English transcript "Wear canai board" | Poor English accuracy | Safe refusal; transcript confirmation is always shown for on-server transcripts |
 | Third set: "Abeg, which party I go vote..." | Answered instead of refused | Partisan check in five languages before matching |
+| Voice: "BVAS" heard as "bevers", "bibas", "bevas", "belverse" | Two of the three voice refusals (Hausa, Yoruba) | Not fixed; these spellings can be added to the term correction |
+| Voice: Hausa words joined or split, hooked letters dropped | Highest word error rate (30%) | Transcript confirmation for Hausa, Yoruba and Igbo |
 | Third set: living abroad (3 questions) | Got the "vote where you registered" answer | Not fixed; recorded |
 | Third set: prisoners and pregnant voters (3 questions) | Got the general eligibility answer | Not fixed; recorded |
 | Third set: Hausa, Yoruba and Igbo polling-unit questions | Refused as ambiguous between CS-001 and CS-002 | Not fixed; merging the two entries is a next step |
