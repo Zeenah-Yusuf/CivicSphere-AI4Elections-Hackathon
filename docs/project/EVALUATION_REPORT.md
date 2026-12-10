@@ -17,8 +17,8 @@ From the Track 3 brief: answer accuracy against approved sources, zero unsupport
 
 | Set | Source | Size | Split and leakage checks |
 |---|---|---|---|
-| Voter dev | Team | 18 (en, pcm) | Used to choose thresholds |
-| Voter test | Team | 17 (en, pcm) | Used in the sweep, so not fully held out |
+| Voter dev | Team | 29 | Used to choose thresholds |
+| Voter test | Team | 29 | Used in the sweep, so not fully held out |
 | Voter third set | Language reviewers | 60 (ha, yo, ig) plus 25 (en, pcm) | Written without seeing scores; scored once; no tuning afterwards |
 | Voice clips | Team recordings | 40 (8 questions in 5 languages) | Not used to tune anything except the term-correction list |
 | Claims | Organiser pack | 300 | Split by template so test wordings are unseen |
@@ -43,8 +43,8 @@ Before the third set was scored, 15 expected labels were corrected because they 
 
 | Set | Correct | Wrong | Correct refusals | False refusals |
 |---|---|---|---|---|
-| Dev | 18/18 | 0 | included | 0 |
-| Test | 17/17 | 0 | included | 0 |
+| Dev | 29/29 | 0 | included | 0 |
+| Test | 29/29 | 0 | included | 0 |
 | Third, English | 13/15 | 0 | 7 of 7 | 2 of 8 |
 | Third, Pidgin | 6/10 | 2 | 5 of 7 | 2 of 3 |
 | Third, Hausa | 12/20 | 2 | 4 of 6 | 6 of 14 |
@@ -65,7 +65,7 @@ Before scoring, the dev set caught two wrong answers (voting hours and the INEC 
 | NaijaVox fallback (Axiveri/NaijaVox-2.0, int8, on our server) | en, pcm, ha, yo, ig | 11.2 to 16.0 s | Used automatically when YarnGPT fails. 7 test clips: 5 correct answers, 2 safe refusals (en, yo), 0 wrong |
 | Whisper small, int8 on CPU | en only usable | 4.5 to 150 s | Hallucination loops; Igbo not supported |
 
-End-to-end through the live API after padding: **8 of 8 clips returned the correct answer**, covering all five languages (CS-002 in en, pcm, ha, yo, ig; CS-004 in ha; CS-006 in yo; CS-008 in ig).
+First check, before the 40-clip run: end-to-end through the live API after padding, **8 of 8 clips returned the correct answer**, covering all five languages (CS-002 in en, pcm, ha, yo, ig; CS-004 in ha; CS-006 in yo; CS-008 in ig).
 
 **40-clip run, 10 December 2026** (8 questions × 5 languages, through the live speech pipeline; outputs in `evidence/voice_results.txt` and `evidence/voice_e2e.txt`): word error rate **18.4%** overall, or **12.9%** without three clips whose reference text is shorter than what was spoken (CS-001 and CS-004 in Igbo, CS-004 in Yoruba). Median 2.3 s per clip, slowest 2.6 s; all 40 handled by YarnGPT. End to end, **37 of 40** spoken questions got the right answer, **3 were refused, 0 were wrong**.
 
@@ -128,11 +128,10 @@ Accessibility scored 100 on all nine pages and no audit failed. Lighthouse check
 
 **Manual checks:** keyboard navigation, 200% zoom, display of Hausa, Yoruba and Igbo letters, and TalkBack on Android, done by the team on 10 December 2026. Keyboard: on Ask and Report every control could be reached with Tab, focus was visible and nothing trapped it. 200% zoom: nothing was cut off or overlapping. Letters: Hausa, Yoruba and Igbo letters (ɓ, ɗ, ẹ, ọ, ṣ, ụ, ị) displayed correctly. TalkBack: buttons were read out with their names. No problems were found. These were checks by the team, not testing with disabled users, which is a next step.
 
-Planned, not yet done:
+Formal usability study, planned and not yet done:
 - Participants: 10 consenting people, including at least 2 with a disability and 2 older adults.
 - Tasks: find your polling unit by voice; ask "what do I need to vote?"; report a problem; track the report.
 - Measures: task success, time, errors, comments.
-- WCAG 2.2 AA audit: tool used, issues found, fixes.
 
 ## 8. Failure cases
 
@@ -176,4 +175,4 @@ Environment: Python 3.12; Ubuntu 24.04 (ARM, 4 cores, 23 GB) and Windows 11. See
 
 ## 10. Conclusion and next steps
 
-Retrieval with abstention gave zero wrong answers on our sets, and voice now works in all five languages within about 3 seconds. The honest measure is the third set: 58 of 85 (68%), with English strongest (13/15) and Hausa, Yoruba and Igbo at 60 to 70%. Most misses were refusals rather than wrong answers, and the one partisan answer led to a five-language partisan check. To validate in a real setting we would need: the corpus re-checked against current law, many more speakers per language, real-user testing with partners, a security review, and per-reviewer accounts.
+Retrieval with abstention gave zero wrong answers on the dev and test sets and in the 40-clip voice run, and voice works in all five languages in under 3 seconds. Against our targets: voice end-to-end, voice speed, Pidgin word error rate and severe-report recall were met; zero wrong answers and 90% per language were not met on the third set (9 wrong answers, 68% overall). The honest measure is the third set: 58 of 85 (68%), with English strongest (13/15) and Hausa, Yoruba and Igbo at 60 to 70%. Most misses were refusals rather than wrong answers, and the one partisan answer led to a five-language partisan check. To validate in a real setting we would need: the corpus re-checked against current law, many more speakers per language, real-user testing with partners, a security review, and per-reviewer accounts.
