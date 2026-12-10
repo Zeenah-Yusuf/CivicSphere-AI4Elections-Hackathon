@@ -11,7 +11,7 @@ Built for the #AI4Elections Hackathon 2026 by team Nexus SafeSphere. **Not appro
 - The Voter Assistant is pure retrieval: it never generates text, it returns approved text with its source, or abstains.
 
 ## Quick start
-See `SETUP_NEW_PC.md` for a full walkthrough.
+See `docs/project/PROJECT_README.md` for full setup steps.
 ```
 python -m venv .venv && .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
