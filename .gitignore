@@ -23,3 +23,14 @@ voice_test/
 models/
 .env
 private/
+
+# added by tidy_repo.py
+.env.server
+models/*.joblib
+backup_before_vm_sync*/
+compare_vm.ps1
+tracked.txt
+root.txt
+frontend/node_modules/
+frontend/dist/
+frontend/.env
