@@ -42,8 +42,8 @@ notebooks/    Organiser starter notebooks
 Backend (Python 3.12). Full steps: [docs/project/PROJECT_README.md](docs/project/PROJECT_README.md).
 
 ```
-git clone https://github.com/Zeenah-Yusuf/civicsphere-ng.git
-cd civicsphere-ng
+git clone https://github.com/Zeenah-Yusuf/CivicSphere-AI4Elections-Hackathon.git
+cd CivicSphere-AI4Elections-Hackathon
 python -m venv .venv && .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env     # fill DATABASE_URL and ADMIN_KEY
