@@ -13,19 +13,33 @@ from PIL import Image, ImageDraw, ImageFont
 HUB = ("All links", "https://github.com/Zeenah-Yusuf/CivicSphere-AI4Elections-Hackathon#live")
 SITES = [
     ("Microsoft Azure", ""),   # fill in when deployed
-    ("Cloudflare", "https://civicsphere-ng.nexus-safesphere.workers.dev/"),        # fill in, e.g. https://civicsphere-ng.<name>.workers.dev
+    ("Cloudflare", "https://civicsphere-ng.nexus-safesphere.workers.dev"),
     ("Lovable", "https://civicsphere-ng.lovable.app"),
 ]
 GREEN = (11, 107, 58)
+# logo for the middle of each code: the original PNG if it is still in Downloads, else the app's copy
+LOGO_FILES = [pathlib.Path.home() / "Downloads" / "civicsphere-logo-emblem.png",
+              pathlib.Path("frontend/public/brand/civicsphere-logo-emblem.webp")]
+LOGO = next((p for p in LOGO_FILES if p.exists()), None)
 OUT = pathlib.Path("docs/project/qr")
 OUT.mkdir(parents=True, exist_ok=True)
 
 
 def make(url, size=600):
-    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=4)
+    # highest error correction, so the code still scans with the logo covering its middle
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H, box_size=10, border=4)
     qr.add_data(url)
     qr.make(fit=True)
-    return qr.make_image(fill_color=GREEN, back_color="white").convert("RGB").resize((size, size), Image.NEAREST)
+    img = qr.make_image(fill_color=GREEN, back_color="white").convert("RGB").resize((size, size), Image.NEAREST)
+    if LOGO:
+        side = int(size * 0.22)                       # logo covers about 5% of the code
+        logo = Image.open(LOGO).convert("RGBA")
+        logo.thumbnail((side, side), Image.LANCZOS)
+        pad = int(side * 0.12)
+        box = Image.new("RGBA", (logo.width + 2 * pad, logo.height + 2 * pad), "white")
+        box.paste(logo, (pad, pad), logo)
+        img.paste(box, ((size - box.width) // 2, (size - box.height) // 2), box)
+    return img
 
 
 def font(size, bold=False):
@@ -41,6 +55,7 @@ def slug(label):
     return label.lower().replace(" ", "_")
 
 
+print(f"logo in the middle: {LOGO}" if LOGO else "logo not found: codes made without it")
 codes = [HUB] + [(label, url) for label, url in SITES if url]
 for label, url in codes:
     path = OUT / f"qr_{slug(label)}.png"
