@@ -29,7 +29,7 @@ To answer voter questions from approved sources in five languages, and to evalua
 
 - Sources checked by Precious Kulutuye against the Electoral Act 2026 and INEC pages. English for CS-003 to CS-008 corrected; new entries CS-101 (help for voters with a disability, section 54), CS-107 (collecting a PVC), CS-108 (INEC Citizens Contact Centre) and CS-109 (2027 election dates from INEC's revised timetable).
 - Held back: voting hours (until INEC's notice of poll), "what to bring" (covered by CS-003), "who declares results" (covered by CS-008) and a general 2027 procedure note. Topics without an official source (for example pregnant or nursing voters) are refused and pointed to INEC.
-- Corpus rows after the update: 224 (60 approved answer rows, 133 paraphrase variants, 37 out-of-scope examples).
+- Corpus rows after the update: 239 (60 approved answer rows, 142 paraphrase variants, 37 out-of-scope examples).
 
 ## 3. Collection process
 
