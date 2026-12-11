@@ -10,7 +10,7 @@ Built for the **#AI4Elections Hackathon 2026, Track 3 (Inclusive and Multilingua
 | What | Address |
 |---|---|
 | Web app (Azure) | [TO FILL: Azure address] |
-| Web app (Cloudflare, backup) |https://civicsphere-ng.zeedexx699.workers.dev/ |
+| Web app (Cloudflare, backup) |https://civicsphere-ng.nexus-safesphere.workers.dev/ |
 | Web app (Lovable, original build) | https://civicsphere-ng.lovable.app |
 | API and its documentation | https://civicsphere-ng.duckdns.org/docs |
 | Demo video | [TO FILL] |

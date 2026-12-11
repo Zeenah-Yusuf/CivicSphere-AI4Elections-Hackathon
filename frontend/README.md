@@ -30,7 +30,7 @@ it, use `--no-webstorage`). Node.js 22 needs nothing extra.
 
 The address of the backend is fixed when you build, so set `VITE_API_BASE_URL` first.
 
-- **Cloudflare Workers** (default build): `npm run build`, then `npx wrangler deploy --config .output/server/wrangler.json --name civicsphere-ng`. Live at https://civicsphere-ng.zeedexx699.workers.dev.
+- **Cloudflare Workers** (default build): `npm run build`, then `npx wrangler deploy --config .output/server/wrangler.json --name civicsphere-ng`. Live at https://civicsphere-ng.nexus-safesphere.workers.dev.
 - **Node server** (for example an Azure virtual machine): build with the environment variable
   `NITRO_PRESET=node-server`, then run `node .output/server/index.mjs` (port 3000 by default; set `PORT` to change it).
 

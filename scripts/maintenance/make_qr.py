@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 HUB = ("All links", "https://github.com/Zeenah-Yusuf/civicsphere-ng#live")
 SITES = [
     ("Microsoft Azure", ""),   # fill in when deployed
-    ("Cloudflare", "https://civicsphere-ng.zeedexx699.workers.dev/"),        # fill in, e.g. https://civicsphere-ng.<name>.workers.dev
+    ("Cloudflare", "https://civicsphere-ng.nexus-safesphere.workers.dev/"),        # fill in, e.g. https://civicsphere-ng.<name>.workers.dev
     ("Lovable", "https://civicsphere-ng.lovable.app"),
 ]
 GREEN = (11, 107, 58)
