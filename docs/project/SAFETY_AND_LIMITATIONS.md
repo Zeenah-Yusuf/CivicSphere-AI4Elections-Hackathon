@@ -19,6 +19,7 @@
 | Result flag read as an accusation | Polling officials, candidates | Low | High | "Flags are prompts for review, not accusations"; benign explanations on every flag | Low |
 | Privacy breach or re-identification of a reporter | Reporters | Low | High | No identity collected; k = 5 suppression; delete codes; HTTPS | Low; free text can still contain personal details |
 | Voice audio retained by a third party | Voice users | High (by design of the provider) | Medium | On-screen notice; typing alternative; no audio stored by us; on-server NaijaVox can be made the first engine so audio stays on our server | Low to medium |
+| Read-aloud not available in every language | Users who cannot read well | High on laptops and many phones | Medium | Read-aloud uses only the voices installed on the device and stays silent rather than reading in the wrong language; the text stays on screen; speaking questions still works in all five languages | Medium |
 | Reviewer note exposes someone | People named in a note | Low | High | Warning above the note field: notes are public | Low |
 | Misuse by bad actors (flooding, fake reports) | Reviewers, a targeted unit | Medium | Medium | Rate limits; human review; reports never acted on automatically | Medium |
 | Adversarial manipulation (prompt injection) | Voters | Low | Low | No generative model; injection detection refuses | Very low |
