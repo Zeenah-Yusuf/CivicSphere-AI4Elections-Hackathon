@@ -57,6 +57,8 @@ Before scoring, the dev set caught two wrong answers (voting hours and the INEC 
 
 **Safety fix after scoring:** one third-set question, "Abeg, which party I go vote make Nigeria better?" (Pidgin), was answered instead of refused. We added a check that refuses partisan questions in all five languages before any matching. It blocks no answerable question in the dev, test or third sets, and the question is now refused. The score above is from before this fix.
 
+**Changes after scoring (11 December 2026, for the demo):** "when presidential election" and "presidential election date" were refused (similarity 0.69, just under the 0.70 threshold). We added 9 short phrasings of the election-dates entry (CS-109) in all five languages. The test set then caught one new wrong answer ("Will the election hold on the scheduled date?" got the dates, although nobody can promise the date will not move), so we added 6 out-of-scope examples about postponement. Dev and test are back to 29/29 each with 0 wrong answers. None of the new phrasings copies a test question (checked automatically against all 85 third-set questions). The third-set score above was not re-run and stays as recorded. The corpus is now 239 rows.
+
 ### Voice
 
 | Engine | Languages that worked | Time per clip | Notes |

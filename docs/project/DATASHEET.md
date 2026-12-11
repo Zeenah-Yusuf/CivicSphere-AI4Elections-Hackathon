@@ -18,7 +18,7 @@ To answer voter questions from approved sources in five languages, and to evalua
 ## 2. Composition
 
 - **A. Organiser pack:** polling units (900), results (900), held-out anomaly labels, incident reports, misinformation claims (300), accessibility survey (500), logistics deliveries, multilingual FAQ (20). Fields: see `data/synthetic/DATA_DICTIONARY.md`. Fully synthetic.
-- **B. Answer corpus:** one record per approved answer: id (`CS-001` to `CS-008` and further entries), language, question, answer, citation, source date, review status. On 10 December 2026: 12 approved entries (CS-001 to CS-008, CS-101, CS-107, CS-108, CS-109), each in 5 languages (60 answer rows), 133 paraphrase variants and 31 out-of-scope examples: 224 rows in all. Also out-of-scope decoys (`OOS-###`) used only to trigger refusals.
+- **B. Answer corpus:** one record per approved answer: id (`CS-001` to `CS-008` and further entries), language, question, answer, citation, source date, review status. On 10 December 2026: 12 approved entries (CS-001 to CS-008, CS-101, CS-107, CS-108, CS-109), each in 5 languages (60 answer rows), 133 paraphrase variants and 37 out-of-scope examples: 239 rows in all. Also out-of-scope decoys (`OOS-###`) used only to trigger refusals.
 - **C. Translations:** Hausa, Yoruba, Igbo and Pidgin versions of B, paraphrase variants (`CS-###v#`) and interface messages.
 - **D. Question sets:** dev (18) and test (17) in English and Pidgin; third set from reviewers: 60 questions in Hausa, Yoruba and Igbo (20 each) and 25 in English and Pidgin, each labelled with the expected answer id or REFUSE.
 - **E. Voice clips:** 40 WAV files, 16 kHz mono, 1.7 to 10.5 s; the 8 core questions in 5 languages, with reference transcripts.
@@ -29,7 +29,7 @@ To answer voter questions from approved sources in five languages, and to evalua
 
 - Sources checked by Precious Kulutuye against the Electoral Act 2026 and INEC pages. English for CS-003 to CS-008 corrected; new entries CS-101 (help for voters with a disability, section 54), CS-107 (collecting a PVC), CS-108 (INEC Citizens Contact Centre) and CS-109 (2027 election dates from INEC's revised timetable).
 - Held back: voting hours (until INEC's notice of poll), "what to bring" (covered by CS-003), "who declares results" (covered by CS-008) and a general 2027 procedure note. Topics without an official source (for example pregnant or nursing voters) are refused and pointed to INEC.
-- Corpus rows after the update: 224 (60 approved answer rows, 133 paraphrase variants, 31 out-of-scope examples).
+- Corpus rows after the update: 224 (60 approved answer rows, 133 paraphrase variants, 37 out-of-scope examples).
 
 ## 3. Collection process
 

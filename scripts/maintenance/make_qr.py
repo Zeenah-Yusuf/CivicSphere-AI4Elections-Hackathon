@@ -1,0 +1,65 @@
+"""Makes the CivicSphere NG QR codes.
+A QR code can hold only one link that phones open with a tap, so the main code points to the
+"Live" list in the README, which shows all the web app addresses. Separate codes are made for
+each address too, plus one sheet with all of them and their labels.
+  pip install "qrcode[pil]"
+  python make_qr.py            (fill in the addresses below first; empty ones are skipped)
+Files are written to docs/project/qr/."""
+import pathlib
+
+import qrcode
+from PIL import Image, ImageDraw, ImageFont
+
+HUB = ("All links", "https://github.com/Zeenah-Yusuf/civicsphere-ng#live")
+SITES = [
+    ("Microsoft Azure", ""),   # fill in when deployed
+    ("Cloudflare", ""),        # fill in, e.g. https://civicsphere-ng.<name>.workers.dev
+    ("Lovable", "https://civicsphere-ng.lovable.app"),
+]
+GREEN = (11, 107, 58)
+OUT = pathlib.Path("docs/project/qr")
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def make(url, size=600):
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=4)
+    qr.add_data(url)
+    qr.make(fit=True)
+    return qr.make_image(fill_color=GREEN, back_color="white").convert("RGB").resize((size, size), Image.NEAREST)
+
+
+def font(size, bold=False):
+    for name in (["arialbd.ttf", "DejaVuSans-Bold.ttf"] if bold else ["arial.ttf", "DejaVuSans.ttf"]):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
+def slug(label):
+    return label.lower().replace(" ", "_")
+
+
+codes = [HUB] + [(label, url) for label, url in SITES if url]
+for label, url in codes:
+    path = OUT / f"qr_{slug(label)}.png"
+    make(url).save(path)
+    print(f"{path}  ->  {url}")
+
+# one sheet with every code and its label
+cell, pad, head = 420, 40, 120
+w = pad + len(codes) * (cell + pad)
+h = head + cell + 130
+sheet = Image.new("RGB", (w, h), "white")
+d = ImageDraw.Draw(sheet)
+d.text((w // 2, 55), "CivicSphere NG: scan to open", fill=GREEN, font=font(44, True), anchor="mm")
+for i, (label, url) in enumerate(codes):
+    x = pad + i * (cell + pad)
+    sheet.paste(make(url, cell), (x, head))
+    d.text((x + cell // 2, head + cell + 30), label, fill=(30, 30, 30), font=font(30, True), anchor="mm")
+    short = url.replace("https://", "")
+    d.text((x + cell // 2, head + cell + 72), short if len(short) <= 44 else short[:41] + "...",
+           fill=(90, 90, 90), font=font(18), anchor="mm")
+sheet.save(OUT / "qr_sheet.png")
+print(f"{OUT / 'qr_sheet.png'}  (all codes with labels)")
