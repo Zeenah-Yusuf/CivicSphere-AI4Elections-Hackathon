@@ -35,3 +35,6 @@ frontend/node_modules/
 frontend/dist/
 frontend/.env
 SETUP_NEW_PC.md
+
+frontend/.output/
+frontend/.wrangler/

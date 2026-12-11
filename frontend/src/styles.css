@@ -1,0 +1,339 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource/noto-sans/latin-400.css";
+@import "@fontsource/noto-sans/latin-500.css";
+@import "@fontsource/noto-sans/latin-600.css";
+@import "@fontsource/noto-sans/latin-700.css";
+@import "@fontsource/noto-sans/latin-800.css";
+@import "@fontsource/noto-sans/latin-ext-400.css";
+@import "@fontsource/noto-sans/latin-ext-500.css";
+@import "@fontsource/noto-sans/latin-ext-600.css";
+@import "@fontsource/noto-sans/latin-ext-700.css";
+@import "@fontsource/noto-sans/latin-ext-800.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+/* Type scale: body 20px, headings 28–36px. */
+@theme {
+  --text-xs: 1rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 1.125rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.25rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 1.2;
+  --text-5xl: 2.25rem;
+  --text-5xl--line-height: 1.2;
+}
+
+@theme inline {
+  --font-sans: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-border: var(--info-border);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-border: var(--danger-border);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem; /* rounded-xl = 16px card corners */
+  --background: oklch(0.98 0.01 87.5); /* #FBF8F1 warm cream */
+  --foreground: oklch(0.218 0 0); /* #1A1A1A */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.218 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.218 0 0);
+  --primary: oklch(0.465 0.114 153.7); /* #0B6B3A */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.946 0.014 155.6); /* #E6F0E9 */
+  --secondary-foreground: oklch(0.38 0.1 153.7);
+  --muted: oklch(0.955 0.012 87.5);
+  --muted-foreground: oklch(0.41 0.011 84.6); /* #4D4A44, 8:1 on cream */
+  --accent: oklch(0.75 0.155 80.4); /* #E0A100 amber, highlights only */
+  --accent-foreground: oklch(0.218 0 0);
+  --destructive: oklch(0.5 0.182 29.5);
+  --destructive-foreground: oklch(1 0 0);
+  --warning: oklch(0.96 0.041 88.8);
+  --warning-foreground: oklch(0.36 0.08 70);
+  --warning-border: oklch(0.75 0.155 80.4);
+  --info: oklch(0.95 0.03 250);
+  --info-foreground: oklch(0.35 0.1 255);
+  --info-border: oklch(0.423 0.111 255.1);
+  --danger: oklch(0.96 0.03 25);
+  --danger-foreground: oklch(0.42 0.16 29.5);
+  --danger-border: oklch(0.5 0.182 29.5);
+  --border: oklch(0.88 0.015 85);
+  --input: oklch(0.615 0.019 84.6); /* #8A8478, 3.5:1 on cream */
+  --ring: oklch(0.465 0.114 153.7);
+  --chart-1: oklch(0.465 0.114 153.7);
+  --chart-2: oklch(0.75 0.155 80.4);
+  --chart-3: oklch(0.6 0.1 152);
+  --chart-4: oklch(0.41 0.011 84.6);
+  --chart-5: oklch(0.7 0.12 60);
+  --sidebar: oklch(0.98 0.01 87.5);
+  --sidebar-foreground: oklch(0.218 0 0);
+  --sidebar-primary: oklch(0.465 0.114 153.7);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.946 0.014 155.6);
+  --sidebar-accent-foreground: oklch(0.38 0.1 153.7);
+  --sidebar-border: oklch(0.88 0.015 85);
+  --sidebar-ring: oklch(0.465 0.114 153.7);
+}
+
+/* High-contrast mode (Settings toggle) */
+html.hc {
+  --foreground: oklch(0 0 0);
+  --card-foreground: oklch(0 0 0);
+  --primary: oklch(0.34 0.1 152);
+  --secondary: oklch(0.92 0.04 152);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(1 0 0);
+  --muted-foreground: oklch(0.15 0 0);
+  --accent: oklch(0.82 0.17 80);
+  --accent-foreground: oklch(0 0 0);
+  --warning: oklch(0.92 0.12 90);
+  --warning-foreground: oklch(0 0 0);
+  --warning-border: oklch(0 0 0);
+  --info-foreground: oklch(0 0 0);
+  --info-border: oklch(0 0 0);
+  --danger-foreground: oklch(0 0 0);
+  --danger-border: oklch(0 0 0);
+  --border: oklch(0 0 0);
+  --input: oklch(0 0 0);
+  --ring: oklch(0 0 0);
+}
+
+/* Large-text mode (Settings toggle) */
+html.lt {
+  font-size: 125%;
+}
+
+/* Easy mode adds a little more scale and keeps dense controls comfortably separated. */
+html.easy {
+  font-size: 140%;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.55;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+@utility tap-target {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  min-width: 3.5rem;
+}
+
+/* Visual system overrides (unlayered, so they win over utilities). */
+/* Minimum touch target 56px. */
+.min-h-12 { min-height: 3.5rem; }
+:where(button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])) { min-height: 3.5rem; }
+/* One thin border on cards; high contrast keeps thicker borders. */
+html:not(.hc) .border-2 { border-width: 1px; }
+/* No heavy shadows. */
+.shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent); }
+/* Readable line length. */
+main :where(p, li, label, dd) { max-width: 65ch; }
+/* No sideways scrolling at 200% zoom. */
+html, body { max-width: 100%; overflow-x: clip; }
+main img { max-width: 100%; height: auto; }
+/* Longer labels wrap only between words; buttons grow taller as needed. */
+@layer base {
+  :where(button, a, label, summary, [role="tab"], h1, h2, h3, p, li, dt, dd, option) {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  :where(main, nav, footer) :where(p, li, label, button, a) { hyphens: none; }
+  :where(button, a, [role="tab"]) { white-space: normal; }
+  :where(button) { height: auto; }
+  :where(li, [role="tab"]) { min-width: 0; }
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+html.hc :focus-visible {
+  outline-width: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep visual checkbox sizes but give their associated labels a full touch area. */
+label[for] { display: inline-flex; align-items: center; min-height: 3.5rem; }
+:where(button, [role="switch"], summary, input[type="range"]) { min-height: 3.5rem; min-width: 3.5rem; }
+:where(button, [role="tab"]) { padding-block: 0.5rem; }
+button[aria-label] svg { flex-shrink: 0; }
+/* The logo still links Home; hide the duplicate Home control in enlarged modes. */
+html:is(.easy, .lt) .header-home { display: none; }
+/* Honour normal word wrapping even when legacy utility classes request otherwise. */
+.wrap-anywhere, .break-all, .break-words { overflow-wrap: normal; word-break: normal; }
+
+/* Reserve the actual translated menu height, including enlarged text and safe areas. */
+.app-shell { --bottom-nav-height: 6rem; }
+.app-footer { padding-bottom: calc(var(--bottom-nav-height) + 2rem); }
+main :where(section, form, ul, div) { min-width: 0; }
+main :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { max-width: 100%; min-width: 0; }
+label:has(> input:not([type="checkbox"]):not([type="radio"])) { flex-direction: column; align-items: stretch; }
+.app-dialog { max-width: calc(100% - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
+.app-dialog :where(h2) { padding-right: 3rem; line-height: 1.4; }
+main h1[tabindex="-1"]:focus { outline: none; }
+
+@media (max-width: 639px) {
+  .header-brand { max-width: 9rem; }
+  .app-dialog {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 1rem);
+    translate: -50% 0;
+    transform: none;
+    border-radius: 1rem 1rem 0 0;
+    padding: 1.5rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  }
+  .bottom-navigation a { font-size: 0.875rem; }
+  main :where(button, a) { max-width: 100%; }
+  main :where(button, a) > svg { flex-shrink: 0; }
+  main :where(p, h1, h2, h3, label) { letter-spacing: 0; }
+  html:is(.lt, .easy) .header-brand { display: none; }
+}
