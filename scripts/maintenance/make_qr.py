@@ -10,7 +10,7 @@ import pathlib
 import qrcode
 from PIL import Image, ImageDraw, ImageFont
 
-HUB = ("All links", "https://github.com/Zeenah-Yusuf/civicsphere-ng#live")
+HUB = ("All links", "https://github.com/Zeenah-Yusuf/CivicSphere-AI4Elections-Hackathon#live")
 SITES = [
     ("Microsoft Azure", ""),   # fill in when deployed
     ("Cloudflare", "https://civicsphere-ng.nexus-safesphere.workers.dev/"),        # fill in, e.g. https://civicsphere-ng.<name>.workers.dev
