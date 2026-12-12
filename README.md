@@ -106,7 +106,7 @@ With thanks to our Igbo language reviewer.
 
 ## AI assistance disclosure
 
-Code, drafts and evaluation scripts were written with the help of Claude (Anthropic), and the first version of the web app was built with Lovable. The team checked them by running the unit, integration and app tests, evaluating on held-out sets, and reviewing outputs. Non-English answers were machine-drafted, then corrected and signed off by native-speaker reviewers (see [docs/project/DATASHEET.md](docs/project/DATASHEET.md)).
+Code, drafts and evaluation scripts were reviewed with the help of Claude (Anthropic), and the first version of the web app was built with Lovable. The team checked them by running the unit, integration and app tests, evaluating on held-out sets, and reviewing outputs. Non-English answers were machine-drafted, then corrected and signed off by native-speaker reviewers (see [docs/project/DATASHEET.md](docs/project/DATASHEET.md)).
 
 ## On-server voice fallback
 
