@@ -69,7 +69,7 @@ npm test
 
 | Module | Track | What it does | Evaluation result |
 |---|---|---|---|
-| Voter Assistant | 3 | Cited retrieval in en, pcm, ha, yo, ig with decoys and abstention; answers in the language asked | Dev 29/29 and test 29/29 with 0 wrong. Independent third set: **58/85 (68%)**, 9 wrong, most misses were refusals |
+| Voter Assistant | 3 | Cited retrieval in en, pcm, ha, yo, ig with decoys and abstention; answers in the language asked | Dev 29/29 and test 29/29 with 0 wrong. Independent third set: **58/85 (68%)**, 9 wrong, most misses were refusals; 62/85 after targeted fixes (set no longer held out) |
 | Voice | 3 | Speech to text (YarnGPT, with NaijaVox on our server as fallback) | 40 clips in 5 languages: **37/40 right answers, 3 refusals, 0 wrong**; median 2.3 s |
 | Claim Desk | 1 | Nearest reviewed claim, risk priority, abstains on new claims | 0.46 accuracy at full coverage on unseen templates; triage only |
 | Result Checker | 2 | Rule engine (5 anomaly types) plus statistical watchlist | Rules: precision 1.00, recall 1.00 on 42 injected anomalies |
