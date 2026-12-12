@@ -61,6 +61,10 @@ export function ReportScreen() {
         <EyeOff aria-hidden className="mt-0.5 size-6 shrink-0" />{t("noIdentity")}
       </p>
 
+      <a href="tel:112" className="flex min-h-12 items-start gap-3 rounded-xl border-2 border-primary p-4 font-bold text-primary underline-offset-4 hover:underline">
+        <ShieldAlert aria-hidden className="mt-0.5 size-6 shrink-0" />{t("emergency112")}
+      </a>
+
       <p className="font-semibold text-muted-foreground">{t("reportPrivacy")}</p>
 
       <form onSubmit={onSubmit} className="space-y-5" noValidate>

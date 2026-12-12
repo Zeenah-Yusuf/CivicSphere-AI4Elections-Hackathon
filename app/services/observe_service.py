@@ -1,10 +1,12 @@
 import hashlib
-from datetime import datetime, timezone
+import re
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import audit
+from app.core.config import settings
 from app.core.guardrails import PII
 from app.core.privacy import delete_code, verify_delete_code
 from app.ml import triage
@@ -26,6 +28,27 @@ def _ts(value: str | None) -> datetime:
         return datetime.utcnow()
 
 
+SAFETY_CATEGORIES = {"intimidation"}
+
+
+async def _flag_cluster(db: AsyncSession, pu_id: str) -> None:
+    """Several open reports from one polling unit in a short time: move them to the top of the reviewer queue
+    and label them. Reviewers still decide what to do; nothing is sent to anyone automatically."""
+    since = datetime.utcnow() - timedelta(hours=settings.CLUSTER_WINDOW_HOURS)
+    items = (await db.execute(select(ReviewItem).where(
+        ReviewItem.source_module == "observe", ReviewItem.pu_id == pu_id, ReviewItem.status == "open",
+        ReviewItem.created_at >= since))).scalars().all()
+    n = len(items)
+    if n < settings.CLUSTER_MIN:
+        return
+    label = f"[Cluster: {n} open reports at this unit in {settings.CLUSTER_WINDOW_HOURS} h] "
+    for it in items:
+        it.priority = max(it.priority, 1.0)
+        it.summary = label + re.sub(r"^\[Cluster: [^\]]*\] ", "", it.summary)
+    await db.flush()
+    await audit.append(db, "observe", "report_cluster", {"pu_id": pu_id, "open_reports": n})
+
+
 async def file_report(db: AsyncSession, op: dict) -> dict:
     h = hashlib.sha256(op["operation_id"].encode()).hexdigest()
     incident_id, receipt = "OBS-" + h[:16], "RCPT-" + h[:10].upper()
@@ -42,6 +65,8 @@ async def file_report(db: AsyncSession, op: dict) -> dict:
         severity = op["severity_hint"]
     else:
         severity = triage.predict(op["category"], desc)[0]
+    if op["category"] in SAFETY_CATEGORIES:
+        severity = max(severity, 3)  # threats to people always reach reviewers early
 
     db.add(Report(incident_id=incident_id, timestamp=_ts(op.get("client_timestamp")), state=unit.state, lga=unit.lga,
                   pu_id=unit.pu_id, category=op["category"], description=desc, severity_0_4=severity,
@@ -52,6 +77,7 @@ async def file_report(db: AsyncSession, op: dict) -> dict:
     await db.flush()
     await audit.append(db, "observe", "report_filed", {
         "incident_id": incident_id, "pu_id": unit.pu_id, "category": op["category"], "severity": severity})
+    await _flag_cluster(db, unit.pu_id)
     return {"operation_id": op["operation_id"], "status": "accepted", "receipt": receipt, "severity": severity,
             "delete_code": delete_code(incident_id)}
 

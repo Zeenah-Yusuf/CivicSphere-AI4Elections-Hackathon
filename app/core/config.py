@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     LOCAL_STT_PRELOAD: bool = True
     AUDIO_DIR: str = "static/audio"
     AUTO_LANGUAGE: bool = True  # answer in the language the person used
+    CLUSTER_MIN: int = 3
+    CLUSTER_WINDOW_HOURS: int = 2
     EVIDENCE_DIR: str = "private/evidence"  # never served publicly
     MAX_PHOTO_BYTES: int = 6_000_000
     MAX_PHOTOS_PER_ITEM: int = 3

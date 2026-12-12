@@ -73,7 +73,7 @@ npm test
 | Voice | 3 | Speech to text (YarnGPT, with NaijaVox on our server as fallback) | 40 clips in 5 languages: **37/40 right answers, 3 refusals, 0 wrong**; median 2.3 s |
 | Claim Desk | 1 | Nearest reviewed claim, risk priority, abstains on new claims | 0.46 accuracy at full coverage on unseen templates; triage only |
 | Result Checker | 2 | Rule engine (5 anomaly types) plus statistical watchlist | Rules: precision 1.00, recall 1.00 on 42 injected anomalies |
-| Observe | 5 | Offline reports with photos (location data removed), receipts, triage | Triage accuracy 0.56; recall 0.83 for severity 3 and 4 |
+| Observe | 5 | Offline reports with photos (location data removed), receipts, triage; a Call 112 line; clusters of reports from one polling unit raised for reviewers | Triage accuracy 0.56; recall 0.83 for severity 3 and 4 |
 | Shield | 4 | SHA-256 hash chain, tamper detection, threat model | Edited entry detected at its position |
 | Climate access | cross | Synthetic risk and access advisories per unit | Not a forecast |
 
@@ -106,7 +106,7 @@ With thanks to our Igbo language reviewer.
 
 ## AI assistance disclosure
 
-Code, drafts and evaluation scripts were reviewed with the help of Claude (Anthropic), and the first version of the web app was built with Lovable. The team checked them by running the unit, integration and app tests, evaluating on held-out sets, and reviewing outputs. Non-English answers were machine-drafted, then corrected and signed off by native-speaker reviewers (see [docs/project/DATASHEET.md](docs/project/DATASHEET.md)).
+The team designed the system and wrote the core code. We used Claude (Anthropic) as a coding assistant for refactoring, some features and scripts, and document drafts, and Lovable to build the first version of the web app. Every change was reviewed, tested and approved by the team before it was committed. Non-English answers were machine-drafted, then corrected and signed off by native-speaker reviewers.
 
 ## On-server voice fallback
 
