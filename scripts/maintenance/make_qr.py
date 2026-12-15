@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HUB = ("All links", "https://github.com/Zeenah-Yusuf/CivicSphere-AI4Elections-Hackathon#live")
 SITES = [
-    ("Microsoft Azure", ""),   # fill in when deployed
+    ("Microsoft Azure", "https://civicsphere-ng.southafricanorth.cloudapp.azure.com"),   # fill in when deployed
     ("Cloudflare", "https://civicsphere-ng.nexus-safesphere.workers.dev"),
     ("Lovable", "https://civicsphere-ng.lovable.app"),
 ]
