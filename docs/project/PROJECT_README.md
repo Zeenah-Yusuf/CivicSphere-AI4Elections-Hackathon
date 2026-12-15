@@ -1,4 +1,4 @@
-# CivicSphere NG
+﻿# CivicSphere NG
 
 > A cited, multilingual, voice-first civic information and reporting tool for Nigerian voters, with one human review queue behind it.
 > **Track:** 3, Inclusive and Multilingual Civic Tech (primary), with modules for Tracks 1, 2, 4 and 5 | **Team:** Nexus SafeSphere | **Status:** Prototype
@@ -34,7 +34,7 @@ Full problem statement: [`docs/project/PROBLEM_STATEMENT.md`](docs/project/PROBL
 - Web app (backups): https://civicsphere-ng.nexus-safesphere.workers.dev and https://civicsphere-ng.lovable.app
 - API (live): https://civicsphere-ng.southafricanorth.cloudapp.azure.com/v1/health, interactive docs at https://civicsphere-ng.southafricanorth.cloudapp.azure.com/docs (backup on Oracle Cloud: https://civicsphere-ng.duckdns.org/docs)
 - Demo video (3 minutes): [TO FILL: link]
-- Screenshots: [`docs/project/screenshots/`](docs/project/screenshots/) [TO FILL]
+- Screenshots: [`screenshots/`](screenshots/) (home, Hausa voice answer, answer with source, report receipt, reviewer queue)
 
 ## Repository layout
 
