@@ -6,9 +6,9 @@ CivicSphere NG is a progressive web app backed by one API. The polling unit is t
 
 ```mermaid
 flowchart LR
-  V[Voter / reporter<br>phone browser] --> UI[Web app<br>Cloudflare Pages]
+  V[Voter / reporter<br>phone browser] --> UI[Web app<br>Azure VM, Node]
   R[Reviewer] --> UI
-  UI -->|HTTPS| API[FastAPI on Oracle VM<br>behind Caddy]
+  UI -->|HTTPS| API[FastAPI on Azure VM<br>behind Caddy]
   API --> VA[Voter Assistant<br>bge-m3 retrieval]
   API --> STT[YarnGPT<br>speech-to-text]
   API --> CD[Claim Desk]
@@ -36,7 +36,7 @@ flowchart LR
 | Review queue | One queue, decisions, reporter notes | FastAPI, Postgres | Lead engineer |
 | Evidence log | Tamper-evident record | HMAC-SHA-256 chain, Postgres advisory lock | Lead engineer |
 | Database | All records | Neon Postgres (managed, TLS) | Lead engineer |
-| Hosting | API on Oracle Cloud Ubuntu VM, HTTPS by Caddy, systemd service | Oracle Cloud, Caddy, DuckDNS | Lead engineer |
+| Hosting | Web app and API on one Microsoft Azure Ubuntu VM (South Africa North), HTTPS by Caddy, systemd services; backups: API on an Oracle Cloud VM, web app on Cloudflare Workers and Lovable | Microsoft Azure, Caddy, Oracle Cloud, DuckDNS, Cloudflare | Lead engineer |
 
 <!-- update 9 Dec 2026: before 3. Data flow -->
 ### Added on 9 December 2026
@@ -93,8 +93,8 @@ flowchart LR
 ## 7. Deployment and operations
 
 - **Local:** see the README quick start.
-- **Server:** Oracle Cloud Ubuntu VM (4 OCPU, 23 GB RAM), `backend/deploy/` holds the systemd unit, Caddyfile and setup script. A free uptime monitor calls `/v1/health/db` every 4 minutes.
-- **Frontend:** static build on Cloudflare Pages.
+- **Server:** Microsoft Azure Ubuntu 24.04 VM (Standard D2as_v7: 2 vCPU, 8 GB RAM, 4 GB swap) in South Africa North; `azure_setup.sh` in the repo root installs everything and sets up the two systemd services and Caddy (HTTPS). Backup: the Oracle Cloud Ubuntu VM (4 OCPU, 23 GB RAM); `backend/deploy/` holds its systemd unit, Caddyfile and setup script. A free uptime monitor calls `/v1/health/db` every 4 minutes.
+- **Frontend:** Node server build (`NITRO_PRESET=node-server`) on the same Azure VM, behind Caddy; backup copies on Cloudflare Workers and Lovable.
 - **Offline:** the app shell loads offline; reports queue on the phone and sync later. Questions and voice need a connection.
 - **Resources:** the API uses about 0.5 GB RAM once the embedding model is loaded; voice needs no local model.
 

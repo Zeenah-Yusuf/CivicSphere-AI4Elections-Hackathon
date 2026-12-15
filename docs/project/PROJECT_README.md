@@ -30,8 +30,9 @@ Full problem statement: [`docs/project/PROBLEM_STATEMENT.md`](docs/project/PROBL
 
 ## Demo
 
-- Web app: [TO FILL: Cloudflare Pages URL]
-- API (live): https://civicsphere-ng.duckdns.org/v1/health, interactive docs at https://civicsphere-ng.duckdns.org/docs
+- Web app (main, Microsoft Azure): https://civicsphere-ng.southafricanorth.cloudapp.azure.com
+- Web app (backups): https://civicsphere-ng.nexus-safesphere.workers.dev and https://civicsphere-ng.lovable.app
+- API (live): https://civicsphere-ng.southafricanorth.cloudapp.azure.com/v1/health, interactive docs at https://civicsphere-ng.southafricanorth.cloudapp.azure.com/docs (backup on Oracle Cloud: https://civicsphere-ng.duckdns.org/docs)
 - Demo video (3 minutes): [TO FILL: link]
 - Screenshots: [`docs/project/screenshots/`](docs/project/screenshots/) [TO FILL]
 

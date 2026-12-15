@@ -11,7 +11,7 @@ This replaces the earlier contract. Changes since the last version:
 - Review queue items for reports now carry `receipt`, `category` and `report_status`.
 - Queue decisions now control report status: `needs_followup` = under review, `confirmed` = handled.
 
-Base URL: `VITE_API_BASE_URL` (`https://civicsphere-ng.duckdns.org`). All paths start with `/v1`.
+Base URL: `VITE_API_BASE_URL` (`https://civicsphere-ng.southafricanorth.cloudapp.azure.com` on the main Azure deployment; `https://civicsphere-ng.duckdns.org` on the Oracle backup). All paths start with `/v1`.
 Interactive docs: `<base>/docs`. JSON schema: `<base>/openapi.json`.
 
 Languages (`language` field): `en` English, `pcm` Pidgin, `ha` Hausa, `yo` Yoruba, `ig` Igbo.
