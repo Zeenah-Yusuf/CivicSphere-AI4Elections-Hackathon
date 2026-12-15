@@ -1,4 +1,4 @@
-# CivicSphere NG
+﻿# CivicSphere NG
 
 A cited, multilingual voter information and civic reporting app for Nigeria, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, by voice or text. Behind it is one shared, polling-unit-centred trust layer: a Voter Assistant, a Claim Desk, a Result Checker, offline-first reporting with photo evidence, one human review queue and a tamper-evident evidence log.
 
@@ -14,7 +14,6 @@ Built for the **#AI4Elections Hackathon 2026, Track 3 (Inclusive and Multilingua
 | Web app (Lovable, original build) | https://civicsphere-ng.lovable.app |
 | API and its documentation | https://civicsphere-ng.southafricanorth.cloudapp.azure.com/docs |
 | API (Oracle Cloud, backup) | https://civicsphere-ng.duckdns.org/docs |
-| Demo video | [TO FILL] |
 
 ## Principles (from the hackathon rules)
 
