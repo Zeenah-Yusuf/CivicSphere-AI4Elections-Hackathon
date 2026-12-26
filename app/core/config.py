@@ -32,6 +32,13 @@ class Settings(BaseSettings):
     LOCAL_STT_PRELOAD: bool = True
     AUDIO_DIR: str = "static/audio"
     AUTO_LANGUAGE: bool = True  # answer in the language the person used
+    # Translate-first matching (Azure AI Translator). Off until approved and tested; see translate_service.py
+    TRANSLATE_ENABLED: bool = False
+    TRANSLATE_LANGS: str = "ha,yo,ig"
+    TRANSLATE_TIMEOUT_S: float = 3.0
+    AZURE_TRANSLATOR_KEY: str = ""
+    AZURE_TRANSLATOR_REGION: str = ""  # e.g. southafricanorth; leave empty for a global resource
+    AZURE_TRANSLATOR_ENDPOINT: str = "https://api.cognitive.microsofttranslator.com"
     CLUSTER_MIN: int = 3
     CLUSTER_WINDOW_HOURS: int = 2
     EVIDENCE_DIR: str = "private/evidence"  # never served publicly

@@ -9,6 +9,7 @@ from app.core.config import settings
 from app.dependencies.database import SessionLocal
 from app.ml.embeddings import encode, encode_query, get_model
 from app.repositories.corpus import CorpusRepository
+from app.services import translate_service
 
 _index: dict = {"matrix": None, "candidates": []}
 _scope: dict = {"matrix": None}
@@ -39,6 +40,31 @@ SCOPE_TOPICS = {
 }
 
 
+def _rank(qs: list[np.ndarray]) -> list[tuple[str, float]]:
+    """Best score per answer topic over one or more query vectors (original question, and its English
+    translation when translate-first is on), highest first."""
+    best: dict[str, float] = {}
+    for q in qs:
+        sims = _index["matrix"] @ q
+        for c, s in zip(_index["candidates"], sims):
+            key = c.faq_id.split("#")[0]
+            if float(s) > best.get(key, -1.0):
+                best[key] = float(s)
+    return sorted(best.items(), key=lambda kv: kv[1], reverse=True)
+
+
+async def _query_vectors(text: str, language: str, translate: bool | None) -> tuple[list[np.ndarray], bool]:
+    """The question's vector, plus its English translation's when translate-first applies.
+    translate: None follows settings; True forces it on (comparison script); False turns it off."""
+    q = await asyncio.to_thread(encode_query, text)
+    if translate is False:
+        return [q], False
+    en = await translate_service.to_english(text, language, force=bool(translate))
+    if not en:
+        return [q], False
+    return [q, await asyncio.to_thread(encode_query, en)], True
+
+
 async def load_index() -> None:
     await asyncio.to_thread(get_model)
     async with SessionLocal() as s:
@@ -64,13 +90,15 @@ def _scope_check(q: np.ndarray) -> tuple[bool, float, str]:
     return float(sims[i]) >= settings.SCOPE_THRESHOLD, float(sims[i]), list(SCOPE_TOPICS)[i]
 
 
-async def answer(db: AsyncSession, text: str, language: str) -> dict:
+async def answer(db: AsyncSession, text: str, language: str, translate: bool | None = None) -> dict:
+    """translate: None follows settings; True or False forces translate-first on or off (comparison script)."""
     if _index["matrix"] is None:
         await load_index()
     if _index["matrix"] is None:
         return abstain("index_empty", language)
 
-    q = await asyncio.to_thread(encode_query, text)
+    qs, _translated = await _query_vectors(text, language, translate)
+    q = qs[0]
     diag: dict = {}
     if settings.USE_SCOPE_GUARD:
         ok, sc, topic = _scope_check(q)
@@ -78,13 +106,7 @@ async def answer(db: AsyncSession, text: str, language: str) -> dict:
         if not ok:
             return abstain("off_topic", language, **diag)
 
-    sims = _index["matrix"] @ q
-    best: dict[str, float] = {}
-    for c, s in zip(_index["candidates"], sims):
-        key = c.faq_id.split("#")[0]
-        if float(s) > best.get(key, -1.0):
-            best[key] = float(s)
-    ranked = sorted(best.items(), key=lambda kv: kv[1], reverse=True)
+    ranked = _rank(qs)
     top_id, top = ranked[0]
     diag["retrieved_candidates"] = len(ranked)
 
@@ -109,18 +131,12 @@ async def answer(db: AsyncSession, text: str, language: str) -> dict:
             "guardrail_passed": diag.get("guardrail_passed"), "retrieved_candidates": diag["retrieved_candidates"]}
 
 
-async def score_query(text: str) -> dict:
+async def score_query(text: str, language: str = "en", translate: bool | None = None) -> dict:
     """Retrieval scores only, no decision. Used by the threshold sweep."""
     if _index["matrix"] is None:
         await load_index()
-    q = await asyncio.to_thread(encode_query, text)
-    sims = _index["matrix"] @ q
-    best: dict[str, float] = {}
-    for c, s in zip(_index["candidates"], sims):
-        key = c.faq_id.split("#")[0]
-        if float(s) > best.get(key, -1.0):
-            best[key] = float(s)
-    ranked = sorted(best.items(), key=lambda kv: kv[1], reverse=True)
+    qs, _ = await _query_vectors(text, language, translate)
+    ranked = _rank(qs)
     real = [kv for kv in ranked if not kv[0].startswith("OOS-")]
     top_id, top = ranked[0]
     return {"top_id": top_id, "top": top, "margin": top - (real[1][1] if len(real) > 1 else 0.0)}
