@@ -32,6 +32,10 @@ class Settings(BaseSettings):
     LOCAL_STT_PRELOAD: bool = True
     AUDIO_DIR: str = "static/audio"
     AUTO_LANGUAGE: bool = True  # answer in the language the person used
+    # A question with report words ("queue", "vote buying") normally goes to the Report screen. If it strongly
+    # matches one of these rule answers instead, the answer is shown, with the Report button still offered.
+    REPORT_OVERRIDE_TOPICS: str = "CS-113,CS-114,CS-116,CS-117"
+    REPORT_OVERRIDE_SCORE: float = 0.80
     # Translate-first matching (Azure AI Translator). Off until approved and tested; see translate_service.py
     TRANSLATE_ENABLED: bool = False
     TRANSLATE_LANGS: str = "ha,yo,ig"

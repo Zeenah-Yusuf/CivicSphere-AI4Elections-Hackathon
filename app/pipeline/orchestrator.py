@@ -28,6 +28,19 @@ def _diag(src: dict | None = None) -> dict:
     }
 
 
+async def _rule_answer(db: AsyncSession, text: str, language: str) -> dict | None:
+    """A question about a rule (e.g. 'Is vote buying legal?', 'What if I am still in the queue at closing time?')
+    uses report words but asks for an answer. Show the approved answer only when it matches strongly."""
+    topics = {t.strip() for t in settings.REPORT_OVERRIDE_TOPICS.split(",") if t.strip()}
+    if not topics:
+        return None
+    res = await voter_service.answer(db, text, language)
+    if (res["status"] == "answered" and res.get("source_id") in topics
+            and (res.get("score") or 0) >= settings.REPORT_OVERRIDE_SCORE and check_output(res)):
+        return res
+    return None
+
+
 async def handle(db: AsyncSession, text: str, language: str, mode: str = "voter", pu_id: str | None = None) -> dict:
     chk = check_input(text, language)
     qhash = keyed_hash(chk.text)
@@ -39,7 +52,12 @@ async def handle(db: AsyncSession, text: str, language: str, mode: str = "voter"
         result = voter_service.abstain(chk.reason or "invalid_input", language)
     else:
         module = route(chk.text, mode)
-        if module != "voter":
+        override = None
+        if module == "observe" and mode == "voter":
+            override = await _rule_answer(db, chk.text, language)
+        if override is not None:
+            result = override
+        elif module != "voter":
             result = {"status": "handoff", "text": HANDOFF_TEXT[module], "module": module, "abstain_reason": None,
                       "source_id": None, "source": None, "source_date": None, "answer_language": None,
                       "answer_review_status": None, **_diag()}
@@ -61,5 +79,6 @@ async def handle(db: AsyncSession, text: str, language: str, mode: str = "voter"
             "answer_review_status": result.get("answer_review_status"),
             "abstain_reason": result.get("abstain_reason"), "module": result.get("module"),
             "advisories": advisories,
-            "next_page": suggest_page(chk.text or text, result["status"], result.get("module"), result.get("source_id")),
+            "next_page": suggest_page(chk.text or text, result["status"],
+                                      "observe" if override is not None else result.get("module"), result.get("source_id")),
             **_diag(result)}
