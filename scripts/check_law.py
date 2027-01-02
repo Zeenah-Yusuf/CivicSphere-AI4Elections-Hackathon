@@ -26,11 +26,13 @@ SAMPLES = [
 
 async def main():
     await law_service.load_index()
+    if law_service._index["matrix"] is None:
+        raise SystemExit("The law is not loaded yet: run python -m scripts.load_law first")
     for lang, q, want in SAMPLES:
         r = await law_service.search(q, lang)
         got = [x["section"] for x in r["results"]]
         ok = (want in got) if want else not got
-        print(f"{'OK ' if ok else 'MISS'} want {str(want):<5} got {str(got):<14} top {r['top_score']}  {q}")
+        print(f"{'OK ' if ok else 'MISS'} want {str(want):<5} got {str(got):<14} top {r.get('top_score')}  {q}")
     print(f"LAW_MIN_SCORE = {settings.LAW_MIN_SCORE}  (raise it if off-topic questions find sections;"
           " lower it if real questions find nothing)")
 

@@ -17,6 +17,12 @@ else:
 correct = fn = wrong_ans = refused_ok = wrongly_answered = 0
 fails = []
 with httpx.Client(timeout=60) as c:
+    try:
+        ok = c.get("http://127.0.0.1:8000/v1/health").status_code == 200
+    except httpx.HTTPError:
+        ok = False
+    if not ok:
+        sys.exit("The API is not ready yet (it needs about 2.5 minutes after a restart). Try again shortly.")
     for lang, q, exp in SET:
         r = c.post("http://127.0.0.1:8000/v1/ask", json={"text": q, "language": lang}).json()
         answered = r["status"] == "answered"

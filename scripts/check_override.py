@@ -5,6 +5,7 @@ import asyncio
 
 from app.core.config import settings
 from app.dependencies.database import SessionLocal
+from app.pipeline.router import looks_like_question
 from app.pipeline.router import route
 from app.services import voter_service
 
@@ -18,6 +19,8 @@ SAMPLES = [
     ("report", "en", "The queue is not moving and officials have not arrived"),
     ("report", "pcm", "Dem dey buy vote for my area now now"),
     ("report", "en", "Thugs are threatening voters on the queue"),
+    ("report", "pcm", "Dem dey share money make we vote their party"),
+    ("rule", "en", "what happens if someone pays me to vote"),
 ]
 
 
@@ -29,7 +32,7 @@ async def main():
             if route(q) != "observe":
                 print(f"{kind:<6} not a report route      {q}"); continue
             r = await voter_service.answer(db, q, lang)
-            ok = r["status"] == "answered" and r.get("source_id") in topics and (r.get("score") or 0) >= settings.REPORT_OVERRIDE_SCORE
+            ok = looks_like_question(q) and r["status"] == "answered" and r.get("source_id") in topics and (r.get("score") or 0) >= settings.REPORT_OVERRIDE_SCORE
             print(f"{kind:<6} {'ANSWER' if ok else 'REPORT':<6} {r.get('source_id') or '-':<7} score {r.get('score')}  {q}")
     print(f"threshold REPORT_OVERRIDE_SCORE = {settings.REPORT_OVERRIDE_SCORE}")
 

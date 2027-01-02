@@ -17,28 +17,28 @@ DATA = pathlib.Path("data/law/electoral_act_2026.json")
 
 async def main():
     rows = json.loads(DATA.read_text(encoding="utf-8"))
+    doc = rows[0]["doc"]
+    # Embeddings first (a few minutes on CPU), outside any database transaction: Neon closes idle transactions.
+    pieces = [(i, n, c) for i, r in enumerate(rows)
+              for n, c in enumerate(chunk_section(r["section"], r["title"], r["text"]), 1)]
+    print(f"embedding {len(pieces)} chunks from {len(rows)} sections...")
+    vecs = encode([c for _, _, c in pieces])
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all, tables=[LawSection.__table__, LawChunk.__table__])
     async with SessionLocal() as s:
-        doc = rows[0]["doc"]
         ids = [r for (r,) in (await s.execute(select(LawSection.id).where(LawSection.doc == doc))).all()]
         if ids:
             await s.execute(delete(LawChunk).where(LawChunk.section_id.in_(ids)))
             await s.execute(delete(LawSection).where(LawSection.doc == doc))
-        texts, owners = [], []
-        for r in rows:
-            sec = LawSection(doc=r["doc"], section=r["section"], title=r["title"], part=r["part"], page=r["page"],
-                             text=r["text"])
-            s.add(sec)
-            await s.flush()
-            for i, c in enumerate(chunk_section(r["section"], r["title"], r["text"]), 1):
-                texts.append(c); owners.append((sec.id, i))
-        vecs = encode(texts)
-        s.add_all([LawChunk(section_id=sid, chunk_no=i, text=t, embedding=[float(x) for x in v])
-                   for (sid, i), t, v in zip(owners, texts, vecs)])
+        secs = [LawSection(doc=r["doc"], section=r["section"], title=r["title"], part=r["part"], page=r["page"],
+                           text=r["text"]) for r in rows]
+        s.add_all(secs)
+        await s.flush()
+        s.add_all([LawChunk(section_id=secs[i].id, chunk_no=n, text=c, embedding=[float(x) for x in v])
+                   for (i, n, c), v in zip(pieces, vecs)])
         await s.commit()
     await engine.dispose()
-    print(f"loaded {len(rows)} sections of the {doc} as {len(texts)} searchable chunks. Next: restart the app")
+    print(f"loaded {len(rows)} sections of the {doc} as {len(pieces)} searchable chunks. Next: restart the app")
 
 
 asyncio.run(main())

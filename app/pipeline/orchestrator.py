@@ -5,7 +5,7 @@ from app.core.guardrails import check_input, check_output
 from app.core.privacy import keyed_hash
 from app.core.config import settings
 from app.pipeline.langdetect import pick_language
-from app.pipeline.router import route, suggest_page
+from app.pipeline.router import looks_like_question, route, suggest_page
 from app.services import voter_service
 from app.services.climate_service import advisories_for
 
@@ -30,9 +30,10 @@ def _diag(src: dict | None = None) -> dict:
 
 async def _rule_answer(db: AsyncSession, text: str, language: str) -> dict | None:
     """A question about a rule (e.g. 'Is vote buying legal?', 'What if I am still in the queue at closing time?')
-    uses report words but asks for an answer. Show the approved answer only when it matches strongly."""
+    uses report words but asks for an answer. Show the approved answer only when the message reads like a
+    question and matches strongly; anything that reads like a report goes to the Report screen."""
     topics = {t.strip() for t in settings.REPORT_OVERRIDE_TOPICS.split(",") if t.strip()}
-    if not topics:
+    if not topics or not looks_like_question(text):
         return None
     res = await voter_service.answer(db, text, language)
     if (res["status"] == "answered" and res.get("source_id") in topics

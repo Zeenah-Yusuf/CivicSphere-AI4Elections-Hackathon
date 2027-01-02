@@ -67,3 +67,13 @@ def test_router():
 def test_k_anonymity():
     out = suppress_small([{"ward": "a", "count": 3}, {"ward": "b", "count": 9}], k=5)
     assert out[0]["count"] == "<5" and out[1]["count"] == 9
+
+
+def test_questions_vs_reports_for_the_report_override():
+    from app.pipeline.router import looks_like_question
+    for q in ["Is vote buying legal?", "can I still vote on the queue at 2:30", "Dem fit jail person wey buy vote?",
+              "wetin happen if dem pay me to vote", "Shin sayen kuri'a laifi ne", "kedu ihe ga-eme"]:
+        assert looks_like_question(q), q
+    for r in ["Dem dey buy vote for my area now now", "There is a long queue at my polling unit",
+              "People are buying votes at my polling unit right now", "Thugs are threatening voters on the queue"]:
+        assert not looks_like_question(r), r

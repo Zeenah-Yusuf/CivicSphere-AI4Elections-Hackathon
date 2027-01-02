@@ -65,7 +65,7 @@ async def search(text: str, language: str = "en") -> dict:
     if _index["matrix"] is None:
         await load_index()
     if _index["matrix"] is None:
-        return {"status": "unavailable", "results": [], "pdf_url": settings.LAW_PDF_URL}
+        return {"status": "unavailable", "results": [], "pdf_url": settings.LAW_PDF_URL, "top_score": None}
     from app.ml.embeddings import encode_query  # imported here so unit tests need no model
     qs = [await asyncio.to_thread(encode_query, text)]
     en = await translate_service.to_english(text, language)

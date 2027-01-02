@@ -138,3 +138,25 @@ def suggest_page(text: str, status: str | None = None, module: str | None = None
         if rx.search(text) and len(text.split()) <= 4:
             return {"page": page, "category": None}
     return None
+
+
+# First words that make a message a question rather than a report, in the five languages.
+QUESTION_WORDS = {
+    "is", "are", "am", "can", "could", "do", "does", "did", "what", "when", "where", "who", "why", "how", "will",
+    "would", "should", "may", "must", "which",                                  # English
+    "wetin", "abeg", "na", "e", "dem", "i", "person",                          # Pidgin (with a question mark below)
+    "shin", "me", "menene", "yaya", "ina", "wane", "wace", "ko",               # Hausa
+    "ṣé", "se", "ṣe", "kí", "ki", "kíni", "kini", "báwo", "bawo", "níbo", "nibo", "ta",  # Yoruba
+    "kedu", "gịnị", "gini", "ebee", "olee", "ole", "onye", "ọ", "o",          # Igbo
+}
+PIDGIN_STARTS = {"abeg", "na", "e", "dem", "i", "person"}
+
+
+def looks_like_question(text: str) -> bool:
+    """True for 'Is vote buying legal?' or 'wetin happen if...'; False for 'Dem dey buy vote for my area now now'.
+    Pidgin statements often start like questions ('Dem dey...'), so those need a question mark."""
+    t = text.strip().lower()
+    if t.endswith("?"):
+        return True
+    first = t.split()[0].strip(",.!:;") if t.split() else ""
+    return first in QUESTION_WORDS and first not in PIDGIN_STARTS
