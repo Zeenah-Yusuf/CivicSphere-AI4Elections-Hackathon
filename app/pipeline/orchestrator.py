@@ -49,11 +49,11 @@ async def handle(db: AsyncSession, text: str, language: str, mode: str = "voter"
     if chk.ok and settings.AUTO_LANGUAGE:
         language = pick_language(chk.text, language)
 
+    override = None
     if not chk.ok:
         result = voter_service.abstain(chk.reason or "invalid_input", language)
     else:
         module = route(chk.text, mode)
-        override = None
         if module == "observe" and mode == "voter":
             override = await _rule_answer(db, chk.text, language)
         if override is not None:

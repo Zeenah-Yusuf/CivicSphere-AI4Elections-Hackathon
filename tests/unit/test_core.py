@@ -77,3 +77,13 @@ def test_questions_vs_reports_for_the_report_override():
     for r in ["Dem dey buy vote for my area now now", "There is a long queue at my polling unit",
               "People are buying votes at my polling unit right now", "Thugs are threatening voters on the queue"]:
         assert not looks_like_question(r), r
+
+
+def test_refused_input_does_not_crash_the_orchestrator():
+    """A partisan question is refused before routing; handle() must still build its reply."""
+    import ast, pathlib
+    src = pathlib.Path("app/pipeline/orchestrator.py").read_text()
+    fn = next(n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.AsyncFunctionDef) and n.name == "handle")
+    first_if = next(i for i, n in enumerate(fn.body) if isinstance(n, ast.If) and ast.unparse(n.test) == "not chk.ok")
+    assigned = [t.id for n in fn.body[:first_if] if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name)]
+    assert "override" in assigned
