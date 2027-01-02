@@ -118,6 +118,9 @@ export const api = {
     return request<T.VoiceTranscribeResponse>("/voice/transcribe", { method: "POST", form, silent: true, timeoutMs: 60_000 });
   },
 
+  // Look up the law
+  lawSearch: (body: T.LawSearchRequest) => request<T.LawSearchResponse>("/law/search", { method: "POST", body }),
+
   // Places and units
   states: () => request<T.ListResponse<string>>("/geo/states"),
   lgas: (state: string) => request<T.ListResponse<string>>("/geo/lgas", { query: { state } }),

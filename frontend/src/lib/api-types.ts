@@ -110,3 +110,17 @@ export interface ResolveRequest { decision: "confirmed" | "dismissed" | "needs_f
 export type VerifyChainResponse =
   | { valid: true; entries_checked: number; head_hash: string }
   | { valid: false; first_broken_id: number; reason: string };
+
+// Look up the law: sections of the Electoral Act 2026, word for word
+export interface LawSearchRequest { text: string; language: Language }
+export interface LawSectionResult {
+  doc: string; section: number; title: string; part: string | null; page: number | null;
+  text: string; matched: string; score: number;
+}
+export interface LawSearchResponse {
+  status: "found" | "none" | "refused" | "unavailable";
+  results: LawSectionResult[];
+  pdf_url: string;
+  reason: string | null;
+  top_score: number | null;
+}

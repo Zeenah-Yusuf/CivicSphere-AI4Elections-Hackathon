@@ -32,7 +32,7 @@
 - **Personal data collected:** none by design. Reports contain a category, description, polling unit and time. Questions are stored only as keyed hashes in the evidence log. We do not store audio.
 - **Lawful basis and consent:** the prototype uses synthetic data. Team members who recorded voice clips and reviewed translations agreed to it. Everyone who recorded voice clips or took part in testing agreed to it; the team keeps that record.
 - **Minimisation:** no names, phone numbers, emails, voter ID numbers, device IDs or location tracking.
-- **Retention and deletion:** reporters can delete their report with the delete code. Reports, photos and the evidence log of this deployment will be deleted 30 days after the Grand Finale (19 December 2026).
+- **Retention and deletion:** reporters can delete their report with the delete code. Reports, photos and the evidence log of this deployment will be deleted 30 days after the Grand Finale (27 January 2027).
 - **Access control:** reviewer actions need the admin key; the key is never stored in the browser.
 - **Anonymisation:** k-anonymity with k = 5 on public summaries; keyed hashes in the log.
 - **Third parties:** YarnGPT receives voice audio. Its API documentation says uploaded audio may be kept for up to 12 months, while its privacy policy says content is kept only as long as needed. Because these two statements differ, the app tells users before they use voice that audio goes to YarnGPT, offers typing instead, and NaijaVox on our own server can be made the first choice. Neon hosts the database; Microsoft Azure hosts the web app and API (one virtual machine in South Africa North); Oracle Cloud (API) and Cloudflare (web app) run backup copies.
@@ -45,6 +45,14 @@
 - Only reviewers with the admin key can see photos; they are never public and never sent to the police or security agencies.
 - Photos are deleted when the reporter deletes the report.
 - During the hackathon, demo and usability tests use staged test photos only (no real people), in line with the synthetic-data rule.
+
+### Look up the law (added 2 January 2027)
+
+- The page shows sections of the Electoral Act 2026 word for word, with the section number, its Part and a link to the PDF page. No AI writes, summarises or rewords anything on it.
+- Each result is labelled "Official text, not an approved answer". Plain answers in the five languages stay on the Ask screen.
+- Below a score cut-off (`LAW_MIN_SCORE`) nothing is shown, and the person is pointed to the full Act instead of a weak match.
+- Partisan questions are refused here as on Ask. Questions are stored only as keyed hashes in the evidence log.
+- The Act is published in English, so its text is shown in English; the page's labels are translated by the native-speaker reviewers. INEC's Regulations and Guidelines 2026 are not included yet: our copy is a scan, and text recognised from a scan could misquote the law until it is proofread.
 
 ## 4. Known limitations
 

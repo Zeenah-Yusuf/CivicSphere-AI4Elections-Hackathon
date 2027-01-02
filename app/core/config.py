@@ -36,6 +36,10 @@ class Settings(BaseSettings):
     # matches one of these rule answers instead, the answer is shown, with the Report button still offered.
     REPORT_OVERRIDE_TOPICS: str = "CS-113,CS-114,CS-116,CS-117"
     REPORT_OVERRIDE_SCORE: float = 0.80
+    # "Look up the law": sections of the Electoral Act shown word for word. Below this score nothing is shown.
+    LAW_MIN_SCORE: float = 0.50
+    LAW_MAX_RESULTS: int = 3
+    LAW_PDF_URL: str = "/downloads/Electoral-Act-2026.pdf"
     # Translate-first matching (Azure AI Translator). Off until approved and tested; see translate_service.py
     TRANSLATE_ENABLED: bool = False
     TRANSLATE_LANGS: str = "ha,yo,ig"

@@ -140,3 +140,26 @@ class EvidencePhoto(Base):
     width: Mapped[int] = mapped_column(Integer)
     height: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class LawSection(Base):
+    """One numbered section of a law, stored word for word (Electoral Act 2026). Shown by "Look up the law"."""
+    __tablename__ = "law_sections"
+    __table_args__ = (UniqueConstraint("doc", "section"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    doc: Mapped[str] = mapped_column(String(60))
+    section: Mapped[int] = mapped_column(Integer)
+    title: Mapped[str] = mapped_column(Text)
+    part: Mapped[str | None] = mapped_column(Text, nullable=True)
+    page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    text: Mapped[str] = mapped_column(Text)
+
+
+class LawChunk(Base):
+    """A searchable piece of a section (a few subsections), with its embedding."""
+    __tablename__ = "law_chunks"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    section_id: Mapped[int] = mapped_column(ForeignKey("law_sections.id", ondelete="CASCADE"), index=True)
+    chunk_no: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    embedding: Mapped[list | None] = mapped_column(JSONB, nullable=True)

@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, ClipboardCheck, Info, MapPin, ReceiptText, Settings } from "lucide-react";
+import { ChevronRight, ClipboardCheck, Info, MapPin, ReceiptText, Scale, Settings } from "lucide-react";
 import { useAppSettings } from "@/lib/app-settings";
 import type { UiMessageKey } from "@/lib/ui-messages";
 
 const ITEMS = [
   { to: "/unit", label: "tabUnit", desc: "moreUnitDesc", icon: MapPin },
   { to: "/receipts", label: "trackTitle", desc: "moreTrackDesc", icon: ReceiptText },
+  { to: "/law", label: "lawTitle", desc: "moreLawDesc", icon: Scale },
   { to: "/reviewer", label: "tabReviewer", desc: "moreReviewerDesc", icon: ClipboardCheck },
   { to: "/settings", label: "settings", desc: "moreSettingsDesc", icon: Settings },
   { to: "/about", label: "aboutTitle", desc: "moreAboutDesc", icon: Info },

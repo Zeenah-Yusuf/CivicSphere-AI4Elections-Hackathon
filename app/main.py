@@ -11,7 +11,7 @@ from app.api.v1.router import api_router
 from app.core.config import settings
 from app.core.security import rate_limit_middleware
 from app.ml import triage
-from app.services import claim_service, voter_service
+from app.services import claim_service, law_service, voter_service
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("civicsphere")
@@ -24,6 +24,7 @@ async def lifespan(app: FastAPI):
         try:
             await voter_service.load_index()
             await claim_service.load_index()
+            await law_service.load_index()
         except Exception:
             log.exception("preload failed; the voter index will load on first request")
     yield

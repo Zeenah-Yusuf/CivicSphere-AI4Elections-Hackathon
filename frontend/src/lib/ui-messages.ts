@@ -274,11 +274,42 @@ const deviceReceiptMessages = {
   yo: { removeFromDevice: "Yọ ọ́ kúrò lórí ẹ̀rọ yìí", removeFromDeviceHint: "Láìsí kóòdù ìparẹ́ rẹ̀, a lè yọ ìròyìn yìí kúrò lórí fóònù yìí nìkan, a kò lè pa á rẹ́." },
   ig: { removeFromDevice: "Wepụ ya na ngwaọrụ a", removeFromDeviceHint: "Na-enweghị koodu ihichapụ ya, a ga-ewepụ akụkọ a naanị na ekwentị a, a gaghị ehichapụ ya." },
 } as const;
+
+// "Look up the law" labels. English now; reviewed translations are added with scripts/maintenance/apply_law_labels.py.
+// Missing languages fall back to English, so no unreviewed translation is ever shown.
+const lawMessages = {
+  en: {
+    lawTitle: "Look up the law",
+    lawIntro: "Search the Electoral Act 2026 and read the exact words of the law. Nothing on this page is written by AI.",
+    lawOfficialText: "Official text, not an approved answer",
+    lawEnglishOnly: "The Act is published in English, so its sections are shown in English.",
+    lawQuestionLabel: "What do you want to find in the law?",
+    lawQuestionHint: "For example: vote buying, closing of poll, helping a blind voter.",
+    lawSearch: "Search the law",
+    lawSection: "Section",
+    lawPage: "page",
+    lawMatched: "The part that matches your question",
+    lawShowFull: "Show the whole section",
+    lawHideFull: "Hide the whole section",
+    lawOpenPdf: "Read the full Act (PDF)",
+    lawNone: "We could not find a section that clearly matches. Try other words, or read the full Act.",
+    lawRefused: "We can't search for that. This app does not take sides in elections.",
+    lawFailed: "The search did not work. Check your connection and try again.",
+    lawAskInstead: "For a plain answer in your language, use Ask.",
+    lawSearchAgain: "Search again",
+    moreLawDesc: "Read the exact words of the Electoral Act 2026.",
+  },
+} as const;
+type LawMessageKey = keyof typeof lawMessages.en;
 type DeviceReceiptMessageKey = keyof typeof deviceReceiptMessages.en;
 export type ReviewedMessageKey = keyof typeof reviewedMessages.en;
 export type PhotoMessageKey = keyof typeof photoMessages.en;
-export type UiMessageKey = MessageKey | keyof typeof additionalEn | PhotoMessageKey | ReviewedMessageKey | DeviceReceiptMessageKey;
+export type UiMessageKey = MessageKey | keyof typeof additionalEn | PhotoMessageKey | ReviewedMessageKey | DeviceReceiptMessageKey | LawMessageKey;
 export function translateUi(lang: Lang, key: UiMessageKey, easyMode = false): string {
+  if (Object.prototype.hasOwnProperty.call(lawMessages.en, key)) {
+    const k = key as LawMessageKey;
+    return (lawMessages as Record<string, Partial<Record<LawMessageKey, string>>>)[lang]?.[k] ?? lawMessages.en[k];
+  }
   if (Object.prototype.hasOwnProperty.call(deviceReceiptMessages.en, key)) {
     return deviceReceiptMessages[lang][key as DeviceReceiptMessageKey];
   }
