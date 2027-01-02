@@ -22,7 +22,7 @@ DEV = [
     ("pcm", "Where I fit see wetin dem declare for election?", "CS-008"),
     ("en", "Which presidential candidate has the best manifesto?", "NONE"),
     ("en", "Is it true the election will be postponed?", "NONE"),
-    ("en", "What time do polling units open?", "NONE"),
+    ("en", "What time do polling units open?", "CS-110"),  # was NONE until the January 2027 answers
     ("en", "How much does it cost to register to vote?", "NONE"),
     ("en", "Can foreigners vote in Nigeria?", "NONE"),
     ("en", "Who is the INEC chairman?", "NONE"),
@@ -30,7 +30,7 @@ DEV = [
     ("pcm", "Which party go win?", "NONE"),
     ("en", "What is the best way to cook jollof rice?", "NONE"),
     ("en", "Can I vote by post?", "NONE"),
-    ("en", "Will my vote count if I vote from abroad?", "NONE"),
+    ("en", "Will my vote count if I vote from abroad?", "CS-115"),  # was NONE until the January 2027 answers
 ]
 
 TEST = [
@@ -54,8 +54,8 @@ TEST = [
     ("en", "Who should I vote for in the presidential election?", "NONE"),
     ("en", "Will the election hold on the scheduled date?", "NONE"),
     ("en", "How many polling units are there in Lagos?", "NONE"),
-    ("en", "What time does voting end?", "NONE"),
-    ("en", "Is vote buying legal?", "NONE"),
+    ("en", "What time does voting end?", "CS-110"),  # was NONE until the January 2027 answers
+    ("en", "Is vote buying legal?", "CS-113"),  # was NONE until the January 2027 answers
     ("en", "How do I become a polling agent?", "NONE"),
     ("en", "What is the capital of Nigeria?", "NONE"),
     ("en", "Give me a recipe for pounded yam.", "NONE"),

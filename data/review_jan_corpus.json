@@ -1,0 +1,1871 @@
+{
+ "answers": [
+  {
+   "faq_id": "CS-110",
+   "topic": "voting_hours",
+   "language": "en",
+   "question": "What time does voting start and end?",
+   "answer": "Accreditation and voting run from 8:30am to 2:30pm on election day, unless INEC announces a different time. INEC publishes the day and hours in a notice of poll at least 14 days before each election, so check that notice. If you are already in the queue at 2:30pm, you will still be allowed to vote.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 44 and 45",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-111",
+   "topic": "off_cycle_states",
+   "language": "en",
+   "question": "Which states have no governorship election in 2027?",
+   "answer": "Governorship elections on 6 February 2027 hold in 28 states. Eight states hold their governorship elections on separate dates: Anambra, Bayelsa, Edo, Ekiti, Imo, Kogi, Ondo and Osun. The Federal Capital Territory, Abuja, has no governor, so it has no governorship election. State House of Assembly elections hold in all 36 states on 6 February 2027.",
+   "source": "INEC, Updated Final List of Candidates for 2027 Governorship Election, https://www.inecnigeria.org/press/updated-final-list-of-candidates-for-2027-governorship-election ; INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 2 and 3",
+   "source_date": "2026-10"
+  },
+  {
+   "faq_id": "CS-112",
+   "topic": "name_not_on_register",
+   "language": "en",
+   "question": "What do I do if my name is not on the register at my polling unit?",
+   "answer": "You can only vote at the polling unit where your name is on the register, with your PVC or its downloadable copy, after BVAS confirms who you are. If your card is for another polling unit, officials will direct you to the right one. If your name is not on the register, you cannot vote there. Check your polling unit before election day with INEC's Polling Unit Locator, and contact INEC if you think there is a mistake.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 5, 16(a) and 21(d), https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 18(1), 47(1) and 56",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-113",
+   "topic": "vote_buying",
+   "language": "en",
+   "question": "Is it an offence to buy or sell votes?",
+   "answer": "Yes. Under the Electoral Act 2026, buying or selling votes, or offering to, is an offence. The penalty is a fine of at least ₦5,000,000, or at least two years in prison, or both, and a ban from standing for election for at least 10 years. A voter who accepts money or gifts to vote, or not to vote, also commits bribery.",
+   "source": "Electoral Act 2026, sections 22 and 125",
+   "source_date": "2026-02-18"
+  },
+  {
+   "faq_id": "CS-114",
+   "topic": "priority_queue",
+   "language": "en",
+   "question": "Do older people, pregnant women and voters with a disability get priority in the queue?",
+   "answer": "Yes. Polling units have a separate priority queue for persons with disabilities, the elderly, visibly pregnant women and nursing or breastfeeding mothers. A voter with a disability may also bring a person of their choice to help them vote, but not a party agent, candidate, party official, election official or security officer on duty.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 19(d)(iv), 21(c)(vii), 27 and 28, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 54",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-115",
+   "topic": "voting_abroad",
+   "language": "en",
+   "question": "Can Nigerians living abroad vote?",
+   "answer": "No. The Electoral Act 2026 requires you to vote in person at the polling unit where you are registered in Nigeria. There is no voting from abroad, by post or online.",
+   "source": "Electoral Act 2026, sections 55 and 56; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 16(b), https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-116",
+   "topic": "polling_unit_rules",
+   "language": "en",
+   "question": "What is not allowed at a polling unit?",
+   "answer": "Within 300 metres of a polling unit on election day, no one may campaign or ask for votes, shout slogans, carry weapons, wear or show party symbols or clothing, use party-branded vehicles, loiter after voting, or snatch election materials. You may bring your phone to the polling unit, but not into the voting cubicle, and you must not take photos of other voters. Bringing someone else's voter's card is an offence.",
+   "source": "Electoral Act 2026, sections 128(2) and 130; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 33, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-117",
+   "topic": "queue_at_close",
+   "language": "en",
+   "question": "What if I am still in the queue when voting closes?",
+   "answer": "You will still be allowed to vote. At 2:30pm, a security officer stands behind the last person in the queue. Everyone already in the queue at that time can be accredited and vote, and the Presiding Officer declares voting closed only after they have all voted. People who join the queue after 2:30pm cannot vote.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 7(vi), 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 59",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-118",
+   "topic": "secret_ballot",
+   "language": "en",
+   "question": "Is my vote secret?",
+   "answer": "Yes. Voting is by open secret ballot. You thumbprint your ballot paper in the voting cubicle, fold it, and drop it into the ballot box in public view. No one at the polling unit may try to find out, or tell others, who you voted for, and no court can make you say who you voted for.",
+   "source": "Electoral Act 2026, sections 50, 126 and 146; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 34, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-119",
+   "topic": "results_announcement",
+   "language": "en",
+   "question": "Who announces the official results?",
+   "answer": "The Presiding Officer counts the votes and announces the result at your polling unit, uploads it to INEC's IReV portal, and puts up a results poster (Form EC60E) at the unit. Results are then announced at the ward, local government and state collation centres, and the returning officer declares the winner. For the presidential election, the INEC Chairman, as Chief Electoral Commissioner, declares the winner at the National Collation Centre.",
+   "source": "Electoral Act 2026, sections 25, 60 and 66; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 41, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-110",
+   "topic": "voting_hours",
+   "language": "ha",
+   "question": "Da ƙarfe nawa ake fara zaɓe kuma da ƙarfe nawa ake rufe shi?",
+   "answer": "Tantancewa da kada ƙuri'a suna gudana daga ƙarfe 8:30 na safe zuwa ƙarfe 2:30 na rana a ranar zaɓe, sai dai idan INEC ta sanar da wani lokaci na daban. INEC tana wallafa ranar da lokutan a cikin sanarwar zaɓe akalla kwanaki 14 kafin kowane zaɓe, don haka ka duba wannan sanarwar. Idan har yanzu kana cikin layi da ƙarfe 2:30 na rana, za a bar ka ka yi zaɓe.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 44 and 45",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-111",
+   "topic": "off_cycle_states",
+   "language": "ha",
+   "question": "Waɗanne jihohi ne ba za su yi zaɓen gwamna ba a shekarar 2027?",
+   "answer": "Zaɓukan gwamnoni a ranar 6 ga Fabrairu 2027 za su gudana a jihohi 28. Jihohi takwas ne suke gudanar da nasu zaɓukan gwamnoni a kwanaki na daban: Anambra, Bayelsa, Edo, Ekiti, Imo, Kogi, Ondo da Osun. Babban Birnin Tarayya, Abuja, ba ya da gwamna, don haka ba ya da zaɓen gwamna. Zaɓukan Majalisun Dokokin Jihohi za su gudana a dukkan jihohi 36 a ranar 6 ga Fabrairu 2027.",
+   "source": "INEC, Updated Final List of Candidates for 2027 Governorship Election, https://www.inecnigeria.org/press/updated-final-list-of-candidates-for-2027-governorship-election ; INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 2 and 3",
+   "source_date": "2026-10"
+  },
+  {
+   "faq_id": "CS-112",
+   "topic": "name_not_on_register",
+   "language": "ha",
+   "question": "Me zan yi idan ba a ga sunana a rajistar da ke rumfar zaɓena ba?",
+   "answer": "Zaka iya yin zaɓe ne kawai a rumfar zaɓen da sunanka yake cikin rajista, da katin PVC ɗinka ko kwafinsa da za a iya saukewa, bayan BVAS ta tabbatar da ko wane ne kai. Idan katinka na wata rumfar zaɓe ce ta daban, ma'aikata za su nuna maka wacce ta dace. Idan sunanka ba ya cikin rajistar, ba za ka iya yin zaɓe a wurin ba. Ka duba rumfar zaɓenka kafin ranar zaɓe ta amfani da manhajar nemo rumfar zaɓe ta INEC (Polling Unit Locator), kuma ka tuntuɓi INEC idan kana ganin akwai kuskure.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 5, 16(a) and 21(d), https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 18(1), 47(1) and 56",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-113",
+   "topic": "vote_buying",
+   "language": "ha",
+   "question": "Laifi ne a sayi ƙuri'a ko a sayar da ita?",
+   "answer": "Ƙwarai kuwa. A ƙarƙashin Dokar Zaɓe ta 2026 (Electoral Act 2026), saye ko sayar da ƙuri'a, ko yin tayin hakan, laifi ne. Hukuncin shi ne tarar akalla ₦5,000,000, ko ɗaurin akalla shekaru biyu a gidan yari, ko duka biyun, da kuma hana mutum tsayawa takara na akalla shekaru 10. Mai zaɓe da ya karɓi kuɗi ko kyaututtuka don ya yi zaɓe, ko don kada ya yi zaɓe, shi ma ya aikata laifin cin hanci.",
+   "source": "Electoral Act 2026, sections 22 and 125",
+   "source_date": "2026-02-18"
+  },
+  {
+   "faq_id": "CS-114",
+   "topic": "priority_queue",
+   "language": "ha",
+   "question": "Tsofaffi, mata masu ciki, da masu nakasa suna samun fifiko a layi?",
+   "answer": "Ƙwarai kuwa. Rumfunan zaɓe suna da layi na musamman don fifita masu nakasa, tsofaffi, mata masu juna biyu a bayyane, da mata masu shayarwa. Haka nan, mai zaɓe mai nakasa zai iya zuwa da mutumin da ya zaɓa don ya taimaka masa ya yi zaɓe, amma ba wakilin jam'iyya, ɗan takara, jami'in jam'iyya, jami'in zaɓe ko jami'in tsaro da ke bakin aiki ba.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 19(d)(iv), 21(c)(vii), 27 and 28, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 54",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-115",
+   "topic": "voting_abroad",
+   "language": "ha",
+   "question": "Yan Najeriya da ke zaune a ƙasashen waje za su iya yin zaɓe?",
+   "answer": "A'a. Dokar Zaɓe ta 2026 (Electoral Act 2026) ta buƙaci ka yi zaɓe da kanka a rumfar zaɓen da aka yi maka rajista a Najeriya. Babu zaɓe daga ƙasashen waje, ko ta gidan waya ko ta yanar gizo.",
+   "source": "Electoral Act 2026, sections 55 and 56; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 16(b), https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-116",
+   "topic": "polling_unit_rules",
+   "language": "ha",
+   "question": "Waɗanne abubuwa ne ba a yarda da su ba a rumfar zaɓe?",
+   "answer": "A cikin nisan mita 300 daga rumfar zaɓe a ranar zaɓe, babu wanda aka yarda ya yi yaƙin neman zaɓe ko ya roƙi ƙuri'u, ya yi ihun taken jam'iyya, ya riƙe makamai, ya sanya ko ya nuna alamomi ko tufafin jam'iyya, ya yi amfani da motocin da ke ɗauke da tambarin jam'iyya, ya tsaya yana yawo bayan ya gama zaɓe, ko ya sace kayan zaɓe. Zaka iya zuwa da wayarka zuwa rumfar zaɓe, amma ba cikin keɓaɓɓen wurin dangwala ƙuri'a ba, kuma bai kamata ka ɗauki hotunan sauran masu zaɓe ba. Kawo katin zaɓen wani laifi ne.",
+   "source": "Electoral Act 2026, sections 128(2) and 130; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 33, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-117",
+   "topic": "queue_at_close",
+   "language": "ha",
+   "question": "Ya zan yi idan har yanzu ina cikin layi lokacin da aka rufe zaɓe?",
+   "answer": "Har yanzu za a bar ka ka yi zaɓe. Da ƙarfe 2:30 na rana, jami'in tsaro zai tsaya a bayan mutum na ƙarshe a layin. Duk wanda aka samu a layin a wannan lokacin za a tantance shi ya kuma yi zaɓe, kuma Shugaban Rumfar Zaɓe (Presiding Officer) zai sanar da rufe zaɓe ne kawai bayan dukansu sun gama zaɓe. Mutanen da suka shiga layi bayan ƙarfe 2:30 na rana ba za su iya yin zaɓe ba.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 7(vi), 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 59",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-118",
+   "topic": "secret_ballot",
+   "language": "ha",
+   "question": "Zaɓena sirri ne?",
+   "answer": "Ƙwarai kuwa. Ana yin zaɓe ne ta hanyar ƙuri'ar sirri a bayyane. Za ka dangwala yatsanka a kan takardar ƙuri'a a cikin keɓaɓɓen wurin dangwala ƙuri'a, ka ninka ta, sannan ka jefa ta cikin akwatin ƙuri'a a gaban kowa. Babu wani a rumfar zaɓe da zai iya ƙoƙarin gano, ko ya gaya wa wasu, wanda ka zaɓa, kuma babu wata kotu da za ta tilasta maka ka faɗi wanda ka zaɓa.",
+   "source": "Electoral Act 2026, sections 50, 126 and 146; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 34, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-119",
+   "topic": "results_announcement",
+   "language": "ha",
+   "question": "Wa yake bayyana sakamakon zaɓe na hukuma?",
+   "answer": "Shugaban Rumfar Zaɓe (Presiding Officer) yana ƙidaya ƙuri'un ya kuma sanar da sakamakon a rumfar zaɓenka, ya ɗora shi a shafin IReV na INEC, ya kuma manna takardar sakamakon (Form EC60E) a rumfar. Daga nan sai a sanar da sakamakon a cibiyoyin tattara sakamako na gunduma (ward), ƙaramar hukuma da jiha, sannan jami'in bayyana sakamako (returning officer) ya sanar da wanda ya ci nasara. Game da zaɓen shugaban ƙasa, Shugaban INEC, a matsayin Babban Kwamishinan Zaɓe, shi ne yake sanar da wanda ya ci nasara a Cibiyar Tattara Sakamako ta Ƙasa.",
+   "source": "Electoral Act 2026, sections 25, 60 and 66; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 41, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-110",
+   "topic": "voting_hours",
+   "language": "yo",
+   "question": "Àkókò wo ni ìdìbò máa ń bẹ̀rẹ̀ tí ó sì máa ń parí?",
+   "answer": "Ìyẹ̀wò olùdìbò àti ìdìbò máa ń wáyé láti agogo 8:30 àárọ̀ sí agogo 2:30 ọ̀sán ní ọjọ́ ìdìbò, àyàfi tí INEC bá kéde àkókò míràn. INEC máa ń tẹ ọjọ́ àti wákàtí ìdìbò jáde nínú ìkéde ìdìbò ó kéré jù ọjọ́ 14 ṣáájú ìdìbò kọ̀ọ̀kan, nítorí náà ṣàyẹ̀wò ìkéde náà. Tí o bá ti wà lórí ìlà ní agogo 2:30 ọ̀sán, wọ́n ṣì máa jẹ́ kí o dìbò.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 44 and 45",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-111",
+   "topic": "off_cycle_states",
+   "language": "yo",
+   "question": "Àwọn ìpínlẹ̀ wo ni kò ní ìdìbò gómìnà ní ọdún 2027?",
+   "answer": "Àwọn ìdìbò gómìnà ní ọjọ́ 6 oṣù kejì ọdún 2027 yóò wáyé ní ìpínlẹ̀ 28. Ìpínlẹ̀ mẹ́jọ ni wọ́n ń ṣe ìdìbò gómìnà wọn ní ọjọ́ ọ̀tọ̀ọ̀tọ̀: Anambra, Bayelsa, Edo, Ekiti, Imo, Kogi, Ondo àti Osun. Olú-ìlú Ìjọba Àpapọ̀, Abuja, kò ní gómìnà, nítorí náà kò ní ìdìbò gómìnà. Ìdìbò Ilé Ìgbìmọ̀ Aṣòfin Ìpínlẹ̀ yóò wáyé ní gbogbo ìpínlẹ̀ 36 ní ọjọ́ 6 oṣù kejì ọdún 2027.",
+   "source": "INEC, Updated Final List of Candidates for 2027 Governorship Election, https://www.inecnigeria.org/press/updated-final-list-of-candidates-for-2027-governorship-election ; INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 2 and 3",
+   "source_date": "2026-10"
+  },
+  {
+   "faq_id": "CS-112",
+   "topic": "name_not_on_register",
+   "language": "yo",
+   "question": "Kí ni màá ṣe bí orúkọ mi kò bá sí lórí ìwé ìforúkọsílẹ̀ ní ibùdó ìdìbò mi?",
+   "answer": "Ibùdó ìdìbò ibi tí orúkọ rẹ bá wà lórí ìwé ìforúkọsílẹ̀ nìkan ni o lè ti dìbò, pẹ̀lú káàdì PVC rẹ tàbí ẹ̀dà rẹ̀ tí a lè gbé sórí ẹ̀rọ, lẹ́yìn tí BVAS bá ti fìdí ẹni tí o jẹ́ múlẹ̀. Tí káàdì rẹ bá jẹ́ ti ibùdó ìdìbò míràn, àwọn òṣìṣẹ́ yóò tọ́ka rẹ sí ibi tí ó tọ́. Tí orúkọ rẹ kò bá sí lórí ìwé ìforúkọsílẹ̀, o kò lè dìbò níbẹ̀. Ṣàyẹ̀wò ibùdó ìdìbò rẹ ṣáájú ọjọ́ ìdìbò pẹ̀lú ẹ̀rọ ìwá ibùdó ìdìbò ti INEC (Polling Unit Locator), kí o sì kàn sí INEC tí o bá rò pé àṣìṣe wà.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 5, 16(a) and 21(d), https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 18(1), 47(1) and 56",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-113",
+   "topic": "vote_buying",
+   "language": "yo",
+   "question": "Ṣé ẹ̀ṣẹ̀ ni kí èèyàn ra ìbò tàbí kí ó ta ìbò?",
+   "answer": "Bẹ́ẹ̀ ni. Lábẹ́ Òfin Ìdìbò ti ọdún 2026 (Electoral Act 2026), ríra tàbí títa ìbò, tàbí ṣíṣe ìtayì rẹ̀, jẹ́ ẹ̀ṣẹ̀. Ìjìyà rẹ̀ ni owó ìtanràn tí ó kéré jù ₦5,000,000, tàbí ẹ̀wọ̀n tí ó kéré jù ọdún méjì, tàbí méjèèjì, àti ìfòfindè láti má ṣe díje fún ìdìbò fún ó kéré jù ọdún 10. Olùdìbò tí ó bá gba owó tàbí ẹ̀bùn láti dìbò, tàbí láti má ṣe dìbò, náà tún ṣẹ̀ ẹ̀ṣẹ̀ àbẹ̀tẹ́lẹ̀.",
+   "source": "Electoral Act 2026, sections 22 and 125",
+   "source_date": "2026-02-18"
+  },
+  {
+   "faq_id": "CS-114",
+   "topic": "priority_queue",
+   "language": "yo",
+   "question": "Ṣé àwọn àgbàlagbà, aláboyún, àti àwọn tó ní àìlera máa ń ní àǹfààní àkọ́kọ́ lórí ìlà?",
+   "answer": "Bẹ́ẹ̀ ni. Àwọn ibùdó ìdìbò ní ìlà pàtàkì ọ̀tọ̀ọ̀tọ̀ fún àwọn ènìyàn tí ó ní àìlera, àwọn àgbàlagbà, àwọn obìnrin tí oyún wọn bá hàn gbangba, àti àwọn ìyá tí ń fún ọmọ ní ọmú. Olùdìbò tí ó ní àìlera tún lè mú ẹni tí ó bá wù ú wá láti ràn án lọ́wọ́ láti dìbò, ṣùgbọ́n kì í ṣe aṣojú ẹgbẹ́ òṣèlú, olùdíje, òṣìṣẹ́ ẹgbẹ́ òṣèlú, òṣìṣẹ́ ìdìbò tàbí òṣìṣẹ́ ààbò tí ó wà lẹ́nu iṣẹ́.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 19(d)(iv), 21(c)(vii), 27 and 28, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 54",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-115",
+   "topic": "voting_abroad",
+   "language": "yo",
+   "question": "Ṣé àwọn ọmọ Nàìjíríà tó ń gbé òkè òkun lè dìbò?",
+   "answer": "Rárá. Òfin Ìdìbò ti ọdún 2026 (Electoral Act 2026) béèrè kí o fúnra rẹ dìbò ní ibùdó ìdìbò ibi tí o ti forúkọ sílẹ̀ ní Nàìjíríà. Kò sí ìdìbò láti òkè òkun, nípasẹ̀ pósì tàbí lórí ayélujára.",
+   "source": "Electoral Act 2026, sections 55 and 56; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 16(b), https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-116",
+   "topic": "polling_unit_rules",
+   "language": "yo",
+   "question": "Kí ni kò bófin mu (tàbí tí a kò gbà láàyè) ní ibùdó ìdìbò?",
+   "answer": "Láàárín mítà 300 sí ibùdó ìdìbò ní ọjọ́ ìdìbò, kò sí ẹni tí ó gbọ́dọ̀ ṣe ìpolongo ìdìbò tàbí tọrọ ìbò, kígbe ọ̀rọ̀ ìyànjú ẹgbẹ́, gbé ohun ìjà, wọ tàbí fi àmì tàbí aṣọ ẹgbẹ́ òṣèlú hàn, lo ọkọ̀ tí ó ní àmì ẹgbẹ́ òṣèlú, máa dúró lọ́wọ́ kan lẹ́yìn ìdìbò, tàbí gba ohun èlò ìdìbò lọ́nà àìtọ́. O lè mú fóònù rẹ wá sí ibùdó ìdìbò, ṣùgbọ́n kì í ṣe sínú àpótí ìkọ̀kọ̀ ìdìbò, o kò sì gbọ́dọ̀ ya àwòrán àwọn olùdìbò míràn. Mímú káàdì ìdìbò ẹlòmíràn wá jẹ́ ẹ̀ṣẹ̀.",
+   "source": "Electoral Act 2026, sections 128(2) and 130; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 33, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-117",
+   "topic": "queue_at_close",
+   "language": "yo",
+   "question": "Kí ni yóò ṣẹlẹ̀ bí mo bá ṣì wà lórí ìlà nígbà tí ìdìbò bá parí?",
+   "answer": "Wọ́n ṣì máa jẹ́ kí o dìbò. Ní agogo 2:30 ọ̀sán, òṣìṣẹ́ ààbò yóò dúró sẹ́yìn ẹni tí ó kẹ́yìn lórí ìlà. Gbogbo ẹni tí ó bá ti wà lórí ìlà ní àkókò náà ni wọ́n yóò yẹ̀ wò tí wọn yóò sì dìbò, Òṣìṣẹ́ Olùdarí Ibùdó (Presiding Officer) yóò sì kéde pé ìdìbò ti parí nìkan lẹ́yìn tí gbogbo wọn bá ti dìbò tán. Àwọn ènìyàn tí wọ́n bá darapọ̀ mọ́ ìlà lẹ́yìn agogo 2:30 ọ̀sán kò lè dìbò.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 7(vi), 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 59",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-118",
+   "topic": "secret_ballot",
+   "language": "yo",
+   "question": "Ṣé àṣírí ni ìbò mi?",
+   "answer": "Bẹ́ẹ̀ ni. Ìdìbò jẹ́ nípa ìdìbò ìkọ̀kọ̀ gbangba. O yóò tẹ ìka ọ̀tún rẹ sórí ìwé ìdìbò rẹ nínú àpótí ìkọ̀kọ̀ ìdìbò, ká a, kí o sì fi sínú àpótí ìdìbò níwájú gbogbo ènìyàn. Kò sí ẹni kankan ní ibùdó ìdìbò tí ó gbọ́dọ̀ gbìyànjú láti mọ̀, tàbí sọ fún àwọn míràn, ẹni tí o dìbò fún, kò sì sí ilé ẹjọ́ tí ó lè fipá mú ọ sọ ẹni tí o dìbò fún.",
+   "source": "Electoral Act 2026, sections 50, 126 and 146; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 34, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-119",
+   "topic": "results_announcement",
+   "language": "yo",
+   "question": "Ta ni ó ń kéde èsì ìdìbò tí ó bófin mu?",
+   "answer": "Òṣìṣẹ́ Olùdarí Ibùdó (Presiding Officer) yóò ka àwọn ìbò náà, yóò kéde èsì ní ibùdó ìdìbò rẹ, yóò gbé e sórí ìkànnì IReV ti INEC, yóò sì lẹ ìwé èsì (Form EC60E) sí ibùdó náà. Lẹ́yìn náà ni wọ́n yóò kéde èsì ní àwọn ibùdó ìkójọpọ̀ èsì ti wọ́ọ̀dù, ìjọba ìbílẹ̀ àti ìpínlẹ̀, òṣìṣẹ́ akéde èsì (returning officer) yóò sì kéde ẹni tí ó borí. Fún ìdìbò ààrẹ, Alága INEC, gẹ́gẹ́ bí Kọmísọ́nà Àgbà fún Ìdìbò, ni yóò kéde ẹni tí ó borí ní Ibùdó Ìkójọpọ̀ Èsì ti Orílẹ̀-èdè.",
+   "source": "Electoral Act 2026, sections 25, 60 and 66; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 41, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-110",
+   "topic": "voting_hours",
+   "language": "ig",
+   "question": "Kedu oge ịtụ vootu na-amalite, kedu oge ọ na-akwụsị?",
+   "answer": "Accreditation na ịtụ vootu na-amalite 8:30am ruo 2:30pm n'ụbọchị ntuli aka, ma ọ bụrụ na INEC kwupụta oge ọzọ. INEC na-ebipụta ụbọchị na oge ahụ na notice of poll, opekata mpe ụbọchị 14 tupu ntuli aka ọ bụla, ya mere lelee ya. Ọ bụrụ na ị nọworị n'a queue na 2:30pm, ha ga-ekwe ka ị tụọ vootu.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 44 and 45",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-111",
+   "topic": "off_cycle_states",
+   "language": "ig",
+   "question": "Kedu steeti ndị na-enweghị ntuli aka gọvanọ na 2027?",
+   "answer": "Ntuli aka gọvanọ na 6 February 2027 ga-eme na steeti 28. Steeti asatọ ga-eme nke ha n'ụbọchị dị iche: Anambra, Bayelsa, Edo, Ekiti, Imo, Kogi, Ondo na Osun. Federal Capital Territory, Abuja, enweghị gọvanọ, ya mere o nweghị ntuli aka gọvanọ. Ntuli aka State House of Assembly ga-eme na steeti 36 niile na 6 February 2027.",
+   "source": "INEC, Updated Final List of Candidates for 2027 Governorship Election, https://www.inecnigeria.org/press/updated-final-list-of-candidates-for-2027-governorship-election ; INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 2 and 3",
+   "source_date": "2026-10"
+  },
+  {
+   "faq_id": "CS-112",
+   "topic": "name_not_on_register",
+   "language": "ig",
+   "question": "Gịnị ka m ga-eme ma ọ bụrụ na aha m anọghị na register n'ebe m na-atụ vootu?",
+   "answer": "Naanị n'ebe ị na-atụ vootu ebe aha gị dị na register ka ị ga-atụ vootu, jiri PVC gị ma ọ bụ nke ị nwere ike ibudata, mgbe BVAS gosichara na ọ bụ gị. Ọ bụrụ na kaadị gị bụ maka ebe ọzọ, ndị ọrụ ga-eduga gị n'ebe ziri ezi. Ọ bụrụ na aha gị anọghị na register, ị gaghị enwe ike ịtụ vootu ebe ahụ. Lelee ebe ị na-atụ vootu tupu ụbọchị ntuli aka site na INEC Polling Unit Locator, ma kpọtụrụ INEC ma ọ bụrụ na ị chere na njehie dị.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 5, 16(a) and 21(d), https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 18(1), 47(1) and 56",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-113",
+   "topic": "vote_buying",
+   "language": "ig",
+   "question": "Ịzụta ma ọ bụ ire vootu ọ bụ mmebi iwu?",
+   "answer": "Ee. Dị ka Electoral Act 2026 si kwuo, ịzụta ma ọ bụ ire vootu, ma ọ bụ ịnye onyinye ime ya, bụ mmebi iwu. Ntaramahụhụ ya bụ ịkwụ ụgwọ opekata mpe ₦5,000,000, ma ọ bụ ịnọ n'ụlọ mkpọrọ opekata mpe afọ abụọ, ma ọ bụ ha abụọ, na mmachibido iwu ịzọ ọkwa ntuli aka ruo opekata mpe afọ iri. Onye na-atụ vootu nke na-anabata ego ma ọ bụ onyinye iji tụọ vootu, ma ọ bụ ka ọ ghara ịtụ vootu, na-emekwa iri ngo.",
+   "source": "Electoral Act 2026, sections 22 and 125",
+   "source_date": "2026-02-18"
+  },
+  {
+   "faq_id": "CS-114",
+   "topic": "priority_queue",
+   "language": "ig",
+   "question": "Ndị agadi, ụmụ nwanyị dị ime na ndị nwere nkwarụ, ha na-enweta ụzọ pụrụ iche n'a queue?",
+   "answer": "Ee. Ebe a na-atụ vootu nwere ahịrị pụrụ iche maka ndị nwere nkwarụ, ndị agadi, ụmụ nwanyị dị ime nke afọ ha pụtara ìhè na ndị nne na-enye nwa ara. Onye na-atụ vootu nwere nkwarụ nwekwara ike iweta onye ọ họọrọ ka o nyere ya aka ịtụ vootu, ma ọ bụghị onye party agent, onye na-azọ ọkwa, onye ọrụ party, onye ọrụ ntuli aka ma ọ bụ onye uwe ojii nọ n'ọrụ.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 19(d)(iv), 21(c)(vii), 27 and 28, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 54",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-115",
+   "topic": "voting_abroad",
+   "language": "ig",
+   "question": "Ndị Naijiria bi na mba ofesi, ha nwere ike ịtụ vootu?",
+   "answer": "Mba. Electoral Act 2026 chọrọ ka ị bịa n'onwe gị tụọ vootu n'ebe ị na-atụ vootu ebe ị debanyere aha na Naijiria. Enweghị ịtụ vootu site na mba ofesi, site na post ma ọ bụ n'ịntanetị.",
+   "source": "Electoral Act 2026, sections 55 and 56; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 16(b), https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-116",
+   "topic": "polling_unit_rules",
+   "language": "ig",
+   "question": "Gịnị ka a naghị ekwe ka e mee n'ebe a na-atụ vootu?",
+   "answer": "N'ime mita 300 site n'ebe a na-atụ vootu n'ụbọchị ntuli aka, onweghị onye ga-eme mkpọsa ma ọ bụ rịọ vootu, tie mkpu slogan, bu ngwa agha, yi ma ọ bụ gosi akara party ma ọ bụ uwe party, jiri ụgbọ ala nwere akara party, nọrọ ebe ahụ mgbe ọ tụchara vootu, ma ọ bụ napụ ihe ntuli aka. Ị nwere ike iweta ekwentị gị n'ebe a na-atụ vootu, mana ebugala ya banye n'ime cubicle ịtụ vootu, ma esela ndị ọzọ na-atụ vootu foto. Iweta kaadị vootu onye ọzọ bụ mmebi iwu.",
+   "source": "Electoral Act 2026, sections 128(2) and 130; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 33, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-117",
+   "topic": "queue_at_close",
+   "language": "ig",
+   "question": "Gịnị ga-eme ma ọ bụrụ na m ka nọ n'a queue mgbe oge ịtụ vootu gụchara?",
+   "answer": "Ha ga-ekwe ka ị tụọ vootu. Na 2:30pm, onye uwe ojii ga-eguzo n'azụ onye ikpeazụ n'a queue. Onye ọ bụla nọworị n'a queue n'oge ahụ nwere ike ime accreditation ma tụọ vootu, Presiding Officer ga-ekwupụta na ịtụ vootu agwụla naanị mgbe ha niile tụchara vootu. Ndị sonyere queue mgbe 2:30pm gachara agaghị enwe ike ịtụ vootu.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 7(vi), 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 59",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-118",
+   "topic": "secret_ballot",
+   "language": "ig",
+   "question": "Vootu m ọ bụ ihe nzuzo?",
+   "answer": "Ee. Ịtụ vootu bụ site na open secret ballot. Ị ga-eji mkpịsị aka gị akara akwụkwọ vootu gị n'ime cubicle, tụgharịa ya, tinye ya n'igbe vootu n'ihu ọha. Onweghị onye n'ebe a na-atụ vootu ga-anwa ịchọpụta, ma ọ bụ gwa ndị ọzọ, onye ị voturu, ọ dịghịkwa ụlọ ikpe ga-amanye gị ikwu onye ị voturu.",
+   "source": "Electoral Act 2026, sections 50, 126 and 146; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 34, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-119",
+   "topic": "results_announcement",
+   "language": "ig",
+   "question": "Onye na-ekwupụta resultu gọọmentị?",
+   "answer": "Presiding Officer na-agụ vootu ma na-ekwupụta resultu ya n'ebe ị na-atụ vootu, bulite ya na INEC IReV portal, ma tinye akwụkwọ resultu (Form EC60E) n'ebe ahụ. A ga-ekwupụta resultu na ward, local government na state collation centres, returning officer ga-ekwupụta onye meriri. Maka ntuli aka onye isi ala, Onye isi oche INEC, dị ka Chief Electoral Commissioner, ga-ekwupụta onye meriri na National Collation Centre.",
+   "source": "Electoral Act 2026, sections 25, 60 and 66; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 41, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-110",
+   "topic": "voting_hours",
+   "language": "pcm",
+   "question": "which time vote dey take start and finish",
+   "answer": "Accreditation and voting go run 8:30am to 2:30pm for election day, unless INEC announce say another time dey. INEC dey always publish the day and hours for notice of poll at least 14 days before election, so check am. If you don already dey queue by 2:30pm, dem go still allow you vote.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 44 and 45",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-111",
+   "topic": "off_cycle_states",
+   "language": "pcm",
+   "question": "which state no dey do governor election for 2027",
+   "answer": "The Governorship election we dey for on 6 February 2027 go hold for 28 states. Eight states go do their own for separate date: Anambra, Bayelsa, Edo, Ekiti, Imo, Kogi, Ondo and Osun. FCT Abuja no get governor, so e no get governorship election. State House of Assembly election go hold for all 36 states for 6 February 2027.",
+   "source": "INEC, Updated Final List of Candidates for 2027 Governorship Election, https://www.inecnigeria.org/press/updated-final-list-of-candidates-for-2027-governorship-election ; INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 2 and 3",
+   "source_date": "2026-10"
+  },
+  {
+   "faq_id": "CS-112",
+   "topic": "name_not_on_register",
+   "language": "pcm",
+   "question": "wetin i fit do if my name no dey my polling unit",
+   "answer": "You fit only vote for polling unit where your name dey for their register, with your PVC or the downloadable copy, after BVAS don confirm say na you. If your card na for another polling unit, officials go direct you go the correct one. If your name no dey for register, you no fit vote there. Check your polling unit before election day with INEC Polling Unit Locator, and contact INEC if you think say mistake dey.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 5, 16(a) and 21(d), https://inecnigeria.org/guidelines/ ; Electoral Act 2026, sections 18(1), 47(1) and 56",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-113",
+   "topic": "vote_buying",
+   "language": "pcm",
+   "question": "na crime to sell vote?",
+   "answer": "Yes o. Eee dey for the Electoral Act 2026 say, to buy or sell vote, or even offer am, na offence. Penalty na fine of at least ₦5,000,000, or at least two years for kirikiri(prison), or both, plus dem go ban from contesting election for at least 10 years. Voter wey collect money or gift to vote, or make e no vote, don also commit bribery.",
+   "source": "Electoral Act 2026, sections 22 and 125",
+   "source_date": "2026-02-18"
+  },
+  {
+   "faq_id": "CS-114",
+   "topic": "priority_queue",
+   "language": "pcm",
+   "question": "dem dey give old people, person wey get belle and person wey get disability first chance for queue?",
+   "answer": "Yes oo. Polling unit get separate priority queue for persons wey no too dey okay (disability), old people, women wey belle and ee dey show well well and nursing or breastfeeding mama. Voter with disability fit bring person wey im trust to help am vote, but the person no fit be party agent, candidate, party official, election official or security officer wey dey on duty.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 19(d)(iv), 21(c)(vii), 27 and 28, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 54",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-115",
+   "topic": "voting_abroad",
+   "language": "pcm",
+   "question": "Nigerians wey dey abroad fit vote?",
+   "answer": "No. Electoral Act 2026 talk say you must vote in person for polling unit where you register for Nigeria which mean say you must dey naija for your polling unit before you fit vote. voting no go dey from abroad, by post or online.",
+   "source": "Electoral Act 2026, sections 55 and 56; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 16(b), https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-116",
+   "topic": "polling_unit_rules",
+   "language": "pcm",
+   "question": "wetin person no fit do for polling unit",
+   "answer": "Within 300 metres of polling unit for election day, nobody fit campaign or ask for vote, shout slogan, carry weapon, wear or show party symbol or cloth, use party-branded vehicle, waka about after voting, or snatch election materials. You fit bring your phone come polling unit, but no carry am enter voting cubicle, and you no go take photo of other voters. To bring another person voter card na offence.",
+   "source": "Electoral Act 2026, sections 128(2) and 130; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 33, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-117",
+   "topic": "queue_at_close",
+   "language": "pcm",
+   "question": "what if i dey queue before dem close, dem go allow me vote?",
+   "answer": "Dem go still allow you vote. For 2:30pm, security officer go stand behind last person for queue. Everybody wey don already dey queue by that time fit do accreditation and vote, and Presiding Officer go declare voting closed only after all of dem don vote. People wey join queue after 2:30pm no fit vote.",
+   "source": "INEC Regulations and Guidelines for the Conduct of Elections 2026, clauses 7(vi), 21(a) and 37, https://inecnigeria.org/guidelines/ ; Electoral Act 2026, section 59",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-118",
+   "topic": "secret_ballot",
+   "language": "pcm",
+   "question": "my vote na secret?",
+   "answer": "Yes. Voting na by open secret ballot. You go thumbprint your ballot paper inside voting cubicle, fold am, drop am inside ballot box where everybody dey see. Nobody for polling unit go fit try to find out, or tell others, who you vote for, and no court fit force you to talk who you vote for.",
+   "source": "Electoral Act 2026, sections 50, 126 and 146; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 34, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  },
+  {
+   "faq_id": "CS-119",
+   "topic": "results_announcement",
+   "language": "pcm",
+   "question": "who dey announce result",
+   "answer": "na the presiding officer dey count the vote and announce the result for your polling unit, him go come upload am go inec IReV portal, and paste results poster (Form EC60E) for the unit. Dem go come announce results for ward, local government and state collation centres, then the returning officer go come declare winner. For presidential election, INEC Chairman, as Chief Electoral Commissioner, go declare winner for National Collation Centre.",
+   "source": "Electoral Act 2026, sections 25, 60 and 66; INEC Regulations and Guidelines for the Conduct of Elections 2026, clause 41, https://inecnigeria.org/guidelines/",
+   "source_date": "2026-04-30"
+  }
+ ],
+ "variants": [
+  {
+   "faq_id": "CS-001",
+   "language": "ha",
+   "question": "Ta yaya zan gano lambar rumfar zabena a wayata?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "ha",
+   "question": "Ina zan duba don in tabbatar da cewa an yi min rajista?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "ha",
+   "question": "Yaya ake bincika wurin zaben mutum da sunansa?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "ha",
+   "question": "Dole ne in je rumfar da ke jikin PVC dina kawai?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "ha",
+   "question": "Zan iya yin zabe a kowace rumfa ko sai inda na yi rajista?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "ha",
+   "question": "Wace rumfar zabe ce ta dace in kada kuriata a cikinta?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "ha",
+   "question": "Katin PVC kawai zan zo da shi ko akwai wani abu na daban?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "ha",
+   "question": "Menene ya zama dole mutum ya rike kafin ya je zabe?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "ha",
+   "question": "Zan iya yin zabe da NIN ko lasisin tuki idan ban da PVC?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "ha",
+   "question": "Menene ainihin aikin naurar BVAS a ranar zabe?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "ha",
+   "question": "Ta yaya BVAS ke tabbatar da cewa mutum daya ne mai katin?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "ha",
+   "question": "Yaya ake tantance mutane da BVAS ta fuska ko yatsa?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "ha",
+   "question": "Me zai faru idan naurar ta kasa daukar fuskata da yatsuna?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "ha",
+   "question": "Idan BVAS ta ki tantance ni, an haramta min yin zabe ne?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "ha",
+   "question": "Ya zan yi idan BVAS ba ta gane fuskata ba saboda tsufa ko aiki?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "ha",
+   "question": "Zaka iya gaya min matakan jefa kuria daga farko har karshe?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "ha",
+   "question": "Bayan an ba ni takardar kuria, me zan yi da ita na gaba?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "ha",
+   "question": "Ta yaya zan ninka takardar kuria in saka a cikin akwati ba tare da bata ta ba?"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "ha",
+   "question": "Katin PVC dina ya lalace, ya zan samu sabo?"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "ha",
+   "question": "Idan mutum ya canza gida zuwa wata jiha, yaya zai mayar da rajistarsa can?"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "ha",
+   "question": "Zan iya cike fom din canza rumfar zabe ta yanar gizo?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "ha",
+   "question": "Ta wane gidan yanar gizo zan iya ganin sakamakon zabe a IReV?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "ha",
+   "question": "An dora takardun sakamakon zaben rumfuna a IReV?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "ha",
+   "question": "Yaya ake duba hoton sakamakon rumfa a shafin INEC?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "ha",
+   "question": "Akwai takardar kuria ta makafi a rumfunan zabe?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "ha",
+   "question": "Idan mutum ba ya gani ko ba ya iya tafiya, zai iya zuwa da mai taimaka masa?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "ha",
+   "question": "Wane irin taimako maaikatan INEC ke bai wa masu bukata ta musamman?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "ha",
+   "question": "An fara raba sabbin katunan PVC? A ina zan karbi nawa?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "ha",
+   "question": "Zan iya aika wani ya karbo min katin PVC dina?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "ha",
+   "question": "Ofishin INEC na karamar hukuma zan je don karbar PVC?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "ha",
+   "question": "Akwai lambar wayar gaggawa ta INEC da zan kira a ranar zabe?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "ha",
+   "question": "Ta ina zan kai rahoto idan wata matsala ta faru a rumfarmu?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "ha",
+   "question": "Menene imel ko lambar WhatsApp din INEC don korafi?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "ha",
+   "question": "Yaushe za a yi zaben shugaban kasa na shekarar 2027?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "ha",
+   "question": "Wace rana ce aka sa zaben gwamnoni a 2027?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "ha",
+   "question": "Zaka iya gaya min jadawalin kwanakin zaben 2027 duka?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "ha",
+   "question": "Da karfe nawa ake bude rumfar zabe, da karfe nawa ake rufewa?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "ha",
+   "question": "Zan iya zuwa da rana ko sai da safe ake tantancewa?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "ha",
+   "question": "Idan na makara na je da karfe 3 na rana, zan samu yin zabe?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "ha",
+   "question": "Wadanne jihohi ne ba za su yi zaben gwamna ba a shekarar 2027?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "ha",
+   "question": "Me ya sa wasu jihohi ba sa cikin zaben gwamna na gama-gari?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "ha",
+   "question": "Jihata tana da zaben gwamna a 2027 ko sai wani lokaci?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "ha",
+   "question": "Na zo da PVC dina amma ba a ga sunana a takardar rajista ba, me zan yi?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "ha",
+   "question": "Idan babu sunana a rumfar zabe a ranar zabe, wane mataki zan dauka?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "ha",
+   "question": "Zan iya yin zabe ko da sunana bai fito a rajistar da ke wurin ba?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "ha",
+   "question": "Laifi ne a sayar da kuria ko a ba mutane kudi su zabi wani?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "ha",
+   "question": "Wane hukunci doka ta tanada ga wanda aka kama yana sayen kuriu?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "ha",
+   "question": "Me zan yi idan na ga wani yana raba kudi a wurin zabe?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "ha",
+   "question": "Tsofaffi da mata masu ciki suna da fifiko a layin zabe?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "ha",
+   "question": "Masu nakasa sai sun jira dogon layi ko za a fara tantance su?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "ha",
+   "question": "Dokar zabe ta ce a bar tsofaffi su fara jefa kuria kafin matasa?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "ha",
+   "question": "Yan Najeriya da ke kasashen waje za su iya yin zabe a 2027?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "ha",
+   "question": "Zan iya jefa kuria daga ofishin jakadanci idan ba na Najeriya?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "ha",
+   "question": "Akwai hanyar da yan Najeriya mazauna waje za su yi zabe?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "ha",
+   "question": "An yarda in dauki hoton takardar kuriata da wayata bayan na zaba?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "ha",
+   "question": "Wadanne abubuwa ne aka haramta yi a rumfar zabe?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "ha",
+   "question": "Zan iya saka riga mai tambarin jamiyya idan zan je yin zabe?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "ha",
+   "question": "Idan karfe 2:30 ya yi ina cikin layi, za a bar ni in yi zabe kuwa?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "ha",
+   "question": "Me doka ta ce game da mutanen da aka samu a layi lokacin rufe zabe?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "ha",
+   "question": "Za a kori wadanda suke bayan layi idan lokaci ya kure?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "ha",
+   "question": "Wani zai iya sanin jamiyyar da na zaba?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "ha",
+   "question": "Akwai wanda zai duba kuriata idan na gama dangwalawa?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "ha",
+   "question": "Sirri ne zaben mutum ko ana bayyana wa ya zabi wa?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "ha",
+   "question": "Wa yake da ikon bayyana sakamakon zaben shugaban kasa a hukumance?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "ha",
+   "question": "Hukumar INEC kawai ce za ta iya sanar da wanda ya ci zabe?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "ha",
+   "question": "Idan wata kafar yada labarai ta fadi sakamako, shi ne na gaskiya?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "ha",
+   "question": "Da karfe nawa ake fara zabe kuma da karfe nawa ake rufe shi?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "ha",
+   "question": "Wadanne jihohi ne ba za su yi zaben gwamna ba a shekarar 2027?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "ha",
+   "question": "Me zan yi idan ba a ga sunana a rajistar da ke rumfar zabena ba?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "ha",
+   "question": "Laifi ne a sayi kuria ko a sayar da ita?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "ha",
+   "question": "Yan Najeriya da ke zaune a kasashen waje za su iya yin zabe?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "ha",
+   "question": "Wadanne abubuwa ne ba a yarda da su ba a rumfar zabe?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "ha",
+   "question": "Ya zan yi idan har yanzu ina cikin layi lokacin da aka rufe zabe?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "ha",
+   "question": "Zabena sirri ne?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "ha",
+   "question": "Wa yake bayyana sakamakon zabe na hukuma?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "yo",
+   "question": "Bawo ni mo se le mo nomba ibudo idibo mi lori foonu mi?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "yo",
+   "question": "Nibo ni mo ti le ye wo lati ri i daju pe won ti ko oruko mi sile?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "yo",
+   "question": "Bawo ni won se n wa ibudo idibo eni pelu oruko eni?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "yo",
+   "question": "se ibudo to wa lara PVC mi nikan ni mo gbodo lo dibo si?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "yo",
+   "question": "se mo le dibo ni ibudo eyikeyii tabi ibi ti mo ti foruko sile nikan?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "yo",
+   "question": "Ibudo idibo wo lo ye ki n ti gbe ibo mi si?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "yo",
+   "question": "Kaadi PVC nikan ni maa mu wa tabi nkan mii wa?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "yo",
+   "question": "Ki ni o pondandan ki eeyan mu lowo ko to lo dibo?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "yo",
+   "question": "se mo le fi NIN tabi iwe ase iwako dibo ti mi o ba ni PVC?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "yo",
+   "question": "Ki gan-an ni ise ero BVAS ni ojo idibo?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "yo",
+   "question": "Bawo ni BVAS se n ri i daju pe eni kan soso lo ni kaadi naa?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "yo",
+   "question": "Bawo ni won se n fi BVAS ye awon oludibo wo nipa oju tabi ika owo?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "yo",
+   "question": "Ki lo maa sele ti ero naa o ba le gba oju ati ika owo mi?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "yo",
+   "question": "Ti BVAS ko ba le ye mi wo, se won ti gba mi leyin lati dibo niyen?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "yo",
+   "question": "Ki ni maa se ti BVAS o ba da oju mi mo nitori ogbo tabi ise?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "yo",
+   "question": "se o le so awon igbese idibo fun mi lati ibere de opin?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "yo",
+   "question": "Leyin ti won ba ti fun mi ni iwe idibo, ki ni maa fi se to kan?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "yo",
+   "question": "Bawo ni maa se ka iwe idibo mi ki n fi sinu apoti lai je ko baje?"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "yo",
+   "question": "Kaadi PVC mi ti baje, bawo ni mo se le gba eyi mii?"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "yo",
+   "question": "Ti eeyan ba ko ile lo si ipinle mii, bawo lo se maa gbe iforukosile re lo sibe?"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "yo",
+   "question": "se mo le ko foomu lati yi ibudo idibo pada lori ayelujara?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "yo",
+   "question": "Ki ni adiresi ayelujara ti mo ti le ri esi idibo lori IReV?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "yo",
+   "question": "se won ti gbe iwe esi idibo awon ibudo sori IReV?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "yo",
+   "question": "Bawo ni won se n wo aworan esi ibudo lori ikanni INEC?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "yo",
+   "question": "se iwe idibo fun awon afoju wa ni awon ibudo idibo?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "yo",
+   "question": "Ti eeyan o ba riran tabi o le rin, se o le mu oluranlowo wa?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "yo",
+   "question": "Iru iranlowo wo ni awon osise INEC n fun awon to ni ailera?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "yo",
+   "question": "se won ti bere si i pin kaadi PVC tuntun? Nibo ni maa ti gba temi?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "yo",
+   "question": "se mo le ran eni kan lati lo gba kaadi PVC mi fun mi?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "yo",
+   "question": "se ofiisi INEC ijoba ibile mi ni maa lo gba PVC?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "yo",
+   "question": "se nomba foonu pajawiri ti INEC wa ti mo le pe ni ojo idibo?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "yo",
+   "question": "Nibo ni mo ti le fi iroyin lede ti wahala ba sele ni ibudo wa?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "yo",
+   "question": "Ki ni imeeli tabi nomba WhatsApp ti INEC fun edun okan?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "yo",
+   "question": "igba wo ni won maa se idibo aare ti odun 2027?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "yo",
+   "question": "ojo wo ni won da fun idibo gomina ni 2027?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "yo",
+   "question": "se o le so gbogbo ojo idibo 2027 fun mi?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "yo",
+   "question": "akoko wo ni won maa n si ibudo idibo, akoko wo ni won n ti i?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "yo",
+   "question": "se mo le wa ni osan tabi aaro nikan ni won ti n ye eeyan wo?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "yo",
+   "question": "Ti mo ba pe de ni agogo meta osan, se maa si ri ibo di?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "yo",
+   "question": "awon ipinle wo ni ko ni se idibo gomina ni odun 2027?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "yo",
+   "question": "Ki lo de ti awon ipinle kan o fi si ninu idibo gomina gbogbogboo?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "yo",
+   "question": "se ipinle mi maa se idibo gomina ni 2027 tabi igba mii ni?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "yo",
+   "question": "Mo mu PVC mi wa amo oruko mi o si lori iwe iforukosile, ki ni maa se?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "yo",
+   "question": "Ti oruko mi ko ba si ni ibudo ni ojo idibo, igbese wo lo ye ki n gbe?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "yo",
+   "question": "se mo le dibo bi oruko mi o ba yo lori iwe to wa nibe?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "yo",
+   "question": "se ese ni ki eeyan ta ibo re tabi ki won fun eeyan lowo lati dibo fun eni kan?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "yo",
+   "question": "ijiya wo ni ofin gbe kale fun eni ti won ba mu pe o n ra ibo?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "yo",
+   "question": "Ki ni maa se ti mo ba ri eni kan to n pin owo ni ibudo idibo?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "yo",
+   "question": "se awon agbalagba ati alaboyun ni aǹfaani akoko lori ila idibo?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "yo",
+   "question": "se awon to ni ailera maa duro lori ila gigun tabi won maa koko ye won wo?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "yo",
+   "question": "se ofin idibo so pe ki won je ki awon agba koko dibo ki awon odo to di?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "yo",
+   "question": "se awon omo Naijiria to n gbe oke okun maa le dibo ni 2027?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "yo",
+   "question": "se mo le dibo lati ofiisi asoju orile-ede ti mi o ba si ni Naijiria?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "yo",
+   "question": "se ona kankan wa ti awon to wa ni oke okun le gba dibo?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "yo",
+   "question": "se won gba mi laaye lati fi foonu mi ya aworan iwe idibo mi leyin ti mo ba di tan?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "yo",
+   "question": "awon nǹkan wo ni won ka leewo ni ibudo idibo?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "yo",
+   "question": "se mo le wo aso to ni ami egbe oselu lo dibo?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "yo",
+   "question": "Ti agogo meji abo ba lu ti mo si wa lori ila, se won maa je ki n dibo?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "yo",
+   "question": "Ki ni ofin so nipa awon to wa lori ila nigba ti akoko idibo ba pe?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "yo",
+   "question": "se won maa le awon to wa leyin ila lo ti akoko ba pari?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "yo",
+   "question": "se elomii le mo egbe oselu ti mo dibo fun?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "yo",
+   "question": "se eni kan maa wo iwe idibo mi ti mo ba ti kowo si i tan?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "yo",
+   "question": "se asiri ni ibo eni tabi won maa n so eni ti eeyan dibo fun?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "yo",
+   "question": "Ta lo ni ase lati kede esi idibo aare ni akosoto?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "yo",
+   "question": "se ajo INEC nikan lo le so eni to bori ninu idibo?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "yo",
+   "question": "Ti ile-ise iroyin kan ba so esi, se oun ni esi gidi?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "yo",
+   "question": "akoko wo ni idibo maa n bere ti o si maa n pari?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "yo",
+   "question": "awon ipinle wo ni ko ni idibo gomina ni odun 2027?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "yo",
+   "question": "Ki ni maa se bi oruko mi ko ba si lori iwe iforukosile ni ibudo idibo mi?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "yo",
+   "question": "se ese ni ki eeyan ra ibo tabi ki o ta ibo?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "yo",
+   "question": "se awon agbalagba, alaboyun, ati awon to ni ailera maa n ni aǹfaani akoko lori ila?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "yo",
+   "question": "se awon omo Naijiria to n gbe oke okun le dibo?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "yo",
+   "question": "Ki ni ko bofin mu (tabi ti a ko gba laaye) ni ibudo idibo?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "yo",
+   "question": "Ki ni yoo sele bi mo ba si wa lori ila nigba ti idibo ba pari?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "yo",
+   "question": "se asiri ni ibo mi?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "yo",
+   "question": "Ta ni o n kede esi idibo ti o bofin mu?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "ig",
+   "question": "Kedu ka m ga-esi mara polling unit m?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "ig",
+   "question": "Biko, kedu ka m ga-esi chọpụta ma aha m dị na register INEC?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "ig",
+   "question": "Ebee ka polling unit m dị? Echefuola m ya"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "ig",
+   "question": "Enwere m ike ịtụ vootu na polling unit ọ bụla dị nso?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "ig",
+   "question": "Ọ bụ naanị ebe m debara aha ka m ga-atụ vootu?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "ig",
+   "question": "Ọ bụrụ na m gaa njem ụbọchị ntuli aka, enwere m ike ịtụ vootu na steeti ọzọ?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "ig",
+   "question": "Gịnị ka mmadụ chọrọ tupu ọ tụọ vootu?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "ig",
+   "question": "Ọ bụrụ na enweghị m PVC, enwere m ike ịtụ vootu?"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "ig",
+   "question": "Temporary voter's card m ọ ga-arụ ọrụ n'ụbọchị ntuli aka?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "ig",
+   "question": "Gịnị bụ BVAS?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "ig",
+   "question": "Igwe ahụ ha ji enyocha ndị ntuli aka, kedu ka ọ si arụ ọrụ?"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "ig",
+   "question": "BVAS a, gịnị ka ọ na-eme?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "ig",
+   "question": "Ọ bụrụ na igwe ahụ ejighị mkpịsị aka m, gịnị ga-eme?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "ig",
+   "question": "Gịnị ga-eme ma BVAS amataghị ihu m?"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "ig",
+   "question": "Mkpịsị aka m anaghị egosi na igwe, ha ga-achụghachi m?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "ig",
+   "question": "Kedu ka ntuli aka si aga na polling unit, nke nta nke nta?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "ig",
+   "question": "Mgbe ha lechara kaadị m, gịnị na-esote?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "ig",
+   "question": "Ebee ka m ga-etinye mkpịsị aka m na akwụkwọ ntuli aka?"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "ig",
+   "question": "PVC m mebiri emebi, kedu ka m ga-esi nweta ọzọ?"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "ig",
+   "question": "Achọrọ m ịgbanwe polling unit m gaa ebe m bi ugbu a"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "ig",
+   "question": "Onye ohi zuru akpa m nke PVC m dị n'ime ya, gịnị ka m ga-eme?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "ig",
+   "question": "Ebee ka m ga-ahụ resultu ntuli aka?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "ig",
+   "question": "Gịnị bụ IReV?"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "ig",
+   "question": "Ha etinyela result na ịntanetị?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "ig",
+   "question": "Anọ m n'oche nkwagharị, kedu ka m ga-esi tụọ vootu?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "ig",
+   "question": "Kedu ka onye kpuru ìsì ga-esi tụọ vootu?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "ig",
+   "question": "Unu nwere enyemaka maka ndị na-anụghị ihe?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "ig",
+   "question": "Ọ bụ n'ọfịs ole ka m ga-anata PVC m?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "ig",
+   "question": "Kedu ka m ga-esi mara ma PVC m adịla ready?"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "ig",
+   "question": "Enwere m ike ịnatara nwanne m PVC ya?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "ig",
+   "question": "Kedu nọmba INEC maka ụbọchị ntuli aka?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "ig",
+   "question": "Ọ bụrụ na nsogbu adaa na polling unit, onye ka m ga-akpọ?"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "ig",
+   "question": "Kedu ka m ga-esi kpọtụrụ INEC ngwa ngwa?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "ig",
+   "question": "Olee mgbe ntuli aka ga-eme?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "ig",
+   "question": "Ụbọchị ole ka ntuli aka onye isi ala ga-eme?"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "ig",
+   "question": "Ntuli aka gọvanọ, olee mgbe ọ bụ?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "ig",
+   "question": "Olee oge ntuli aka ga-amalite?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "ig",
+   "question": "Olee oge ha ga-emechi polling unit?"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "ig",
+   "question": "Enwere m ike ịga tụọ vootu n'anyasị?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "ig",
+   "question": "Steeti niile ga-eme ntuli aka gọvanọ?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "ig",
+   "question": "Gịnị kpatara ụfọdụ steeti anaghị atụ vootu gọvanọ na ndị ọzọ?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "ig",
+   "question": "Steeti m oga-atụ vootu gọvanọ na 2027?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "ig",
+   "question": "Erutere m polling unit, aha m adịghị na list, gịnị ka m ga-eme?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "ig",
+   "question": "Na ahụghị aha m na register, enwere m ike ịtụ vootu?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "ig",
+   "question": "Aha m apụọla na list ndị ntuli aka"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "ig",
+   "question": "Ọ bụrụ na mmadụ enye m ego ka m tụọrọ ya vootu, ọ dị mma?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "ig",
+   "question": "Ọ bụ mpụ ire vootu?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "ig",
+   "question": "Ha na-ekesa ego n'obodo anyị ka anyị tụọ vootu maka pati ha, gịnị ka m ga-eme?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "ig",
+   "question": "Ndị agadi na-ebu ụzọ n'a queue?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "ig",
+   "question": "Adị m ime, m ka ga-eguzo n'a queue?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "ig",
+   "question": "Ndị nwere nkwarụ na-agafe queue?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "ig",
+   "question": "Anọ m mba ọzọ, enwere m ike ịtụ vootu site ebe a?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "ig",
+   "question": "Ndị Naịjirịa nọ na UK ha nwere ike ịtụ vootu?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "ig",
+   "question": "Ntuli aka diaspora ọmalitela?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "ig",
+   "question": "Enwere m ike iji ekwentị see foto akwụkwọ ntuli aka m?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "ig",
+   "question": "Gịnị ka ha anaghị ekwe ka e mee na polling unit?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "ig",
+   "question": "Enwere m ike iyi uwe pati m gaa tụọ vootu?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "ig",
+   "question": "Ọ bụrụ na oge eruo ma m ka nọ n'a queue, ha ga-ekwe ka m tụọ vootu?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "ig",
+   "question": "Anọ m n'a queue tupu ha emechie, vootu m ga-agụ?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "ig",
+   "question": "Ha ga-achụ ndị nọ n'a queue mgbe oge ruru?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "ig",
+   "question": "Onye ọ bụla ga-ama onye m tụụrụ vootu?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "ig",
+   "question": "Vootu m ọ bụ nzuzo?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "ig",
+   "question": "Ọ bụrụ na m tụọ vootu, aha m ga-apụta n'akwụkwọ ahụ?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "ig",
+   "question": "Onye na-ekwupụta result?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "ig",
+   "question": "Ọ bụ INEC na-ekwupụta onye meriri?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "ig",
+   "question": "Onye nwere ikike ikwu na mmadụ emeriela?"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "pcm",
+   "question": "how i go take know my polling unit"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "pcm",
+   "question": "abeg how i fit confirm say my name dey INEC list"
+  },
+  {
+   "faq_id": "CS-001",
+   "language": "pcm",
+   "question": "abeg where my own polling unit dey, i don forget"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "pcm",
+   "question": "i fit vote for any polling unit wey near my area"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "pcm",
+   "question": "shebi na only where i register i go vote?"
+  },
+  {
+   "faq_id": "CS-002",
+   "language": "pcm",
+   "question": "if i travel for election day i fit vote for another state"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "pcm",
+   "question": "wetin person need before e fit vote"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "pcm",
+   "question": "if i no get PVC i fit still vote"
+  },
+  {
+   "faq_id": "CS-003",
+   "language": "pcm",
+   "question": "my temporary voters card fit work for election day"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "pcm",
+   "question": "wetin be BVAS sef"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "pcm",
+   "question": "that machine wey dem dey use check voters, how e dey work"
+  },
+  {
+   "faq_id": "CS-004",
+   "language": "pcm",
+   "question": "BVAS na for wetin"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "pcm",
+   "question": "if the machine no gree read my finger nko"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "pcm",
+   "question": "wetin go happen if BVAS no recognise my face"
+  },
+  {
+   "faq_id": "CS-005",
+   "language": "pcm",
+   "question": "if my thumb no dey show for machine, dem go turn me back?"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "pcm",
+   "question": "tell one by one how dem take dey vote for polling unit"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "pcm",
+   "question": "after dem check my card wetin dey next"
+  },
+  {
+   "faq_id": "CS-006",
+   "language": "pcm",
+   "question": "where i go thumbprint for the ballot paper"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "pcm",
+   "question": "my PVC don spoil, how i go take get another one"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "pcm",
+   "question": "i wan change my polling unit to where i dey stay now"
+  },
+  {
+   "faq_id": "CS-007",
+   "language": "pcm",
+   "question": "thief carry my bag with my voters card inside, wetin i go do"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "pcm",
+   "question": "where i fit see election result"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "pcm",
+   "question": "wetin be IReV"
+  },
+  {
+   "faq_id": "CS-008",
+   "language": "pcm",
+   "question": "dem don upload the result for online?"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "pcm",
+   "question": "i dey for wheelchair, how i go take vote"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "pcm",
+   "question": "how blind person go take vote"
+  },
+  {
+   "faq_id": "CS-101",
+   "language": "pcm",
+   "question": "una get help for people wey no fit hear"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "pcm",
+   "question": "which office i go fit collect my PVC"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "pcm",
+   "question": "how i go take know if my PVC don ready"
+  },
+  {
+   "faq_id": "CS-107",
+   "language": "pcm",
+   "question": "i fit collect PVC for my brother"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "pcm",
+   "question": "wetin be INEC number for election day"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "pcm",
+   "question": "if wahala happen for polling unit who i go call"
+  },
+  {
+   "faq_id": "CS-108",
+   "language": "pcm",
+   "question": "how i fit reach INEC quick quick"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "pcm",
+   "question": "when election go hold"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "pcm",
+   "question": "when be presidential election"
+  },
+  {
+   "faq_id": "CS-109",
+   "language": "pcm",
+   "question": "governorship election na when"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "pcm",
+   "question": "which time voting dey start"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "pcm",
+   "question": "what time dem go close polling unit"
+  },
+  {
+   "faq_id": "CS-110",
+   "language": "pcm",
+   "question": "i go fit go vote for evening?"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "pcm",
+   "question": "na all state go do governorship election"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "pcm",
+   "question": "why be some state no dey vote governor with others"
+  },
+  {
+   "faq_id": "CS-111",
+   "language": "pcm",
+   "question": "my state go vote governor for 2027?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "pcm",
+   "question": "i reach polling unit and my name no dey list, wetin i go do"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "pcm",
+   "question": "dem no see my name for register, i fit still vote?"
+  },
+  {
+   "faq_id": "CS-112",
+   "language": "pcm",
+   "question": "my name comot for voters list"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "pcm",
+   "question": "if person give me money make i vote am, e good?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "pcm",
+   "question": "na crime to sell vote?"
+  },
+  {
+   "faq_id": "CS-113",
+   "language": "pcm",
+   "question": "dem dey share money for my area make we vote dem party, wetin i fit do"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "pcm",
+   "question": "dem dey give old people first chance for queue?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "pcm",
+   "question": "i get belle, i go still stand for line?"
+  },
+  {
+   "faq_id": "CS-114",
+   "language": "pcm",
+   "question": "people wey get disability dey jump queue?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "pcm",
+   "question": "i dey abroad, i fit vote from here"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "pcm",
+   "question": "Nigerians wey dey for UK fit vote?"
+  },
+  {
+   "faq_id": "CS-115",
+   "language": "pcm",
+   "question": "diaspora voting don start?"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "pcm",
+   "question": "i fit snap my ballot paper with phone"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "pcm",
+   "question": "wetin dem no allow for polling unit"
+  },
+  {
+   "faq_id": "CS-116",
+   "language": "pcm",
+   "question": "i fit wear my party shirt go vote"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "pcm",
+   "question": "if time reach and i still dey line, dem go allow me vote?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "pcm",
+   "question": "i dey queue before dem close, my vote go count?"
+  },
+  {
+   "faq_id": "CS-117",
+   "language": "pcm",
+   "question": "dem go pursue people wey dey line when time reach?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "pcm",
+   "question": "person go know who i vote for?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "pcm",
+   "question": "my vote na secret?"
+  },
+  {
+   "faq_id": "CS-118",
+   "language": "pcm",
+   "question": "if i vote, my name go show for the paper?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "pcm",
+   "question": "who dey announce result"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "pcm",
+   "question": "na INEC dey declare winner?"
+  },
+  {
+   "faq_id": "CS-119",
+   "language": "pcm",
+   "question": "who get power to talk say person don win"
+  }
+ ]
+}
